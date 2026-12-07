@@ -1,6 +1,6 @@
 ---
 name: quint-logic
-description: Five-valued logic over the five phases 木火土金水 (wood, fire, earth, metal, water = 0..4) as arithmetic mod 5 — 相生 X+1, 相剋 X+2, 鏡映 4−X, 和, 関係, 積, 小, 大, 勝, 負. Use when evaluating or explaining 5値論理・五値論理・五行の演算・相生・相剋・quint・quinary logic・Bi-Quinary の五行側, building operation tables, or writing JavaScript / Unity C# / .NET C# code with the @radiann-kswg/quint-logic npm package, the com.radiann-kswg.quint-logic Unity package or the Radiann.QuintLogic NuGet package.
+description: Five-valued logic over the five phases 木火土金水 (wood, fire, earth, metal, water = 0..4) as arithmetic mod 5 — 相生 X+1, 相剋 X+2, 鏡映 4−X, 和, 関係, 積, 小, 大, 勝, 負. Use when evaluating or explaining 5値論理・五値論理・五行の演算・相生・相剋・quint・quinary logic・Bi-Quinary の五行側, the 四方と中央の土 reading (木東・火南・金西・水北 with 土 at the centre), building operation tables, or writing JavaScript / Unity C# / .NET C# code with the @radiann-kswg/quint-logic npm package, the com.radiann-kswg.quint-logic Unity package or the Radiann.QuintLogic NuGet package.
 argument-hint: "[expression] [name=0..4|木..水|wood..water ...]"
 ---
 
@@ -8,7 +8,18 @@ argument-hint: "[expression] [name=0..4|木..水|wood..water ...]"
 
 このプラグインは、五行を 5 つの値として扱う論理演算です。値は相生順に 木 0・火 1・土 2・金 3・水 4 で、演算はすべて 5 で割った余り（mod 5）の計算です。
 
-演算の定義は [BiQuinaryDecimalistStructure の演算仕様](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/docs/ARCHITECTURE.md)「五行・陰陽の論理演算」に従います。数への割り当ては回路用のもので、河図などの伝統的な数と五行の対応とは一致しません。占術上の意味は主張しません。
+演算の定義は [BiQuinaryDecimalistStructure の演算仕様](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/docs/ARCHITECTURE.md)「五行・陰陽の論理演算」に従います。数への割り当ては回路用のもので、河図などの伝統的な数と五行の対応とは一致しません。方位と季節は五行の配当を読み方として借りたものです。占術上の意味は主張しません。
+
+## 考え方: 四方の 4 つの行と、中央の土
+
+五行の配当で、木・火・金・水は東・南・西・北（春・夏・秋・冬）に、土は中央（季節の変わり目の土用）に当たる。このパッケージは五行を、四方の 4 つの行と、その間の中央で基底になる土、という見方で扱う。trit-logic の「真と偽の間に中庸がある」と対になる。説明するときは、次の事実に結び付ける。
+
+- 値の並び 木 0・火 1・土 2・金 3・水 4 で、土は真ん中の 2。鏡映 `mirror` で動かないのは土だけ（trit-logic の `not(null) = null` と同じ形）。土を 0 として数え直すと `x−2` は −2〜+2 になり、鏡映は符号の反転になる。
+- 相生の輪は 東の木→南の火→中央の土→西の金→北の水→東の木。南の火から西の金へは土を通る（火と金を直接結ぶのは相剋）。
+- 向かい合う方角は相剋の組: 西の金が東の木を、北の水が南の火を剋す。
+- 土と四方: 南の火に生じられ、西の金を生じ、東の木に剋され、北の水を剋す。勝 `prevail` では、土は火と水に勝ち、木と金に負ける。
+- 土が中央にあるのは並べ方（数の順序と方位）の上でのこと。相生・相剋・関係・勝・負は輪の上の歩数だけで決まり、土を含むどの行から見ても同じ形になる。和の単位元は木（0）、積の単位元は火（1）で、土ではない。
+- 方位と季節は演算の読み方で、対応する関数や定数は無い。土は「未確定」や「どちらでもない」を表す値でもない。
 
 ## 二値・三値との違い
 
@@ -21,7 +32,7 @@ argument-hint: "[expression] [name=0..4|木..水|wood..water ...]"
 | AND | 積 `multiply`／小 `min`／負 `succumb` | 積は `a·b` |
 | OR | 大 `max`／勝 `prevail` | |
 
-三値論理（trit-logic の Strong Kleene）は `false < null < true` という 1 本の順序の上で NOT・AND・OR を定めます。五行は巡回していて上下がありません。小・大は数値の順序 `0<1<2<3<4` による演算で、五行としての意味は持ちません。五行の関係（相生・相剋）で 2 つの値から 1 つを選ぶのが勝・負です。「未確定」を表す値もありません。
+三値論理（trit-logic の Strong Kleene）は、真と偽の間に 3 つ目の値を置き、`false < null < true` という 1 本の順序の上で NOT・AND・OR を定めます。五行は、四方の 4 つの行の間の中央に土を置きます。数値の順序 `0<1<2<3<4` でも土は真ん中ですが、相生・相剋は巡回していて上下がありません。小・大は数値の順序による演算で、五行としての意味は持ちません。五行の関係（相生・相剋）で 2 つの値から 1 つを選ぶのが勝・負です。「未確定」を表す値はありません。
 
 ## 演算表
 
