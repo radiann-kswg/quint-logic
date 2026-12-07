@@ -257,3 +257,21 @@ test('the added functions reject anything other than the integers 0 to 4', () =>
   deepEqual([xor(-0, -0), implies(4, -0), impliesGodel(4, -0), andWeak(-0, 1), subtract(-0, -0), negate(-0), median(-0, -0, -0)],
     [0, 0, 0, 0, 0, 0, 0]);
 });
+
+// Post の定理: 相生と小から、1 入力の関数 5^5 = 3125 個がすべて作れる
+test('generate and min build every unary function', () => {
+  const closure = (unary, binary) => {
+    const seen = new Map([[states.join(''), states]]);
+    const queue = [states];
+    const add = f => { const key = f.join(''); if (!seen.has(key)) { seen.set(key, f); queue.push(f); } };
+    while (queue.length) {
+      const f = queue.pop();
+      add(f.map(unary));
+      for (const g of [...seen.values()]) add(f.map((x, i) => binary(x, g[i])));
+    }
+    return seen.size;
+  };
+  equal(closure(generate, min), 5 ** 5);
+  equal(closure(generate, prevail), 5); // 輪を回すことしかできない
+  equal(closure(not, and), 4);
+});
