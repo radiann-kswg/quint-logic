@@ -1,4 +1,4 @@
-# Radiann.QuintLogic
+# RadianN.QuintLogic
 
 Five-valued logic on the values 0..4 for plain C# / .NET: a chain logic on the order
 0 < 1 < 2 < 3 < 4 (`Not`, `And`, `Or`, `Nand`, `Nor`, `Xor`, `Xnor`, `Implies`, the Lukasiewicz

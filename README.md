@@ -353,14 +353,14 @@ Quint next = Quint.Water.Generate();                // Wood（0）
 
 #### C# (.NET)
 
-`dotnet/Radiann.QuintLogic.csproj` は .NET Standard 2.0 向けのパッケージです。Unity 版と同じ `unity/Runtime/QuintLogic.cs` をビルドするので、API は Unity 版と同じです。
+`dotnet/RadianN.QuintLogic.csproj` は .NET Standard 2.0 向けのパッケージです。Unity 版と同じ `unity/Runtime/QuintLogic.cs` をビルドするので、API は Unity 版と同じです。
 
 ```sh
 dotnet pack dotnet -c Release -o artifacts
-dotnet add package Radiann.QuintLogic --source ./artifacts
+dotnet add package RadianN.QuintLogic --source ./artifacts
 ```
 
-リポジトリを手元に置く場合は、`ProjectReference` で `dotnet/Radiann.QuintLogic.csproj` を参照しても使えます。
+リポジトリを手元に置く場合は、`ProjectReference` で `dotnet/RadianN.QuintLogic.csproj` を参照しても使えます。
 
 #### Claude Code プラグイン
 

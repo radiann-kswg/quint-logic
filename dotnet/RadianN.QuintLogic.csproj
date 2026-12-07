@@ -2,12 +2,12 @@
 
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
-    <AssemblyName>Radiann.QuintLogic</AssemblyName>
+    <AssemblyName>RadianN.QuintLogic</AssemblyName>
     <RootNamespace>RadianN.Logic</RootNamespace>
     <!-- The only source file is shared with the Unity package. -->
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
 
-    <PackageId>Radiann.QuintLogic</PackageId>
+    <PackageId>RadianN.QuintLogic</PackageId>
     <Version>0.3.0</Version>
     <Authors>radiann-kswg</Authors>
     <Description>Five-valued logic on the values 0..4: NOT / AND / OR / NAND / NOR / XOR and implication (Kleene, Lukasiewicz, Goedel, Bochvar forms) and arithmetic mod 5, with the five phases (wood, fire, earth, metal, water) as one reading of the values.</Description>
