@@ -14,7 +14,7 @@ directions and the centre, or up / down / left / right and "no input" are furthe
 The `QuintTruth` constants live outside the enum, so `ToString()` returns the phase names.
 
 ```csharp
-using Radiann.Logic;
+using RadianN.Logic;
 
 QuintTruth.Known.And(QuintTruth.Unknown); // Fire  = 1 (Unknown): the smaller one
 Quint.Metal.Nand(Quint.Fire);      // Metal = 3: Not(And) on the order 0 < 1 < 2 < 3 < 4

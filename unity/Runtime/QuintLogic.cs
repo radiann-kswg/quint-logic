@@ -1,4 +1,4 @@
-namespace Radiann.Logic
+namespace RadianN.Logic
 {
     /// <summary>The five values 0..4 of the logic. The member names are the five phases in generating order, one reading of the values.</summary>
     public enum Quint

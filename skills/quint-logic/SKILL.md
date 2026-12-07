@@ -180,10 +180,10 @@ divide(3, 2);           // 4: 2 × 4 = 3 (mod 5)
 
 ### C#（Unity / .NET 共通）
 
-Unity と素の .NET は同じソース `unity/Runtime/QuintLogic.cs` を使う。名前空間は `Radiann.Logic`。
+Unity と素の .NET は同じソース `unity/Runtime/QuintLogic.cs` を使う。名前空間は `RadianN.Logic`。
 
 ```csharp
-using Radiann.Logic;
+using RadianN.Logic;
 
 Quint a = QuintTruth.Known.And(QuintTruth.Unknown); // Fire（1、UNKNOWN）
 Quint q = Quint.Metal.Divide(Quint.Earth);          // Water（4: 3 ÷ 2）
@@ -194,7 +194,7 @@ Quint next = Quint.Water.Generate();                // Wood（0）
 - 拡張メソッドは、JavaScript の関数名の先頭を大文字にしたもの（`Not` `And` `Or` `Nand` `ImpliesLukasiewicz` `Median` `Add` `Multiply` `Divide` `Mirror` `Generate` `Relation` `Prevail` など）。
 - `(Quint)5` のような範囲外の値は `ArgumentOutOfRangeException`。`Quint.Wood.Inverse()` と 0 での `Divide` は `DivideByZeroException`。
 - `Relation` の結果も `Quint` で返る。行の名前としてではなく 0〜4 の関係の値として読む（`(int)` に変換すると読みやすい）。結果を数として見せたいときも `(int)` に変換する。
-- 名前空間は trit-logic と同じ `Radiann.Logic`。クラス名が違うので併用できる。
+- 名前空間は trit-logic と同じ `RadianN.Logic`。クラス名が違うので併用できる。
 
 導入方法:
 

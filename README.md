@@ -342,7 +342,7 @@ https://github.com/radiann-kswg/quint-logic.git?path=/unity#v0.3.0
 ```
 
 ```csharp
-using Radiann.Logic;
+using RadianN.Logic;
 
 Quint a = QuintTruth.Known.And(QuintTruth.Unknown); // Fire（1、Unknown）
 Quint q = Quint.Metal.Divide(Quint.Earth);          // Water（4: 3 ÷ 2）

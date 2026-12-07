@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Stop'
 $source = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $PSScriptRoot '../unity/Runtime/QuintLogic.cs')
 Add-Type -TypeDefinition ($source + @'
-namespace Radiann.Logic
+namespace RadianN.Logic
 {
     public static class QuintLogicTests
     {
@@ -149,5 +149,5 @@ namespace Radiann.Logic
     }
 }
 '@) -Language CSharp
-$count = [Radiann.Logic.QuintLogicTests]::Run()
+$count = [RadianN.Logic.QuintLogicTests]::Run()
 Write-Output "Passed all $count quint cases."
