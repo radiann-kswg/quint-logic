@@ -143,6 +143,8 @@ implies(3, 1); // 1: or(not(3), 1)
 <details>
 <summary><b>先行する五値論理との対応</b>　Ferreira・Łukasiewicz・Gödel・Post</summary>
 
+![先行する五値論理との対応。体系ごとの否定・連言と選言・含意にあたる関数の表、値の読み替え（Ferreira の ff〜tt、Ł₅ の 0〜1）、否定の 3 通り、andWeak・orWeak が and・or と違う 4 マスずつ](docs/design/images/prior.png)
+
 | 体系 | このパッケージでの書き方 |
 | --- | --- |
 | Ferreira（2004） | `not`・`and`・`or`、もう 1 組の連言・選言が `andWeak`・`orWeak`。値は `FALSE`・`UNKNOWN`・`INCONSISTENT`・`KNOWN`・`TRUE` |
