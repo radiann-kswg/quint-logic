@@ -45,7 +45,7 @@ JavaScript、Unity C#、.NET C# で使えます。
 | 小 `min`／大 `max` | | 数値の順序 `0<1<2<3<4` によるもので、五行上の意味は持たない |
 | 勝 `prevail`／負 `succumb` | | 五行の関係による選択。勝は相剋の組では剋す側、相生の組では生じられる側、同じ行ではその行。負は選ばれなかった方 |
 
-演算の定義は [BiQuinaryDecimalistStructure の演算仕様](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/docs/ARCHITECTURE.md)「五行・陰陽の論理演算」に従います。勝・負はその仕様にまだ無く、このパッケージで定めた演算です。陰陽（2 値）と十進桁の繰り上がりは含みません。数への割り当ては回路用のもので、伝統的な数と五行の対応とは一致せず、占術上の意味は主張しません。
+演算の定義は [BiQuinaryDecimalistStructure の演算仕様](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/docs/ARCHITECTURE.md)「五行・陰陽の論理演算」に従います。陰陽（2 値）と十進桁の繰り上がりは含みません。数への割り当ては回路用のもので、伝統的な数と五行の対応とは一致せず、占術上の意味は主張しません。
 
 ## 使い方
 
