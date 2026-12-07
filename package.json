@@ -1,6 +1,6 @@
 {
   "name": "@radiann-kswg/quint-logic",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Five-valued logic over the five phases (wood, fire, earth, metal, water) as arithmetic mod 5.",
   "type": "module",
   "exports": "./js/quint.js",
