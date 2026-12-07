@@ -3,7 +3,7 @@
 五値論理の演算（一列の論理・体の演算）と、解釈の一例である五行の演算を人が読み取るための図です。Claude Design のキャンバス「リポジトリ README 図解」の頁「quint-logic」で作図し、PNG に書き出しました。
 
 - 正本ではありません。内容の正本は下の表の「対応する箇所」です。食い違ったら正本を正とし、図を直します。
-- 図を直すときは、この PNG を画像編集で直しません。図 1〜5 は生成スクリプト（`lib.mjs`・`build.mjs`・`quint.mjs`）を直して `node build.mjs quint` で PNG とアートボードを出し直します。図 6〜10 はキャンバスのアートボードを直してから書き出し直します。生成スクリプトはこのリポジトリに含めていません。写しをキャンバスの `project/work/quint/` に置いています。
+- 図を直すときは、この PNG を画像編集で直しません。図 1〜5 は生成スクリプト（`lib.mjs`・`build.mjs`・`quint.mjs`）を直して `node build.mjs quint` で PNG とアートボードを出し直します。図 6〜10 はキャンバスのアートボード（`.dc.html`）を直してから、`node shoot.mjs <アートボード> <出力.png>` で書き出し直します。どちらのスクリプトもこのリポジトリには含めていません。写しはキャンバスの `project/work/` にあります。アートボードは HTML の文字と表、インラインの SVG でできていて、画像の埋め込みはありません。2026-12-07 に、キャンバスから読み戻したソースを描いて、ここの PNG と 1 画素ずつ一致することを確かめました。
 - 図の中の演算結果（四方と中央の間柄、相手の行、鏡映の例、勝の表）は、作図時に `js/quint.js` の関数を実行して得た値です。
 - 0.2.0 で足した 5 枚（`three_views.png`・`chain_logic.png`・`chain_systems.png`・`field.png`・`only_five.png`）は、表のマスと計算例を `js/quint.js` の関数の実行結果から生成しました。図に書いた言い換え（`nand = not(and(a, b))` など、含意の式、4 で止まる足し算、逆数の組、2 勝 2 敗、四半回転を 2 回行うと鏡映になること）と、関数の数（3,125・5・4）も、作図時に総当たりで確かめています。
 - 2×5 符号（陰陽と五行）と回路の図はここに置きません。それらは [BiQuinaryDecimalistStructure](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure) の `docs/design/images/` にあります。
