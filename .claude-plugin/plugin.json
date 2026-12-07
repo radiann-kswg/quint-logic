@@ -1,7 +1,7 @@
 {
   "name": "quint-logic",
   "displayName": "Quint Logic",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Five-valued logic on the values 0..4: NOT / AND / OR / NAND / NOR / XOR and implication (Kleene, Lukasiewicz, Goedel, Bochvar forms) and arithmetic mod 5, with the five phases (wood, fire, earth, metal, water) as one reading of the values: operation tables, an expression evaluator, and usage of the JavaScript, Unity C# and .NET C# packages.",
   "author": {
     "name": "radiann-kswg",
