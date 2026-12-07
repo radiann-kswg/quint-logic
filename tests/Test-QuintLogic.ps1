@@ -80,6 +80,11 @@ namespace Radiann.Logic
             }
             if (Quint.Wood.Relation(Quint.Fire) != Quint.Fire || Quint.Metal.Overcome() != Quint.Wood)
                 throw new System.Exception("named phases failed");
+            Quint[] ferreira = { QuintTruth.False, QuintTruth.Unknown, QuintTruth.Inconsistent, QuintTruth.Known, QuintTruth.True };
+            for (int i = 0; i < 5; i++)
+                if ((int)ferreira[i] != i) throw new System.Exception("Ferreira names failed");
+            if (QuintTruth.True.Not() != QuintTruth.False || Quint.Water.ToString() != "Water")
+                throw new System.Exception("Ferreira names failed");
             int tables = count;
             foreach (int bad in new[] { -1, 5 })
             {

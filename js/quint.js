@@ -1,5 +1,7 @@
 // 五行 X は相生順: 木 0・火 1・土 2・金 3・水 4。演算はすべて mod 5。
 export const WOOD = 0, FIRE = 1, EARTH = 2, METAL = 3, WATER = 4;
+// 先行する五値論理の名前（Ferreira 2004 の ff・uu・ii・kk・tt）。割り当ては解釈の一例で、値は五行名と同じ。
+export const FALSE = WOOD, UNKNOWN = FIRE, INCONSISTENT = EARTH, KNOWN = METAL, TRUE = WATER;
 
 function quint(value) {
   if (!Number.isInteger(value) || value < 0 || value > 4) {

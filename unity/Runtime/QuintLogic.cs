@@ -10,6 +10,20 @@ namespace Radiann.Logic
         Water = 4
     }
 
+    /// <summary>
+    /// Names of the five values in an earlier five-valued logic (U. Ferreira, 2004: ff, uu, ii, kk, tt).
+    /// One example reading; the values are the same as the phases. Kept out of the enum so that
+    /// Quint.ToString() still gives the phase names.
+    /// </summary>
+    public static class QuintTruth
+    {
+        public const Quint False = Quint.Wood;
+        public const Quint Unknown = Quint.Fire;
+        public const Quint Inconsistent = Quint.Earth;
+        public const Quint Known = Quint.Metal;
+        public const Quint True = Quint.Water;
+    }
+
     public static class QuintLogic
     {
         private static int Check(Quint value, string name)

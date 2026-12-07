@@ -1,7 +1,7 @@
 import { deepEqual, equal, throws } from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  EARTH, FIRE, METAL, WATER, WOOD,
+  EARTH, FIRE, METAL, WATER, WOOD, FALSE, UNKNOWN, INCONSISTENT, KNOWN, TRUE,
   add, generate, generatedBy, max, min, mirror, multiply, overcome, overcomeBy, prevail, relation, succumb,
   and, andLukasiewicz, andWeak, divide, implies, impliesGodel, impliesLukasiewicz, inverse, median, nand, negate,
   nor, not, or, orLukasiewicz, orWeak, subtract, xnor, xor,
@@ -12,6 +12,14 @@ const table = op => states.map(a => states.map(b => op(a, b)));
 
 test('names follow the generating order', () => {
   deepEqual([WOOD, FIRE, EARTH, METAL, WATER], states);
+});
+
+test('Ferreira names are the same values (ff uu ii kk tt)', () => {
+  deepEqual([FALSE, UNKNOWN, INCONSISTENT, KNOWN, TRUE], states);
+  equal(not(TRUE), FALSE);
+  equal(not(INCONSISTENT), INCONSISTENT);
+  equal(and(KNOWN, UNKNOWN), UNKNOWN);
+  equal(andWeak(INCONSISTENT, FALSE), INCONSISTENT);
 });
 
 test('unary tables (25 cases)', () => {

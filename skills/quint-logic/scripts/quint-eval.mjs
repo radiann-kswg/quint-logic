@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Evaluate a five-phase (mod 5) expression with the package's own functions.
-// Usage: node quint-eval.mjs "<expression>" [name=0..4|木..水|wood..water ...] [--json]
+// Usage: node quint-eval.mjs "<expression>" [name=0..4|木..水|wood..water|false..true ...] [--json]
 // Variables left unassigned are enumerated as a table over 0..4 (木 火 土 金 水).
 import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -10,7 +10,8 @@ const MAX_FREE_VARIABLES = 3;
 const STATES = [0, 1, 2, 3, 4];
 const KANJI = '木火土金水';
 const VALUES = Object.fromEntries(STATES.flatMap(x =>
-  [[String(x), x], [KANJI[x], x], [['wood', 'fire', 'earth', 'metal', 'water'][x], x]]));
+  [[String(x), x], [KANJI[x], x], [['wood', 'fire', 'earth', 'metal', 'water'][x], x],
+   [['false', 'unknown', 'inconsistent', 'known', 'true'][x], x]]));
 // Every function of the package by its own name (case-insensitive), plus the Japanese names.
 const FUNCTIONS = {
   ...Object.fromEntries(Object.keys(quint).filter(name => typeof quint[name] === 'function')
@@ -126,7 +127,7 @@ function parseAssignment(text) {
   const match = /^([\p{L}_][\p{L}\p{N}_]*)=(.*)$/u.exec(text);
   const value = match?.[2].toLowerCase();
   if (!match || !Object.hasOwn(VALUES, value) || Object.hasOwn(VALUES, match[1].toLowerCase())) {
-    throw new QuintSyntaxError(`Invalid assignment "${text}" (use name=0..4, 木..水 or wood..water)`);
+    throw new QuintSyntaxError(`Invalid assignment "${text}" (use name=0..4, 木..水, wood..water or false..true)`);
   }
   return [match[1], VALUES[value]];
 }
@@ -135,8 +136,8 @@ function main(argv) {
   const json = argv.includes('--json');
   const args = argv.filter(arg => arg !== '--json');
   if (args.length === 0 || args[0] === '--help' || args[0] === '-h') {
-    console.log('Usage: node quint-eval.mjs "<expression>" [name=0..4|木..水|wood..water ...] [--json]');
-    console.log('Values: 0 木 wood, 1 火 fire, 2 土 earth, 3 金 metal, 4 水 water. Infix: + - * (mod 5), parentheses.');
+    console.log('Usage: node quint-eval.mjs "<expression>" [name=0..4|木..水|wood..water|false..true ...] [--json]');
+    console.log('Values: 0 木 wood false, 1 火 fire unknown, 2 土 earth inconsistent, 3 金 metal known, 4 水 water true. Infix: + - * (mod 5), parentheses.');
     console.log('Functions: generate 相生, overcome 相剋, overcomeBy, generatedBy, mirror 鏡映,');
     console.log('           add 和, relation 関係, multiply 積, min 小, max 大, prevail 勝, succumb 負,');
     console.log('           not 否定, and 論理積, or 論理和, nand, nor, xor, xnor, implies 含意,');
