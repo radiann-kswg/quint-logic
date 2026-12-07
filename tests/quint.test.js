@@ -86,6 +86,20 @@ test('five-phase identities', () => {
   }
 });
 
+test('four directions and the centre', () => {
+  // 東 木・南 火・中央 土・西 金・北 水。README「四方の 4 つの行と、中央の土」の記述。
+  const [east, south, centre, west, north] = [WOOD, FIRE, EARTH, METAL, WATER];
+  deepEqual(states.filter(x => mirror(x) === x), [centre]);
+  deepEqual(states.map(x => mirror(x) - centre), states.map(x => centre - x));
+  deepEqual([east, south, centre, west, north].map(generate), [south, centre, west, north, east]);
+  equal(overcome(west), east);
+  equal(overcome(north), south);
+  equal(overcome(south), west);
+  deepEqual([south, west, east, north].map(x => relation(centre, x)), [4, 1, 3, 2]);
+  deepEqual([east, south, west, north].map(x => prevail(centre, x)), [east, centre, west, centre]);
+  for (let d = 0; d < 10; d += 1) equal(9 - d, 5 * (1 - Math.floor(d / 5)) + mirror(d % 5));
+});
+
 test('rejects anything other than the integers 0 to 4', () => {
   for (const input of [undefined, null, true, -1, 5, 1.5, '1', NaN, Infinity, 1n, {}, [1]]) {
     for (const op of [generate, overcome, overcomeBy, generatedBy, mirror]) {
