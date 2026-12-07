@@ -1,6 +1,6 @@
 {
   "name": "quint-logic",
-  "description": "Five-phase five-valued logic plugin by radiann-kswg",
+  "description": "Five-valued logic plugin by radiann-kswg",
   "owner": {
     "name": "radiann-kswg",
     "url": "https://github.com/radiann-kswg"
@@ -9,7 +9,7 @@
     {
       "name": "quint-logic",
       "source": "./",
-      "description": "Five-valued logic over the five phases (wood, fire, earth, metal, water) as arithmetic mod 5, for JavaScript, Unity C# and .NET C#."
+      "description": "Five-valued logic on the values 0..4: NOT / AND / OR / NAND / NOR / XOR and implication (Kleene, Lukasiewicz, Goedel, Bochvar forms) and arithmetic mod 5, with the five phases (wood, fire, earth, metal, water) as one reading of the values, for JavaScript, Unity C# and .NET C#."
     }
   ]
 }

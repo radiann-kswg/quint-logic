@@ -1,6 +1,6 @@
 namespace Radiann.Logic
 {
-    /// <summary>The five phases in generating order. All operations are arithmetic mod 5.</summary>
+    /// <summary>The five values 0..4 of the logic. The member names are the five phases in generating order, one reading of the values.</summary>
     public enum Quint
     {
         Wood = 0,
