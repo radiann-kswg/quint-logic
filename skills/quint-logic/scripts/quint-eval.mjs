@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Evaluate a five-phase (mod 5) expression with the package's own functions.
+// Evaluate a five-valued (0..4, mod 5) expression with the package's own functions.
 // Usage: node quint-eval.mjs "<expression>" [name=0..4|木..水|wood..water|false..true ...] [--json]
-// Variables left unassigned are enumerated as a table over 0..4 (木 火 土 金 水).
+// Variables left unassigned are enumerated as a table over 0..4 (shown with the phase names 木 火 土 金 水).
 import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import * as quint from '../../../js/quint.js';
