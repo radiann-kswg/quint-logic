@@ -20,6 +20,7 @@ test('evaluates values, functions and infix operators mod 5', () => {
   equal(evaluate(parse('overcomeBy(木) + generatedBy(木)')), 2);
   equal(evaluate(parse('関係(木, 火)')), 1);
   equal(evaluate(parse('mirror(min(1, 3)) - max(mirror(1), mirror(3))')), 0);
+  equal(evaluate(parse('勝(木, 金) + succumb(木, 土)')), 0);
 });
 
 test('enumerates unassigned variables over 0 to 4', () => {

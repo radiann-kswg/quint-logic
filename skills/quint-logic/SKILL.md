@@ -1,6 +1,6 @@
 ---
 name: quint-logic
-description: Five-valued logic over the five phases 木火土金水 (wood, fire, earth, metal, water = 0..4) as arithmetic mod 5 — 相生 X+1, 相剋 X+2, 鏡映 4−X, 和, 関係, 積, 小, 大. Use when evaluating or explaining 5値論理・五値論理・五行の演算・相生・相剋・quint・quinary logic・Bi-Quinary の五行側, building operation tables, or writing JavaScript / Unity C# / .NET C# code with the @radiann-kswg/quint-logic npm package, the com.radiann-kswg.quint-logic Unity package or the Radiann.QuintLogic NuGet package.
+description: Five-valued logic over the five phases 木火土金水 (wood, fire, earth, metal, water = 0..4) as arithmetic mod 5 — 相生 X+1, 相剋 X+2, 鏡映 4−X, 和, 関係, 積, 小, 大, 勝, 負. Use when evaluating or explaining 5値論理・五値論理・五行の演算・相生・相剋・quint・quinary logic・Bi-Quinary の五行側, building operation tables, or writing JavaScript / Unity C# / .NET C# code with the @radiann-kswg/quint-logic npm package, the com.radiann-kswg.quint-logic Unity package or the Radiann.QuintLogic NuGet package.
 argument-hint: "[expression] [name=0..4|木..水|wood..water ...]"
 ---
 
@@ -18,10 +18,10 @@ argument-hint: "[expression] [name=0..4|木..水|wood..water ...]"
 | --- | --- | --- |
 | NOT | 相生 `generate`／鏡映 `mirror` | 相生は 1 つ先へ進む巡回で、5 回で元に戻る。鏡映は 2 回で元に戻る |
 | XOR | 和 `add`／関係 `relation` | 和は `a+b`、関係は `b−a` |
-| AND | 積 `multiply`／小 `min` | 積は `a·b` |
-| OR | 大 `max` | |
+| AND | 積 `multiply`／小 `min`／負 `succumb` | 積は `a·b` |
+| OR | 大 `max`／勝 `prevail` | |
 
-三値論理（trit-logic の Strong Kleene）は `false < null < true` という 1 本の順序の上で NOT・AND・OR を定めます。五行は巡回していて上下がありません。小・大は数値の順序 `0<1<2<3<4` による演算で、五行としての意味は持ちません。「未確定」を表す値もありません。
+三値論理（trit-logic の Strong Kleene）は `false < null < true` という 1 本の順序の上で NOT・AND・OR を定めます。五行は巡回していて上下がありません。小・大は数値の順序 `0<1<2<3<4` による演算で、五行としての意味は持ちません。五行の関係（相生・相剋）で 2 つの値から 1 つを選ぶのが勝・負です。「未確定」を表す値もありません。
 
 ## 演算表
 
@@ -65,6 +65,16 @@ argument-hint: "[expression] [name=0..4|木..水|wood..water ...]"
 
 `min(a, b)` と `max(a, b)` は数値の小さい方・大きい方です。
 
+| `prevail(a, b)` 勝 | 木 | 火 | 土 | 金 | 水 |
+| --- | --- | --- | --- | --- | --- |
+| **木** | 木 | 火 | 木 | 金 | 木 |
+| **火** | 火 | 火 | 土 | 火 | 水 |
+| **土** | 木 | 土 | 土 | 金 | 土 |
+| **金** | 金 | 火 | 金 | 金 | 水 |
+| **水** | 木 | 水 | 土 | 水 | 水 |
+
+勝は、相剋の組（木と土など）では剋す側、相生の組（木と火など）では生じられる側、同じ行どうしではその行を返します。`relation(a, b)` が 1 か 3 なら b、0・2・4 なら a です。負 `succumb(a, b)` は選ばれなかった方を返します。この 2 つは上流の演算仕様にはまだ無く、このパッケージで定めた演算です。
+
 ## 性質（説明するときの注意）
 
 - 相生 `generate` は 5 回で元に戻り、2 回では戻らない。逆は `generatedBy`。相剋 `overcome` は相生を 2 回行ったもので、逆は `overcomeBy`。鏡映 `mirror` は 2 回で元に戻る。
@@ -73,7 +83,8 @@ argument-hint: "[expression] [name=0..4|木..水|wood..water ...]"
 - 2 倍すると、相生の一巡（木火土金水）が相剋の一巡（木土水火金）に写る: `multiply(2, generate(x)) = overcome(multiply(2, x))`。
 - 小・大は鏡映とド・モルガン則を満たす: `mirror(min(a, b)) = max(mirror(a), mirror(b))`。
 - 和と積と定数で、任意の五値関数を表せる。`1 − (x − c)⁴` が「x = c のとき 1、ほかは 0」になるため。0 以外の値には積の逆元がある（`1·1`、`2·3`、`4·4` が 1）。
-- 相剋を勝敗として扱う二項演算は定義していない。
+- 勝・負は交換律・冪等律・吸収律（`prevail(a, succumb(a, b)) = a`）を満たすが、結合律は満たさない。どの行にも勝つ行と負ける行が 2 つずつあり、いちばん強い行が無いため。3 つ以上の値に続けて使うと、順番で結果が変わる。
+- 鏡映は勝と負を入れ替える: `mirror(prevail(a, b)) = succumb(mirror(a), mirror(b))`。相生は勝・負をそのまま通す: `generate(prevail(a, b)) = prevail(generate(a), generate(b))`。
 - 陰陽（2 値）はこのパッケージに入っていない。二値の NOT・XOR・AND・OR をそのまま使う。十進桁 `d = 5Y + X` の加算や繰り上がりも入っていない。
 
 ## 式を評価するとき
@@ -85,7 +96,7 @@ node "${CLAUDE_PLUGIN_ROOT}/skills/quint-logic/scripts/quint-eval.mjs" "<式>" [
 ```
 
 - 値: `0`〜`4`、`木` `火` `土` `金` `水`、`wood` `fire` `earth` `metal` `water`（大文字小文字を区別しない）。
-- 関数: `generate` `overcome` `overcomeBy` `generatedBy` `mirror` `add` `relation` `multiply` `min` `max`。日本語の別名は `相生` `相剋` `鏡映` `和` `関係` `積` `小` `大`。
+- 関数: `generate` `overcome` `overcomeBy` `generatedBy` `mirror` `add` `relation` `multiply` `min` `max` `prevail` `succumb`。日本語の別名は `相生` `相剋` `鏡映` `和` `関係` `積` `小` `大` `勝` `負`。
 - 中置演算子: `+`（和）、`-`（`a - b` は `relation(b, a)`）、`*`（積）と括弧。`*` が `+` `-` より先。単項の `-` は無い。
 - 値を与えた変数はその値で評価し、値を与えなかった変数は 0〜4 を総当たりして Markdown の表を出す（未割り当ての変数は 3 個まで）。
 - 結果は `3 金` のように数と行の名前で出す。`--json` を付けると `{ expression, assigned, variables, rows }` を数値の JSON で出す。
@@ -96,6 +107,7 @@ node "${CLAUDE_PLUGIN_ROOT}/skills/quint-logic/scripts/quint-eval.mjs" "<式>" [
 ```sh
 node "${CLAUDE_PLUGIN_ROOT}/skills/quint-logic/scripts/quint-eval.mjs" "金 + 土"                 # => 0 木
 node "${CLAUDE_PLUGIN_ROOT}/skills/quint-logic/scripts/quint-eval.mjs" "relation(a, b)" a=木     # b の表
+node "${CLAUDE_PLUGIN_ROOT}/skills/quint-logic/scripts/quint-eval.mjs" "勝(木, 金)"              # => 3 金
 node "${CLAUDE_PLUGIN_ROOT}/skills/quint-logic/scripts/quint-eval.mjs" "1 - (x-c)*(x-c)*(x-c)*(x-c)" c=2
 ```
 
@@ -110,12 +122,13 @@ npm install git+https://github.com/radiann-kswg/quint-logic.git#v0.1.0
 ```
 
 ```js
-import { WOOD, FIRE, EARTH, METAL, WATER, generate, overcome, mirror, add, relation } from '@radiann-kswg/quint-logic';
+import { WOOD, FIRE, EARTH, METAL, WATER, generate, overcome, mirror, add, relation, prevail } from '@radiann-kswg/quint-logic';
 generate(WATER);        // 0 (WOOD)
 overcome(WOOD);         // 2 (EARTH)
 mirror(FIRE);           // 3 (METAL)
 add(METAL, EARTH);      // 0 (WOOD)
 relation(WOOD, EARTH);  // 2: 木が土を剋す
+prevail(WOOD, METAL);   // 3 (METAL): 金が木を剋す
 ```
 
 - 値は整数 `0`〜`4`。`WOOD`〜`WATER` はその定数。それ以外（範囲外の数、小数、文字列、`null`、`undefined` など）は `RangeError`。
@@ -133,7 +146,7 @@ Quint next = Quint.Water.Generate();              // Wood
 Quint relation = Quint.Wood.Relation(Quint.Earth); // Earth（2: 木が土を剋す）
 ```
 
-- 値は `enum Quint { Wood, Fire, Earth, Metal, Water }`（0〜4）。拡張メソッド `Generate` `Overcome` `OvercomeBy` `GeneratedBy` `Mirror` `Add` `Relation` `Multiply` `Min` `Max` を提供する。
+- 値は `enum Quint { Wood, Fire, Earth, Metal, Water }`（0〜4）。拡張メソッド `Generate` `Overcome` `OvercomeBy` `GeneratedBy` `Mirror` `Add` `Relation` `Multiply` `Min` `Max` `Prevail` `Succumb` を提供する。
 - `(Quint)5` のような範囲外の値は `ArgumentOutOfRangeException`。
 - `Relation` の結果も `Quint` で返る。行の名前としてではなく 0〜4 の関係の値として読む（`(int)` に変換すると読みやすい）。
 - 名前空間は trit-logic と同じ `Radiann.Logic`。クラス名が違うので併用できる。
@@ -145,4 +158,4 @@ Quint relation = Quint.Wood.Relation(Quint.Earth); // Earth（2: 木が土を剋
 
 ## テスト
 
-リポジトリのルートで `npm test`。Windows では `powershell -NoProfile -File tests/Test-QuintLogic.ps1` で C# 側の 150 ケースも確認できる。
+リポジトリのルートで `npm test`。Windows では `powershell -NoProfile -File tests/Test-QuintLogic.ps1` で C# 側の 200 ケースも確認できる。

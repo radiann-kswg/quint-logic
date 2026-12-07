@@ -13,8 +13,9 @@ JavaScript、Unity C#、.NET C# で五行（木・火・土・金・水）を 5 
 | 関係 `relation` | `b−a` | 0 比和、1 a が b を生む、2 a が b を剋す、3 b が a を剋す、4 b が a を生む |
 | 積 `multiply` | `a·b` | |
 | 小 `min`／大 `max` | | 数値の順序 `0<1<2<3<4` によるもので、五行上の意味は持たない |
+| 勝 `prevail`／負 `succumb` | | 五行の関係による選択。勝は相剋の組では剋す側、相生の組では生じられる側、同じ行ではその行。負は選ばれなかった方 |
 
-二値の NOT・XOR・AND は、五行ではそれぞれ相生と鏡映、和と関係、積と小の 2 つに分かれます。演算の定義は [BiQuinaryDecimalistStructure の演算仕様](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/docs/ARCHITECTURE.md)「五行・陰陽の論理演算」に従います。陰陽（2 値）と十進桁の繰り上がりは含みません。数への割り当ては回路用のもので、伝統的な数と五行の対応とは一致せず、占術上の意味は主張しません。
+二値の NOT・XOR・AND は、五行ではそれぞれ相生と鏡映、和と関係、積と小の 2 つに分かれます。演算の定義は [BiQuinaryDecimalistStructure の演算仕様](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/docs/ARCHITECTURE.md)「五行・陰陽の論理演算」に従います。勝・負はその仕様にまだ無く、このパッケージで定めた演算で、結合律を満たしません（いちばん強い行が無いため）。陰陽（2 値）と十進桁の繰り上がりは含みません。数への割り当ては回路用のもので、伝統的な数と五行の対応とは一致せず、占術上の意味は主張しません。
 
 ## JavaScript (ES modules)
 
@@ -23,12 +24,13 @@ npm install git+https://github.com/radiann-kswg/quint-logic.git#v0.1.0
 ```
 
 ```js
-import { WOOD, FIRE, EARTH, METAL, WATER, generate, overcome, mirror, add, relation } from '@radiann-kswg/quint-logic';
+import { WOOD, FIRE, EARTH, METAL, WATER, generate, overcome, mirror, add, relation, prevail } from '@radiann-kswg/quint-logic';
 generate(WATER);        // 0 (WOOD)
 overcome(WOOD);         // 2 (EARTH)
 mirror(FIRE);           // 3 (METAL)
 add(METAL, EARTH);      // 0 (WOOD)
 relation(WOOD, EARTH);  // 2: 木が土を剋す
+prevail(WOOD, METAL);   // 3 (METAL): 金が木を剋す
 ```
 
 値は整数 `0`〜`4` で、`WOOD`〜`WATER` はその定数です。それ以外の値は `RangeError` になります。独自の型は追加しません。
@@ -48,7 +50,7 @@ Quint next = Quint.Water.Generate();               // Wood
 Quint relation = Quint.Wood.Relation(Quint.Earth); // Earth（2: 木が土を剋す）
 ```
 
-`enum Quint { Wood, Fire, Earth, Metal, Water }` と、その拡張メソッド `Generate` / `Overcome` / `OvercomeBy` / `GeneratedBy` / `Mirror` / `Add` / `Relation` / `Multiply` / `Min` / `Max` を用意しています。範囲外の値は `ArgumentOutOfRangeException` になります。
+`enum Quint { Wood, Fire, Earth, Metal, Water }` と、その拡張メソッド `Generate` / `Overcome` / `OvercomeBy` / `GeneratedBy` / `Mirror` / `Add` / `Relation` / `Multiply` / `Min` / `Max` / `Prevail` / `Succumb` を用意しています。範囲外の値は `ArgumentOutOfRangeException` になります。
 
 ## C# (.NET)
 

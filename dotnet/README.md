@@ -12,6 +12,7 @@ Quint.Wood.Overcome();             // Earth (X+2)
 Quint.Fire.Mirror();               // Metal (4-X)
 Quint.Metal.Add(Quint.Earth);      // Wood
 Quint.Wood.Relation(Quint.Earth);  // Earth = 2: left overcomes right
+Quint.Wood.Prevail(Quint.Metal);   // Metal: the overcoming one of the pair
 ```
 
 Targets .NET Standard 2.0, so it works on .NET Framework 4.6.1+, .NET Core 2.0+ and .NET 5+.

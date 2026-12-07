@@ -18,6 +18,8 @@ namespace Radiann.Logic
             int[,] multiply = { { 0, 0, 0, 0, 0 }, { 0, 1, 2, 3, 4 }, { 0, 2, 4, 1, 3 }, { 0, 3, 1, 4, 2 }, { 0, 4, 3, 2, 1 } };
             int[,] min = { { 0, 0, 0, 0, 0 }, { 0, 1, 1, 1, 1 }, { 0, 1, 2, 2, 2 }, { 0, 1, 2, 3, 3 }, { 0, 1, 2, 3, 4 } };
             int[,] max = { { 0, 1, 2, 3, 4 }, { 1, 1, 2, 3, 4 }, { 2, 2, 2, 3, 4 }, { 3, 3, 3, 3, 4 }, { 4, 4, 4, 4, 4 } };
+            int[,] prevail = { { 0, 1, 0, 3, 0 }, { 1, 1, 2, 1, 4 }, { 0, 2, 2, 3, 2 }, { 3, 1, 3, 3, 4 }, { 0, 4, 2, 4, 4 } };
+            int[,] succumb = { { 0, 0, 2, 0, 4 }, { 0, 1, 1, 3, 1 }, { 2, 1, 2, 2, 4 }, { 0, 3, 2, 3, 3 }, { 4, 1, 4, 3, 4 } };
             for (int i = 0; i < 5; i++)
             {
                 Quint a = (Quint)i;
@@ -34,6 +36,8 @@ namespace Radiann.Logic
                     Check("Multiply", i, j, a.Multiply(b), multiply[i, j]);
                     Check("Min", i, j, a.Min(b), min[i, j]);
                     Check("Max", i, j, a.Max(b), max[i, j]);
+                    Check("Prevail", i, j, a.Prevail(b), prevail[i, j]);
+                    Check("Succumb", i, j, a.Succumb(b), succumb[i, j]);
                 }
             }
             if (Quint.Wood.Relation(Quint.Fire) != Quint.Fire || Quint.Metal.Overcome() != Quint.Wood)
@@ -48,6 +52,8 @@ namespace Radiann.Logic
                 Rejects(delegate { Quint.Wood.Multiply((Quint)bad); });
                 Rejects(delegate { Quint.Wood.Min((Quint)bad); });
                 Rejects(delegate { ((Quint)bad).Max(Quint.Wood); });
+                Rejects(delegate { ((Quint)bad).Prevail(Quint.Wood); });
+                Rejects(delegate { Quint.Wood.Succumb((Quint)bad); });
             }
         }
 
@@ -67,4 +73,4 @@ namespace Radiann.Logic
 }
 '@) -Language CSharp
 [Radiann.Logic.QuintLogicTests]::Run()
-Write-Output 'Passed all 150 quint cases.'
+Write-Output 'Passed all 200 quint cases.'

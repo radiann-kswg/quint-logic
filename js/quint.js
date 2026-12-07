@@ -26,3 +26,6 @@ export function multiply(a, b) { return (quint(a) * quint(b)) % 5; }
 // 小・大: 数値の順序 0<1<2<3<4 によるもので、五行上の意味は持たない
 export function min(a, b) { return Math.min(quint(a), quint(b)); }
 export function max(a, b) { return Math.max(quint(a), quint(b)); }
+// 勝・負: 五行の関係で決まる選択。相剋の組では剋す側、相生の組では生じられる側が勝つ。比和はその行
+export function prevail(a, b) { return relation(a, b) % 2 ? b : a; }
+export function succumb(a, b) { return relation(a, b) % 2 ? a : b; }

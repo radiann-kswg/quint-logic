@@ -2,7 +2,7 @@ import { deepEqual, equal, throws } from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   EARTH, FIRE, METAL, WATER, WOOD,
-  add, generate, generatedBy, max, min, mirror, multiply, overcome, overcomeBy, relation,
+  add, generate, generatedBy, max, min, mirror, multiply, overcome, overcomeBy, prevail, relation, succumb,
 } from '@radiann-kswg/quint-logic';
 
 const states = [0, 1, 2, 3, 4];
@@ -20,7 +20,7 @@ test('unary tables (25 cases)', () => {
   deepEqual(states.map(mirror), [4, 3, 2, 1, 0]);
 });
 
-test('binary tables (125 cases)', () => {
+test('binary tables (175 cases)', () => {
   deepEqual(table(add), [
     [0, 1, 2, 3, 4], [1, 2, 3, 4, 0], [2, 3, 4, 0, 1], [3, 4, 0, 1, 2], [4, 0, 1, 2, 3],
   ]);
@@ -36,6 +36,32 @@ test('binary tables (125 cases)', () => {
   deepEqual(table(max), [
     [0, 1, 2, 3, 4], [1, 1, 2, 3, 4], [2, 2, 2, 3, 4], [3, 3, 3, 3, 4], [4, 4, 4, 4, 4],
   ]);
+  deepEqual(table(prevail), [
+    [0, 1, 0, 3, 0], [1, 1, 2, 1, 4], [0, 2, 2, 3, 2], [3, 1, 3, 3, 4], [0, 4, 2, 4, 4],
+  ]);
+  deepEqual(table(succumb), [
+    [0, 0, 2, 0, 4], [0, 1, 1, 3, 1], [2, 1, 2, 2, 4], [0, 3, 2, 3, 3], [4, 1, 4, 3, 4],
+  ]);
+});
+
+test('prevail and succumb follow generating and overcoming', () => {
+  deepEqual([prevail(WOOD, EARTH), prevail(WOOD, METAL), prevail(WOOD, FIRE), prevail(WOOD, WATER)],
+    [WOOD, METAL, FIRE, WOOD]); // 木剋土、金剋木、木生火、水生木
+  for (const a of states) {
+    equal(prevail(a, a), a);
+    equal(prevail(a, overcome(a)), a);
+    equal(prevail(a, generate(a)), generate(a));
+    for (const b of states) {
+      equal(prevail(a, b), prevail(b, a));
+      deepEqual([prevail(a, b), succumb(a, b)].sort(), [a, b].sort());
+      equal(prevail(a, succumb(a, b)), a);                               // 吸収律
+      equal(succumb(a, prevail(a, b)), a);
+      equal(mirror(prevail(a, b)), succumb(mirror(a), mirror(b)));       // 鏡映は勝と負を入れ替える
+      equal(generate(prevail(a, b)), prevail(generate(a), generate(b))); // 巡りをずらしても同じ
+    }
+  }
+  equal(prevail(prevail(WOOD, FIRE), EARTH), EARTH);                     // 結合律は成り立たない
+  equal(prevail(WOOD, prevail(FIRE, EARTH)), WOOD);
 });
 
 // BiQuinaryDecimalistStructure docs/ARCHITECTURE.md「五行・陰陽の論理演算」の性質
@@ -65,7 +91,7 @@ test('rejects anything other than the integers 0 to 4', () => {
     for (const op of [generate, overcome, overcomeBy, generatedBy, mirror]) {
       throws(() => op(input), RangeError);
     }
-    for (const op of [add, relation, multiply, min, max]) {
+    for (const op of [add, relation, multiply, min, max, prevail, succumb]) {
       throws(() => op(0, input), RangeError);
       throws(() => op(input, 0), RangeError);
     }

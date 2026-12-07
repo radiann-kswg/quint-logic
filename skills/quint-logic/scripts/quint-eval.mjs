@@ -15,7 +15,7 @@ const FUNCTIONS = {
   generate: 'generate', 相生: 'generate', overcome: 'overcome', 相剋: 'overcome',
   overcomeby: 'overcomeBy', generatedby: 'generatedBy', mirror: 'mirror', 鏡映: 'mirror',
   add: 'add', 和: 'add', relation: 'relation', 関係: 'relation', multiply: 'multiply', 積: 'multiply',
-  min: 'min', 小: 'min', max: 'max', 大: 'max',
+  min: 'min', 小: 'min', max: 'max', 大: 'max', prevail: 'prevail', 勝: 'prevail', succumb: 'succumb', 負: 'succumb',
 };
 const INFIX = {
   '+': quint.add,
@@ -129,7 +129,7 @@ function main(argv) {
     console.log('Usage: node quint-eval.mjs "<expression>" [name=0..4|木..水|wood..water ...] [--json]');
     console.log('Values: 0 木 wood, 1 火 fire, 2 土 earth, 3 金 metal, 4 水 water. Infix: + - * (mod 5), parentheses.');
     console.log('Functions: generate 相生, overcome 相剋, overcomeBy, generatedBy, mirror 鏡映,');
-    console.log('           add 和, relation 関係, multiply 積, min 小, max 大.');
+    console.log('           add 和, relation 関係, multiply 積, min 小, max 大, prevail 勝, succumb 負.');
     return args.length === 0 ? 2 : 0;
   }
   try {

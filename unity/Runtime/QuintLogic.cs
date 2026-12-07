@@ -56,5 +56,18 @@ namespace Radiann.Logic
         {
             return (Quint)System.Math.Max(Check(left, "left"), Check(right, "right"));
         }
+        /// <summary>
+        /// The phase that prevails by the five-phase relation: the overcoming one of an overcoming pair,
+        /// the generated one of a generating pair, or the phase itself when both are the same.
+        /// </summary>
+        public static Quint Prevail(this Quint left, Quint right)
+        {
+            return (int)left.Relation(right) % 2 == 1 ? right : left;
+        }
+        /// <summary>The other one of the pair: the phase that does not prevail.</summary>
+        public static Quint Succumb(this Quint left, Quint right)
+        {
+            return (int)left.Relation(right) % 2 == 1 ? left : right;
+        }
     }
 }
