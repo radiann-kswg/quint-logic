@@ -1,0 +1,74 @@
+import { deepEqual, equal, throws } from 'node:assert/strict';
+import { test } from 'node:test';
+import {
+  EARTH, FIRE, METAL, WATER, WOOD,
+  add, generate, generatedBy, max, min, mirror, multiply, overcome, overcomeBy, relation,
+} from '@radiann-kswg/quint-logic';
+
+const states = [0, 1, 2, 3, 4];
+const table = op => states.map(a => states.map(b => op(a, b)));
+
+test('names follow the generating order', () => {
+  deepEqual([WOOD, FIRE, EARTH, METAL, WATER], states);
+});
+
+test('unary tables (25 cases)', () => {
+  deepEqual(states.map(generate), [1, 2, 3, 4, 0]);
+  deepEqual(states.map(overcome), [2, 3, 4, 0, 1]);
+  deepEqual(states.map(overcomeBy), [3, 4, 0, 1, 2]);
+  deepEqual(states.map(generatedBy), [4, 0, 1, 2, 3]);
+  deepEqual(states.map(mirror), [4, 3, 2, 1, 0]);
+});
+
+test('binary tables (125 cases)', () => {
+  deepEqual(table(add), [
+    [0, 1, 2, 3, 4], [1, 2, 3, 4, 0], [2, 3, 4, 0, 1], [3, 4, 0, 1, 2], [4, 0, 1, 2, 3],
+  ]);
+  deepEqual(table(relation), [
+    [0, 1, 2, 3, 4], [4, 0, 1, 2, 3], [3, 4, 0, 1, 2], [2, 3, 4, 0, 1], [1, 2, 3, 4, 0],
+  ]);
+  deepEqual(table(multiply), [
+    [0, 0, 0, 0, 0], [0, 1, 2, 3, 4], [0, 2, 4, 1, 3], [0, 3, 1, 4, 2], [0, 4, 3, 2, 1],
+  ]);
+  deepEqual(table(min), [
+    [0, 0, 0, 0, 0], [0, 1, 1, 1, 1], [0, 1, 2, 2, 2], [0, 1, 2, 3, 3], [0, 1, 2, 3, 4],
+  ]);
+  deepEqual(table(max), [
+    [0, 1, 2, 3, 4], [1, 1, 2, 3, 4], [2, 2, 2, 3, 4], [3, 3, 3, 3, 4], [4, 4, 4, 4, 4],
+  ]);
+});
+
+// BiQuinaryDecimalistStructure docs/ARCHITECTURE.md「五行・陰陽の論理演算」の性質
+test('five-phase identities', () => {
+  // 木生火・火生土・土生金・金生水・水生木、木剋土・土剋水・水剋火・火剋金・金剋木
+  deepEqual([relation(WOOD, FIRE), relation(WATER, WOOD)], [1, 1]);
+  deepEqual([relation(WOOD, EARTH), relation(METAL, WOOD), relation(WOOD, METAL)], [2, 2, 3]);
+  for (const a of states) {
+    equal(generatedBy(generate(a)), a);
+    equal(overcomeBy(overcome(a)), a);
+    equal(mirror(mirror(a)), a);
+    equal(relation(a, generate(a)), 1);
+    equal(relation(a, overcome(a)), 2);
+    equal(multiply(2, generate(a)), overcome(multiply(2, a))); // 2倍は相生の巡りを相剋の巡りへ写す
+    for (const b of states) {
+      equal(relation(a, b), generate(add(b, mirror(a))));       // 関係 = 鏡映して足し、1進める
+      equal(add(a, relation(a, b)), b);
+      equal(mirror(min(a, b)), max(mirror(a), mirror(b)));      // ド・モルガン則
+      const t = relation(b, a), t4 = multiply(multiply(t, t), multiply(t, t));
+      equal(relation(t4, 1), Number(a === b));                  // 指示関数 1-(a-b)^4
+    }
+  }
+});
+
+test('rejects anything other than the integers 0 to 4', () => {
+  for (const input of [undefined, null, true, -1, 5, 1.5, '1', NaN, Infinity, 1n, {}, [1]]) {
+    for (const op of [generate, overcome, overcomeBy, generatedBy, mirror]) {
+      throws(() => op(input), RangeError);
+    }
+    for (const op of [add, relation, multiply, min, max]) {
+      throws(() => op(0, input), RangeError);
+      throws(() => op(input, 0), RangeError);
+    }
+  }
+  deepEqual([add(-0, -0), min(-0, 0), multiply(-0, 3)], [0, 0, 0]);
+});
