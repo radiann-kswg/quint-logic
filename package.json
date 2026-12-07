@@ -8,7 +8,7 @@
     "js/quint.js"
   ],
   "scripts": {
-    "test": "node --test tests/quint.test.js tests/quint-eval.test.js"
+    "test": "node --test tests/quint.test.js tests/quint-eval.test.js tests/readme.test.js"
   },
   "license": "MIT",
   "repository": {
