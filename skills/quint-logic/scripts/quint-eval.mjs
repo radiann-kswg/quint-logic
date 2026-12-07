@@ -11,11 +11,14 @@ const STATES = [0, 1, 2, 3, 4];
 const KANJI = '木火土金水';
 const VALUES = Object.fromEntries(STATES.flatMap(x =>
   [[String(x), x], [KANJI[x], x], [['wood', 'fire', 'earth', 'metal', 'water'][x], x]]));
+// Every function of the package by its own name (case-insensitive), plus the Japanese names.
 const FUNCTIONS = {
-  generate: 'generate', 相生: 'generate', overcome: 'overcome', 相剋: 'overcome',
-  overcomeby: 'overcomeBy', generatedby: 'generatedBy', mirror: 'mirror', 鏡映: 'mirror',
-  add: 'add', 和: 'add', relation: 'relation', 関係: 'relation', multiply: 'multiply', 積: 'multiply',
-  min: 'min', 小: 'min', max: 'max', 大: 'max', prevail: 'prevail', 勝: 'prevail', succumb: 'succumb', 負: 'succumb',
+  ...Object.fromEntries(Object.keys(quint).filter(name => typeof quint[name] === 'function')
+    .map(name => [name.toLowerCase(), name])),
+  相生: 'generate', 相剋: 'overcome', 鏡映: 'mirror', 和: 'add', 関係: 'relation', 積: 'multiply',
+  小: 'min', 大: 'max', 勝: 'prevail', 負: 'succumb',
+  否定: 'not', 論理積: 'and', 論理和: 'or', 含意: 'implies', 中央値: 'median',
+  反数: 'negate', 差: 'subtract', 逆数: 'inverse', 商: 'divide',
 };
 const INFIX = {
   '+': quint.add,
@@ -25,7 +28,8 @@ const INFIX = {
 
 export class QuintSyntaxError extends Error {}
 
-export const label = x => `${x} ${KANJI[x]}`;
+// null marks a result that does not exist (a division by 0 木).
+export const label = x => (x === null ? '—' : `${x} ${KANJI[x]}`);
 
 function tokenize(source) {
   const tokens = [];
@@ -106,7 +110,12 @@ export function valueTable(source, assigned = {}) {
   }
   const rows = [];
   const walk = (index, env) => {
-    if (index === free.length) { rows.push({ inputs: { ...env }, result: evaluate(tree, env) }); return; }
+    if (index === free.length) {
+      let result = null;
+      try { result = evaluate(tree, env); } catch (error) { if (!(error instanceof RangeError)) throw error; }
+      rows.push({ inputs: { ...env }, result });
+      return;
+    }
     for (const state of STATES) walk(index + 1, { ...env, [free[index]]: state });
   };
   walk(0, { ...assigned });
@@ -129,7 +138,10 @@ function main(argv) {
     console.log('Usage: node quint-eval.mjs "<expression>" [name=0..4|木..水|wood..water ...] [--json]');
     console.log('Values: 0 木 wood, 1 火 fire, 2 土 earth, 3 金 metal, 4 水 water. Infix: + - * (mod 5), parentheses.');
     console.log('Functions: generate 相生, overcome 相剋, overcomeBy, generatedBy, mirror 鏡映,');
-    console.log('           add 和, relation 関係, multiply 積, min 小, max 大, prevail 勝, succumb 負.');
+    console.log('           add 和, relation 関係, multiply 積, min 小, max 大, prevail 勝, succumb 負,');
+    console.log('           not 否定, and 論理積, or 論理和, nand, nor, xor, xnor, implies 含意,');
+    console.log('           impliesLukasiewicz, impliesGodel, andLukasiewicz, orLukasiewicz, andWeak, orWeak,');
+    console.log('           median 中央値, negate 反数, subtract 差, inverse 逆数, divide 商 (— where undefined).');
     return args.length === 0 ? 2 : 0;
   }
   try {
@@ -138,6 +150,7 @@ function main(argv) {
     if (json) {
       console.log(JSON.stringify({ expression: args[0], assigned, ...table }));
     } else if (table.variables.length === 0) {
+      if (table.rows[0].result === null) throw new QuintSyntaxError('The expression divides by 0 (木) and has no value');
       console.log(label(table.rows[0].result));
     } else {
       const header = [...table.variables, args[0]];

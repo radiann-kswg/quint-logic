@@ -48,3 +48,20 @@ test('CLI prints a result, a table, JSON and exit codes', () => {
   equal(run('a', 'a=5').status, 2);
   equal(run('a', '木=1').status, 2);
 });
+
+test('evaluates the chain logic and the field operations', () => {
+  equal(evaluate(parse('nand(金, 火) + 論理和(木, 土)')), 0);
+  equal(evaluate(parse('NOT(火)')), 3);
+  equal(evaluate(parse('impliesLukasiewicz(3, 1)')), 2);
+  equal(evaluate(parse('median(木, 水, 土)')), 2);
+  equal(evaluate(parse('divide(1, 2) - 逆数(金)')), 1);
+  equal(evaluate(parse('差(1, 3) + negate(3)')), 0);
+  deepEqual(valueTable('divide(1, b)').rows.map(row => row.result), [null, 1, 3, 2, 4]);
+  deepEqual(valueTable('xor(a, 水) - 鏡映(a)').rows.map(row => row.result), [0, 0, 0, 0, 0]);
+  for (const source of ['nand(a)', 'median(a, b)', 'negate(a, b)', 'EARTH(a)']) {
+    throws(() => valueTable(source), QuintSyntaxError);
+  }
+  equal(run('divide(a, b)', 'a=1').stdout.trim().split(/\r?\n/)[2], '| 0 木 | — |');
+  equal(run('inverse(木)').status, 2);
+  deepEqual(JSON.parse(run('inverse(a)', 'a=0', '--json').stdout).rows, [{ inputs: { a: 0 }, result: null }]);
+});
