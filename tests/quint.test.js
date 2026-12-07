@@ -87,7 +87,7 @@ test('five-phase identities', () => {
 });
 
 test('four directions and the centre', () => {
-  // 東 木・南 火・中央 土・西 金・北 水。README「四方の 4 つの行と、中央の土」の記述。
+  // 東 木・南 火・中央 土・西 金・北 水。README「5 つの値の読み方（解釈の一例）」の記述。
   const [east, south, centre, west, north] = [WOOD, FIRE, EARTH, METAL, WATER];
   deepEqual(states.filter(x => mirror(x) === x), [centre]);
   deepEqual(states.map(x => mirror(x) - centre), states.map(x => centre - x));

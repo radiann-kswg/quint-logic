@@ -4,6 +4,10 @@ Five-valued logic over the five phases for plain C# / .NET. `Quint` is an enum i
 generating order (`Wood`, `Fire`, `Earth`, `Metal`, `Water` = 0..4) and every operation
 is arithmetic mod 5.
 
+What the five values stand for is not fixed by the package. Four attributes with Earth as the
+base between them, the four compass directions and the centre, or up / down / left / right and
+"no input" are all example readings; the operation tables are the same under any of them.
+
 ```csharp
 using Radiann.Logic;
 
