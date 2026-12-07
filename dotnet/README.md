@@ -1,8 +1,8 @@
 # RadianN.QuintLogic
 
 Five-valued logic on the values 0..4 for plain C# / .NET: a chain logic on the order
-0 < 1 < 2 < 3 < 4 (`Not`, `And`, `Or`, `Nand`, `Nor`, `Xor`, `Xnor`, `Implies`, the Lukasiewicz
-and Goedel connectives, `AndWeak` / `OrWeak`, `Median`) and the field operations that exist
+0 < 1 < 2 < 3 < 4 (`Not`, `And`, `Or`, `Nand`, `Nor`, `Xor`, `Xnor`, `Implies`, the Lukasiewicz,
+Goedel and Sugihara connectives, `AndWeak` / `OrWeak`, `Median`) and the field operations that exist
 because 5 is prime (`Add`, `Subtract`, `Negate`, `Multiply`, `Inverse`, `Divide`).
 
 What the five values stand for is not fixed by the package; every name is one reading of the

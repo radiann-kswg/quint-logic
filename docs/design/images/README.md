@@ -8,6 +8,7 @@
 - 0.2.0 で足した 5 枚（`three_views.png`・`chain_logic.png`・`chain_systems.png`・`field.png`・`only_five.png`）は、表のマスと計算例を `js/quint.js` の関数の実行結果から生成しました。図に書いた言い換え（`nand = not(and(a, b))` など、含意の式、4 で止まる足し算、逆数の組、2 勝 2 敗、四半回転を 2 回行うと鏡映になること）と、関数の数（3,125・5・4）も、作図時に総当たりで確かめています。
 - 図 11（`names.png`）は、README を「冒頭に要点、残りは折りたたみ」の構成にしたときに足しました。図に書いた語と式（定数名、C# の `enum Quint` と `QuintTruth` の名前、式評価で書ける語・記号・日本語名、演算の優先順位、範囲外の値の例外）は、作図時に `js/quint.js`・`unity/Runtime/QuintLogic.cs`・`skills/quint-logic/scripts/quint-eval.mjs` と照合しています。
 - 図 12（`prior.png`）は、README の「詳しく」の章のうち図が無かった「先行する五値論理との対応」に足しました。体系ごとの関数の割り当て、否定の 3 通りの結果、`andWeak`・`orWeak` が `and`・`or` と違うマス（4 つずつ）は、作図時に `js/quint.js` を実行して確かめています。
+- 0.5.0 で `impliesSugihara` を足したときに、図 3 と図 12 を出し直しました。図 3 は含意が 4 通りになり、Ferreira の値の割り当ては図 12 にまとめました（図 3 からは外しています）。図 12 は体系の表に Sugihara（RM₅）の行が入りました。`impliesSugihara` の式と「2 以上になるのは a が b 以下のときだけ」は、作図時に総当たりで確かめています。
 - 図の番号は作った順です。README に出てくる順ではありません（README は `names.png` が最初です）。README の画像の代替文には番号を書いていません。
 - 2×5 符号（陰陽と五行）と回路の図はここに置きません。それらは [BiQuinaryDecimalistStructure](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure) の `docs/design/images/` にあります。
 
@@ -15,7 +16,7 @@
 |---|---|---|---|---|
 | 1 | `three_views.png` | QuintViews | 同じ 5 つの値の 3 つの見方。輪（歩数）・一列（大小）・体（四則）と、それぞれに属する演算 | `README.md`「演算の早見表」、`docs/OPERATIONS.md` |
 | 2 | `chain_logic.png` | QuintChain | 一列の論理。`not` の表と、`and`・`or`・`nand`・`nor`・`xor` の 5×5 の表 | `README.md`「一列の論理」、`docs/OPERATIONS.md`、`js/quint.js` |
-| 3 | `chain_systems.png` | QuintSystems | 含意の 3 通り（`implies`・`impliesLukasiewicz`・`impliesGodel`）、`orLukasiewicz`・`andWeak` の表、Ferreira（2004）の値との割り当てと、その定数名 `FALSE`〜`TRUE` | `README.md`「含意と、ほかの体系の演算」、`docs/OPERATIONS.md`、`js/quint.js` |
+| 3 | `chain_systems.png` | QuintSystems | 含意の 4 通り（`implies`・`impliesLukasiewicz`・`impliesGodel`・`impliesSugihara`）と、`orLukasiewicz`・`andWeak` の表 | `README.md`「含意と、ほかの体系の演算」、`docs/OPERATIONS.md`、`js/quint.js` |
 | 4 | `field.png` | QuintField | 体の演算。`multiply`・`divide` の表、逆数の組、5 つ・4 つ・6 つの値での比較 | `README.md`「体の演算」、`docs/OPERATIONS.md`、`js/quint.js` の `multiply`・`inverse`・`divide` |
 | 5 | `only_five.png` | QuintOnlyFive | 5 つの値だからこそ成り立つこと。1 歩ずつ・2 歩ずつの巡回、2 勝 2 敗、四半回転、2 つの演算から作れる 1 入力の関数の数 | `README.md`「5 つの値だからこそ」、`docs/OPERATIONS.md`「5 つの値だからこそ」 |
 | 6 | `four_and_center.png` | QuintCompass | 解釈の一例。木・火・金・水を東・南・西・北に、土を中央に置いた配置と、土から見た 4 つの値との間柄。名札に方位・季節・十字キーの向きを添える | `README.md`「五行・方位・向きの読み方」、`js/quint.js` の `generate`・`relation`・`mirror` |
@@ -24,9 +25,9 @@
 | 9 | `prevail.png` | QuintPrevail | 勝 `prevail(a, b)` の 5×5 の表と、3 つの決まり | `README.md`「勝と負」、`js/quint.js` の `prevail`・`succumb` |
 | 10 | `binary_split.png` | QuintSplit | 二値の NOT・XOR・AND にあたる演算が 2 つずつあること | `README.md`「二値の演算は 2 つに分かれる」 |
 | 11 | `names.png` | QuintNames | 値と名前の早見表。値ごとの定数名（先行する五値論理・五行）と式評価で書ける語、同じ演算の 3 つの書き方（JavaScript・C#・式評価）、式評価だけの記号と日本語名 | `README.md`「5 つの値」「値の名前と予約語」、`js/quint.js`、`unity/Runtime/QuintLogic.cs`、`skills/quint-logic/scripts/quint-eval.mjs` |
-| 12 | `prior.png` | QuintPrior | 先行する五値論理との対応。体系（Kleene 流・Ł₅・G₅・P₅・Ferreira）ごとの否定・連言と選言・含意にあたる関数、値の読み替え、否定の 3 通り、`andWeak`・`orWeak` の表（`and`・`or` と違うマスに太枠） | `README.md`「先行する五値論理との対応」、`docs/OPERATIONS.md`「先行する五値論理との対応」 |
+| 12 | `prior.png` | QuintPrior | 先行する五値論理との対応。体系（Kleene 流・Ł₅・G₅・RM₅・P₅・Ferreira）ごとの否定・連言と選言・含意にあたる関数、値の読み替え、否定の 3 通り、`andWeak`・`orWeak` の表（`and`・`or` と違うマスに太枠） | `README.md`「先行する五値論理との対応」、`docs/OPERATIONS.md`「先行する五値論理との対応」 |
 
-書き出し: 2026-12-07。版 0.3.0 の内容に対応します。図 1〜5 は、タグ `v0.3.0` の後に、数を主にした形へ書き出し直しました（演算と版は変えていません）。図 6〜10 は v0.2.0 のときの書き出しのままです。図 11・12 は同じ日に足しました。
+書き出し: 2026-12-07。図 3・12 は版 0.5.0、ほかは版 0.3.0 の内容に対応します（0.4.0 では演算を変えていません）。図 1〜5 は、タグ `v0.3.0` の後に、数を主にした形へ書き出し直しました（演算と版は変えていません）。図 6〜10 は v0.2.0 のときの書き出しのままです。図 11・12 は同じ日に足しました。
 
 ## 図の約束
 

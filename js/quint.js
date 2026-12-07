@@ -53,6 +53,11 @@ export function impliesGodel(a, b) {
   const x = quint(a), y = quint(b);
   return x <= y ? 4 : y;
 }
+// Sugihara の 5 要素の鎖（−2〜2 を 0〜4 と数える）。RM の含意
+export function impliesSugihara(a, b) {
+  const x = quint(a), y = quint(b);
+  return x <= y ? Math.max(4 - x, y) : Math.min(4 - x, y);
+}
 // 弱い AND・OR: 真ん中の土が 1 つでもあれば土（Bochvar の形。Ferreira 2004 の認識的な ∧・∨）
 export function andWeak(a, b) {
   const x = quint(a), y = quint(b);

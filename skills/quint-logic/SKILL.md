@@ -1,6 +1,6 @@
 ---
 name: quint-logic
-description: Five-valued logic on the values 0..4 — the chain logic on 0<1<2<3<4 (NOT / AND / OR / NAND / NOR / XOR / implication in the Kleene, Łukasiewicz, Gödel and Bochvar five-valued forms), the truth values of Ferreira's five-valued logic (FALSE / UNKNOWN / INCONSISTENT / KNOWN / TRUE), the field operations of GF(5) (add, subtract, negate, multiply, inverse, divide), and, as one example reading, the five phases 木火土金水 (wood, fire, earth, metal, water) with the ring operations 相生 X+1, 相剋 X+2, 関係, 勝, 負. Use when evaluating or explaining 5値論理・五値論理・quint・quinary logic・五値の NAND/NOR/XOR/含意・mod 5 の割り算・五行の演算・相生・相剋・Bi-Quinary の五行側, the example readings of the five values (真偽の度合い / Ferreira の真理値 / 四属性と土用の基底 / 東西南北・中央 / 上下左右・未入力), building operation tables, or writing JavaScript / Unity C# / .NET C# code with the @radiann-kswg/quint-logic npm package, the com.radiann-kswg.quint-logic Unity package or the RadianN.QuintLogic NuGet package.
+description: Five-valued logic on the values 0..4 — the chain logic on 0<1<2<3<4 (NOT / AND / OR / NAND / NOR / XOR / implication in the Kleene, Łukasiewicz, Gödel, Sugihara RM5 and Bochvar five-valued forms), the truth values of Ferreira's five-valued logic (FALSE / UNKNOWN / INCONSISTENT / KNOWN / TRUE), the field operations of GF(5) (add, subtract, negate, multiply, inverse, divide), and, as one example reading, the five phases 木火土金水 (wood, fire, earth, metal, water) with the ring operations 相生 X+1, 相剋 X+2, 関係, 勝, 負. Use when evaluating or explaining 5値論理・五値論理・quint・quinary logic・五値の NAND/NOR/XOR/含意・mod 5 の割り算・五行の演算・相生・相剋・Bi-Quinary の五行側, the example readings of the five values (真偽の度合い / Ferreira の真理値 / 四属性と土用の基底 / 東西南北・中央 / 上下左右・未入力), building operation tables, or writing JavaScript / Unity C# / .NET C# code with the @radiann-kswg/quint-logic npm package, the com.radiann-kswg.quint-logic Unity package or the RadianN.QuintLogic NuGet package.
 argument-hint: "[expression] [name=0..4|false..true|木..水|wood..water ...]"
 ---
 
@@ -39,6 +39,7 @@ argument-hint: "[expression] [name=0..4|false..true|木..水|wood..water ...]"
 | `impliesLukasiewicz` | Łukasiewicz（Ł₅） | `min(4, 4 − a + b)`。`a ≤ b` なら 4 |
 | `andLukasiewicz` `orLukasiewicz` | Ł₅ の強い連言・選言 | `max(0, a + b − 4)`・`min(4, a + b)`。選言は 4 で止まる足し算 |
 | `impliesGodel` | Gödel（G₅） | `a ≤ b` なら 4、そうでなければ `b` |
+| `impliesSugihara` | 5 要素の Sugihara 鎖（RM₅） | `a ≤ b` なら `or(not(a), b)`、そうでなければ `and(not(a), b)`。指定値は 2 以上 |
 | `andWeak` `orWeak` | Bochvar・Weak Kleene の形 | 2 が 1 つでもあれば 2、無ければ小／大 |
 | `median` | 3 入力 | 3 つの値の真ん中。3 つめが 0・4 なら `and`・`or` |
 | `add` `negate` `subtract` | 体 | `a + b`・`−x`・`a − b`（mod 5）。`subtract(a, b) = relation(b, a)` |
@@ -47,7 +48,7 @@ argument-hint: "[expression] [name=0..4|false..true|木..水|wood..water ...]"
 - 一列の論理では、読み方の一例として 0 が偽、4 が真、その間が 3 段階の中間。値を 0・¼・½・¾・1 と読むと Łukasiewicz の五値論理の式そのもの。信号の向きと強さ（IEEE 1164 の `0` `L` `Z` `H` `1`）に当てる読み方もあるが、借りているのは並びだけで、IEEE 1164 の演算とは表が一致しない。
 - `not`・`and`・`or` は交換律・結合律・分配律・ド・モルガンの法則を満たす。3 つ以上の値をまとめるなら `and`・`or`・`median` が向く（勝・負は結合律を満たさない）。
 - Ferreira の五値論理（2004）は、ff 0・uu 1・ii 2・kk 3・tt 4 と割り当てると、¬・∧・∨ が `not`・`and`・`or`、もう 1 組の ∧・∨ が `andWeak`・`orWeak` と同じ表になる。論文のほかの否定や含意は入っていない。Belnap の四値に 1 つ足した形の五値論理も入っていない。
-- trit-logic の RM₃・McCarthy・`consensus`・`cycleUp`／`cycleDown`・`is*` に当たる関数は無い（巡回は `generate`・`generatedBy` がある）。
+- trit-logic の McCarthy・`consensus`・`cycleUp`／`cycleDown`・`is*` に当たる関数は無い（RM₃ の含意は `impliesSugihara`、巡回は `generate`・`generatedBy` がある）。
 - 5 つの値だからこそ成り立つこと: 割り算ができる（5 が素数）。1 歩ずつ（相生）も 2 歩ずつ（相剋）も 5 つすべてを巡る。違う 2 つの値の組は 1 歩違い 5 組と 2 歩違い 5 組に分かれる。どの値も 2 つに勝ち 2 つに負ける。2 を動かさない四半回転 `add(multiply(2, x), 3)` は 2 回で `not` になる。`generate` と `min` の 2 つでどんな関数も作れる（Post の定理）。
 - 和と積と定数で、任意の五値関数を表せる。`1 − (x − c)⁴` が「x = c のとき 1、ほかは 0」になるため。
 
@@ -161,7 +162,7 @@ node "${CLAUDE_PLUGIN_ROOT}/skills/quint-logic/scripts/quint-eval.mjs" "relation
 ### JavaScript（ES modules）
 
 ```sh
-npm install git+https://github.com/radiann-kswg/quint-logic.git#v0.4.0
+npm install git+https://github.com/radiann-kswg/quint-logic.git#v0.5.0
 ```
 
 ```js
@@ -198,9 +199,9 @@ Quint next = Quint.Water.Generate();                // Wood（0）
 
 導入方法:
 
-- **Unity**: Package Manager の **Install package from git URL** に `https://github.com/radiann-kswg/quint-logic.git?path=/unity#v0.4.0` を入力する。アセンブリ定義は `RadianN.QuintLogic`（`noEngineReferences: true`）。
+- **Unity**: Package Manager の **Install package from git URL** に `https://github.com/radiann-kswg/quint-logic.git?path=/unity#v0.5.0` を入力する。アセンブリ定義は `RadianN.QuintLogic`（`noEngineReferences: true`）。
 - **.NET（C#）**: `dotnet/RadianN.QuintLogic.csproj`（.NET Standard 2.0、PackageId `RadianN.QuintLogic`）を使う。リポジトリを手元に置いて `ProjectReference` で参照するか、`dotnet pack dotnet -c Release -o artifacts` で作った `.nupkg` をローカルソースとして `dotnet add package RadianN.QuintLogic --source ./artifacts` で追加する。nuget.org への公開は、所有者が行うまでは前提にしない。
 
 ## テスト
 
-リポジトリのルートで `npm test`。Windows では `powershell -NoProfile -File tests/Test-QuintLogic.ps1` で C# 側の 659 ケースも確認できる。
+リポジトリのルートで `npm test`。Windows では `powershell -NoProfile -File tests/Test-QuintLogic.ps1` で C# 側の 684 ケースも確認できる。

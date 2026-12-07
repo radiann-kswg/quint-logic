@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import {
   EARTH, FIRE, METAL, WATER, WOOD, FALSE, UNKNOWN, INCONSISTENT, KNOWN, TRUE,
   add, generate, generatedBy, max, min, mirror, multiply, overcome, overcomeBy, prevail, relation, succumb,
-  and, andLukasiewicz, andWeak, divide, implies, impliesGodel, impliesLukasiewicz, inverse, median, nand, negate,
+  and, andLukasiewicz, andWeak, divide, implies, impliesGodel, impliesLukasiewicz, impliesSugihara, inverse, median, nand, negate,
   nor, not, or, orLukasiewicz, orWeak, subtract, xnor, xor,
 } from '@radiann-kswg/quint-logic';
 
@@ -133,6 +133,7 @@ const chainTables = {
   impliesLukasiewicz: [impliesLukasiewicz,
     [[4, 4, 4, 4, 4], [3, 4, 4, 4, 4], [2, 3, 4, 4, 4], [1, 2, 3, 4, 4], [0, 1, 2, 3, 4]]],
   impliesGodel: [impliesGodel, [[4, 4, 4, 4, 4], [0, 4, 4, 4, 4], [0, 1, 4, 4, 4], [0, 1, 2, 4, 4], [0, 1, 2, 3, 4]]],
+  impliesSugihara: [impliesSugihara, [[4, 4, 4, 4, 4], [0, 3, 3, 3, 4], [0, 1, 2, 3, 4], [0, 1, 1, 3, 4], [0, 0, 0, 0, 4]]],
   andLukasiewicz: [andLukasiewicz,
     [[0, 0, 0, 0, 0], [0, 0, 0, 0, 1], [0, 0, 0, 1, 2], [0, 0, 1, 2, 3], [0, 1, 2, 3, 4]]],
   orLukasiewicz: [orLukasiewicz, [[0, 1, 2, 3, 4], [1, 2, 3, 4, 4], [2, 3, 4, 4, 4], [3, 4, 4, 4, 4], [4, 4, 4, 4, 4]]],
@@ -141,7 +142,7 @@ const chainTables = {
   subtract: [subtract, [[0, 4, 3, 2, 1], [1, 0, 4, 3, 2], [2, 1, 0, 4, 3], [3, 2, 1, 0, 4], [4, 3, 2, 1, 0]]],
 };
 
-test('tables of the chain logic and subtract (300 cases)', () => {
+test('tables of the chain logic and subtract (325 cases)', () => {
   for (const [name, [op, expected]] of Object.entries(chainTables)) deepEqual(table(op), expected, name);
 });
 
@@ -177,6 +178,22 @@ test('chain logic identities', () => {
   }
 });
 
+// Fussner・Galatos (2019) 例 2.6〜2.8: 整数の上の Sugihara モノイドの、−2〜2 の 5 要素の部分代数
+test('impliesSugihara is the implication of the 5-element Sugihara chain', () => {
+  const z = x => x - 2;                                                    // 値 x に当たる整数
+  const fusion = (x, y) => (Math.abs(x) === Math.abs(y) ? Math.min(x, y) : Math.abs(x) < Math.abs(y) ? y : x);
+  const arrow = (x, y) => (x <= y ? Math.max(-x, y) : Math.min(-x, y));
+  for (const a of states) {
+    equal(z(not(a)) + z(a), 0);
+    for (const b of states) {
+      equal(z(impliesSugihara(a, b)), arrow(z(a), z(b)));
+      equal(impliesSugihara(a, b) >= EARTH, a <= b);                       // 指定値（単位元 0 以上）は a ≤ b のときだけ
+      for (const c of states) equal(fusion(z(a), z(b)) <= z(c), z(a) <= arrow(z(b), z(c))); // 随伴
+    }
+    equal(fusion(z(a), 0), z(a));                                          // 単位元は 0（値 2）
+  }
+});
+
 test('wood, earth and water alone behave as false, null and true of trit-logic', () => {
   const three = [WATER, EARTH, WOOD]; // true, null, false
   const sub = op => three.map(a => three.map(b => op(a, b)));
@@ -187,6 +204,7 @@ test('wood, earth and water alone behave as false, null and true of trit-logic',
   deepEqual(sub(implies), [[4, 2, 0], [4, 2, 2], [4, 4, 4]]);
   deepEqual(sub(impliesLukasiewicz), [[4, 2, 0], [4, 4, 2], [4, 4, 4]]);
   deepEqual(sub(impliesGodel), [[4, 2, 0], [4, 4, 0], [4, 4, 4]]);
+  deepEqual(sub(impliesSugihara), [[4, 0, 0], [4, 2, 0], [4, 4, 4]]);     // trit-logic の impliesRM3
   deepEqual(sub(andWeak), [[4, 2, 0], [2, 2, 2], [0, 2, 0]]);
 });
 

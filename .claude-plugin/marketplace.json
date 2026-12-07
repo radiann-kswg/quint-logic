@@ -9,7 +9,7 @@
     {
       "name": "quint-logic",
       "source": "./",
-      "description": "Five-valued logic on the values 0..4: NOT / AND / OR / NAND / NOR / XOR and implication (Kleene, Lukasiewicz, Goedel, Bochvar forms) and arithmetic mod 5, with the five phases (wood, fire, earth, metal, water) as one reading of the values, for JavaScript, Unity C# and .NET C#."
+      "description": "Five-valued logic on the values 0..4: NOT / AND / OR / NAND / NOR / XOR and implication (Kleene, Lukasiewicz, Goedel, Sugihara, Bochvar forms) and arithmetic mod 5, with the five phases (wood, fire, earth, metal, water) as one reading of the values, for JavaScript, Unity C# and .NET C#."
     }
   ]
 }

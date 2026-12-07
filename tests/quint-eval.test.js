@@ -22,6 +22,7 @@ test('evaluates values, functions and infix operators mod 5', () => {
   equal(evaluate(parse('mirror(min(1, 3)) - max(mirror(1), mirror(3))')), 0);
   equal(evaluate(parse('勝(木, 金) + succumb(木, 土)')), 0);
   equal(evaluate(parse('not(true)')), 0);
+  equal(evaluate(parse('impliesSugihara(3, 2) + implies(3, 2)')), 3);
   equal(evaluate(parse('and(Known, unknown) + inconsistent + false')), 3);
 });
 

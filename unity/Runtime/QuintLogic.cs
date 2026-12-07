@@ -122,6 +122,14 @@ namespace RadianN.Logic
         {
             return Check(left, "left") <= Check(right, "right") ? Quint.Water : right;
         }
+        /// <summary>
+        /// Implication of the five-element Sugihara chain (-2..2 counted as 0..4), the matrix of RM:
+        /// Not(left) Or right when left is at most right, otherwise Not(left) And right.
+        /// </summary>
+        public static Quint ImpliesSugihara(this Quint left, Quint right)
+        {
+            return Check(left, "left") <= Check(right, "right") ? left.Mirror().Max(right) : left.Mirror().Min(right);
+        }
         /// <summary>Weak conjunction: Earth if either side is Earth, otherwise Min.</summary>
         public static Quint AndWeak(this Quint left, Quint right)
         {

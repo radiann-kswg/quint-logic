@@ -28,6 +28,7 @@ namespace RadianN.Logic
             int[,] implies = { { 4, 4, 4, 4, 4 }, { 3, 3, 3, 3, 4 }, { 2, 2, 2, 3, 4 }, { 1, 1, 2, 3, 4 }, { 0, 1, 2, 3, 4 } };
             int[,] impliesLukasiewicz = { { 4, 4, 4, 4, 4 }, { 3, 4, 4, 4, 4 }, { 2, 3, 4, 4, 4 }, { 1, 2, 3, 4, 4 }, { 0, 1, 2, 3, 4 } };
             int[,] impliesGodel = { { 4, 4, 4, 4, 4 }, { 0, 4, 4, 4, 4 }, { 0, 1, 4, 4, 4 }, { 0, 1, 2, 4, 4 }, { 0, 1, 2, 3, 4 } };
+            int[,] impliesSugihara = { { 4, 4, 4, 4, 4 }, { 0, 3, 3, 3, 4 }, { 0, 1, 2, 3, 4 }, { 0, 1, 1, 3, 4 }, { 0, 0, 0, 0, 4 } };
             int[,] andLukasiewicz = { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 1 }, { 0, 0, 0, 1, 2 }, { 0, 0, 1, 2, 3 }, { 0, 1, 2, 3, 4 } };
             int[,] orLukasiewicz = { { 0, 1, 2, 3, 4 }, { 1, 2, 3, 4, 4 }, { 2, 3, 4, 4, 4 }, { 3, 4, 4, 4, 4 }, { 4, 4, 4, 4, 4 } };
             int[,] andWeak = { { 0, 0, 2, 0, 0 }, { 0, 1, 2, 1, 1 }, { 2, 2, 2, 2, 2 }, { 0, 1, 2, 3, 3 }, { 0, 1, 2, 3, 4 } };
@@ -66,6 +67,7 @@ namespace RadianN.Logic
                     Check("Implies", i, j, a.Implies(b), implies[i, j]);
                     Check("ImpliesLukasiewicz", i, j, a.ImpliesLukasiewicz(b), impliesLukasiewicz[i, j]);
                     Check("ImpliesGodel", i, j, a.ImpliesGodel(b), impliesGodel[i, j]);
+                    Check("ImpliesSugihara", i, j, a.ImpliesSugihara(b), impliesSugihara[i, j]);
                     Check("AndLukasiewicz", i, j, a.AndLukasiewicz(b), andLukasiewicz[i, j]);
                     Check("OrLukasiewicz", i, j, a.OrLukasiewicz(b), orLukasiewicz[i, j]);
                     Check("AndWeak", i, j, a.AndWeak(b), andWeak[i, j]);
@@ -110,6 +112,8 @@ namespace RadianN.Logic
                 Rejects(delegate { Quint.Fire.Implies((Quint)bad); });
                 Rejects(delegate { ((Quint)bad).ImpliesLukasiewicz(Quint.Fire); });
                 Rejects(delegate { Quint.Fire.ImpliesGodel((Quint)bad); });
+                Rejects(delegate { ((Quint)bad).ImpliesSugihara(Quint.Fire); });
+                Rejects(delegate { Quint.Fire.ImpliesSugihara((Quint)bad); });
                 Rejects(delegate { ((Quint)bad).AndLukasiewicz(Quint.Fire); });
                 Rejects(delegate { Quint.Fire.OrLukasiewicz((Quint)bad); });
                 Rejects(delegate { Quint.Earth.AndWeak((Quint)bad); });

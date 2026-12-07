@@ -141,7 +141,8 @@ function main(argv) {
     console.log('Functions: generate 相生, overcome 相剋, overcomeBy, generatedBy, mirror 鏡映,');
     console.log('           add 和, relation 関係, multiply 積, min 小, max 大, prevail 勝, succumb 負,');
     console.log('           not 否定, and 論理積, or 論理和, nand, nor, xor, xnor, implies 含意,');
-    console.log('           impliesLukasiewicz, impliesGodel, andLukasiewicz, orLukasiewicz, andWeak, orWeak,');
+    console.log('           impliesLukasiewicz, impliesGodel, impliesSugihara, andLukasiewicz, orLukasiewicz,');
+    console.log('           andWeak, orWeak,');
     console.log('           median 中央値, negate 反数, subtract 差, inverse 逆数, divide 商 (— where undefined).');
     return args.length === 0 ? 2 : 0;
   }

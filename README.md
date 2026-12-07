@@ -22,7 +22,7 @@ JavaScript・Unity C#・.NET C#・Claude Code プラグインで使えます。�
 ## まず試す
 
 ```sh
-npm install git+https://github.com/radiann-kswg/quint-logic.git#v0.4.0
+npm install git+https://github.com/radiann-kswg/quint-logic.git#v0.5.0
 ```
 
 ```js
@@ -42,7 +42,7 @@ Unity C#・.NET・Claude Code プラグインでの入れ方は、下の「使�
 
 | 見方 | 決め手 | 演算 |
 | --- | --- | --- |
-| 一列 | 0 < 1 < 2 < 3 < 4 の大小 | `not`・`and`・`or`・`nand`・`nor`・`xor`・`xnor`・`implies`・`median`・`min`・`max`・`mirror`・`impliesLukasiewicz`・`andLukasiewicz`・`orLukasiewicz`・`impliesGodel`・`andWeak`・`orWeak` |
+| 一列 | 0 < 1 < 2 < 3 < 4 の大小 | `not`・`and`・`or`・`nand`・`nor`・`xor`・`xnor`・`implies`・`median`・`min`・`max`・`mirror`・`impliesLukasiewicz`・`andLukasiewicz`・`orLukasiewicz`・`impliesGodel`・`impliesSugihara`・`andWeak`・`orWeak` |
 | 体 | 5 で割った余りの四則 | `add`・`subtract`・`negate`・`multiply`・`inverse`・`divide` |
 | 輪 | 1 を足す向きの輪の上の歩数 | `generate`・`overcome`・`overcomeBy`・`generatedBy`・`relation`・`prevail`・`succumb` |
 
@@ -125,25 +125,36 @@ implies(3, 1); // 1: or(not(3), 1)
 </details>
 
 <details>
-<summary><b>含意と、ほかの体系の演算</b>　Kleene・Łukasiewicz・Gödel・Bochvar の五値版</summary>
+<summary><b>含意と、ほかの体系の演算</b>　Kleene・Łukasiewicz・Gödel・Sugihara・Bochvar の五値版</summary>
 
-![含意の 3 通り（implies・impliesLukasiewicz・impliesGodel）と、orLukasiewicz・andWeak の表、Ferreira の五値論理との割り当て](docs/design/images/chain_systems.png)
+![含意の 4 通り（implies・impliesLukasiewicz・impliesGodel・impliesSugihara）と、orLukasiewicz・andWeak の表](docs/design/images/chain_systems.png)
 
 | 演算 | 体系 | 決め方 |
 | --- | --- | --- |
 | `implies` | Kleene 流 | `or(not(a), b)` |
 | `impliesLukasiewicz` | Łukasiewicz（Ł₅） | a が b 以下なら 4。足りない分だけ 4 から下がる |
 | `impliesGodel` | Gödel（G₅） | a が b 以下なら 4。そうでなければ b |
+| `impliesSugihara` | Sugihara 鎖（RM₅） | a が b 以下なら `or(not(a), b)`。そうでなければ `and(not(a), b)` |
 | `andLukasiewicz`・`orLukasiewicz` | Łukasiewicz（Ł₅） | 選言は 4 で止まる足し算。連言はその裏返し |
 | `andWeak`・`orWeak` | Bochvar の形 | 2 が 1 つでもあれば 2。無ければ小さい方・大きい方 |
 | `median` | | 3 つの値の真ん中 |
 
+```js
+import { implies, impliesLukasiewicz, impliesGodel, impliesSugihara } from '@radiann-kswg/quint-logic';
+implies(3, 2);               // 2
+impliesLukasiewicz(3, 2);    // 3
+impliesGodel(3, 2);          // 2
+impliesSugihara(3, 2);       // 1
+```
+
+`a ≤ b` のとき、`impliesLukasiewicz` と `impliesGodel` は 4 を返します。`impliesSugihara` は 2 以上を返します。0・2・4 だけを使うと、`impliesSugihara` は trit-logic の `impliesRM3` と同じ表になります。
+
 </details>
 
 <details>
-<summary><b>先行する五値論理との対応</b>　Ferreira・Łukasiewicz・Gödel・Post</summary>
+<summary><b>先行する五値論理との対応</b>　Ferreira・Łukasiewicz・Gödel・Sugihara・Post</summary>
 
-![先行する五値論理との対応。体系ごとの否定・連言と選言・含意にあたる関数の表、値の読み替え（Ferreira の ff〜tt、Ł₅ の 0〜1）、否定の 3 通り、andWeak・orWeak が and・or と違う 4 マスずつ](docs/design/images/prior.png)
+![先行する五値論理との対応。体系（Kleene 流・Ł₅・G₅・RM₅・P₅・Ferreira）ごとの否定・連言と選言・含意にあたる関数の表、値の読み替え（Ferreira の ff〜tt、Ł₅ の 0〜1）、否定の 3 通り、andWeak・orWeak が and・or と違う 4 マスずつ](docs/design/images/prior.png)
 
 | 体系 | このパッケージでの書き方 |
 | --- | --- |
@@ -151,6 +162,7 @@ implies(3, 1); // 1: or(not(3), 1)
 | Kleene 流（一列の 5 値） | `not`・`and`・`or`・`implies` |
 | Łukasiewicz（Ł₅） | `not`・`and`・`or`・`impliesLukasiewicz`・`andLukasiewicz`・`orLukasiewicz`。値 0・¼・½・¾・1 を 0〜4 と数える |
 | Gödel（G₅） | `and`・`or`・`impliesGodel` |
+| Sugihara（RM₅） | `not`・`and`・`or`・`impliesSugihara` |
 | Post（P₅） | 巡回否定が `generatedBy`（1 を引く）、選言が `max` |
 
 Ferreira の五値論理（[A five-valued logic and a system](https://journal.info.unlp.edu.ar/JCST/article/view/891), JCS&T 4(3), 2004）は、値を tt（真）・kk（知られている可能性があり、矛盾は無い）・ii（矛盾）・uu（未知）・ff（偽）の 5 つとします。これを 4・3・2・1・0 に当てると、論文の否定・連言・選言の表が、このパッケージの演算と一致します。テストで 1 マスずつ照合しています。
@@ -297,6 +309,7 @@ prevail(WOOD, METAL);   // 3 (METAL): 金が木を剋す
 | `nand`／`nor`／`xor`／`xnor` | | `not(and)`／`not(or)`／`and(or(a, b), nand(a, b))`／`not(xor)` |
 | `implies` | `max(4−a, b)` | Kleene 流の含意 |
 | `impliesLukasiewicz`／`impliesGodel` | `min(4, 4−a+b)`／`a≤b` なら 4、ほかは `b` | Łukasiewicz・Gödel の含意 |
+| `impliesSugihara` | `a≤b` なら `max(4−a, b)`、ほかは `min(4−a, b)` | 5 要素の Sugihara 鎖（RM₅）の含意 |
 | `andLukasiewicz`／`orLukasiewicz` | `max(0, a+b−4)`／`min(4, a+b)` | Łukasiewicz の強い連言・選言。選言は 4 で止まる足し算 |
 | `andWeak`／`orWeak` | | 2 が 1 つでもあれば 2、無ければ小／大 |
 | `median` | | 3 つの値の真ん中 |
@@ -322,7 +335,7 @@ prevail(WOOD, METAL);   // 3 (METAL): 金が木を剋す
 #### JavaScript (ES modules)
 
 ```sh
-npm install git+https://github.com/radiann-kswg/quint-logic.git#v0.4.0
+npm install git+https://github.com/radiann-kswg/quint-logic.git#v0.5.0
 ```
 
 ```js
@@ -340,7 +353,7 @@ generate(EARTH);    // 3 (METAL)
 Package Manager の **Install package from git URL** に次を入力します（[Unity公式手順](https://docs.unity3d.com/jp/current/Manual/upm-git.html)）。
 
 ```text
-https://github.com/radiann-kswg/quint-logic.git?path=/unity#v0.4.0
+https://github.com/radiann-kswg/quint-logic.git?path=/unity#v0.5.0
 ```
 
 ```csharp

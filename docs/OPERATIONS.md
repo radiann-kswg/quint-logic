@@ -13,7 +13,7 @@ quint-logic が持つすべての演算の表です。値は 0〜4 の 5 つの�
 
 | 見方 | 並べ方 | 演算 |
 | --- | --- | --- |
-| 一列 | 0 < 1 < 2 < 3 < 4 と一列にする。両端と真ん中がある | `mirror`（`not`） `min`（`and`） `max`（`or`） `nand` `nor` `xor` `xnor` `implies` `impliesLukasiewicz` `impliesGodel` `andLukasiewicz` `orLukasiewicz` `andWeak` `orWeak` `median` |
+| 一列 | 0 < 1 < 2 < 3 < 4 と一列にする。両端と真ん中がある | `mirror`（`not`） `min`（`and`） `max`（`or`） `nand` `nor` `xor` `xnor` `implies` `impliesLukasiewicz` `impliesGodel` `impliesSugihara` `andLukasiewicz` `orLukasiewicz` `andWeak` `orWeak` `median` |
 | 体 | 5 で割った余りの四則 | `add` `subtract` `negate` `multiply` `inverse` `divide` |
 | 輪 | 1 を足す向きに輪にする（4 の次が 0）。上下がなく、どの値も対等。五行の名前では相生の順 | `generate` `overcome` `overcomeBy` `generatedBy` `relation` `prevail` `succumb` |
 
@@ -31,6 +31,7 @@ quint-logic が持つすべての演算の表です。値は 0〜4 の 5 つの�
 | `impliesLukasiewicz` | `min(4, 4−a+b)` | Łukasiewicz（Ł₅）の含意 |
 | `andLukasiewicz`／`orLukasiewicz` | `max(0, a+b−4)`／`min(4, a+b)` | Ł₅ の強い連言・強い選言。4 で止まる足し算と、その裏返し |
 | `impliesGodel` | `a ≤ b` なら 4、そうでなければ `b` | Gödel（G₅）の含意 |
+| `impliesSugihara` | `a ≤ b` なら `or(not(a), b)`、そうでなければ `and(not(a), b)` | 5 要素の Sugihara 鎖（RM₅）の含意 |
 | `andWeak`／`orWeak` | 2 が 1 つでもあれば 2、無ければ `min`／`max` | 真ん中の値が伝わる連言・選言 |
 | `median` | 3 つの値の真ん中 | |
 | `add`／`subtract` | `a+b`／`a−b` | 和・差 |
@@ -156,6 +157,20 @@ quint-logic が持つすべての演算の表です。値は 0〜4 の 5 つの�
 
 `and`・`or` はそのまま使い、含意に `impliesGodel` を使います。否定は `impliesGodel(a, 0)` で、0 のとき 4、ほかは 0 になります。
 
+### Sugihara の鎖（RM₅）
+
+Sugihara 鎖は、整数の上で否定を符号の反転、含意を「`x ≤ y` なら `max(−x, y)`、そうでなければ `min(−x, y)`」と定める代数です。5 要素の鎖は −2〜2 で、これを 0〜4 と数えたものが `impliesSugihara` です。否定・連言・選言は `not`・`and`・`or` と同じです。
+
+| `impliesSugihara(a, b)` | 0 木 | 1 火 | 2 土 | 3 金 | 4 水 |
+| --- | --- | --- | --- | --- | --- |
+| **0 木** | 4 | 4 | 4 | 4 | 4 |
+| **1 火** | 0 | 3 | 3 | 3 | 4 |
+| **2 土** | 0 | 1 | 2 | 3 | 4 |
+| **3 金** | 0 | 1 | 1 | 3 | 4 |
+| **4 水** | 0 | 0 | 0 | 0 | 4 |
+
+結果が 2 以上（指定値 2・3・4）になるのは、`a ≤ b` のときだけです。定義は Fussner・Galatos（2019）の例 2.6〜2.8 によります。0・2・4 だけを使うと、trit-logic の `impliesRM3` と同じ表になります。4 要素の鎖は quadit-logic、6 要素の鎖は sext-logic、7 要素の鎖は sept-logic にあります。
+
 ### 真ん中の値が伝わる連言・選言
 
 | `andWeak(a, b)` | 0 木 | 1 火 | 2 土 | 3 金 | 4 水 |
@@ -187,6 +202,7 @@ quint-logic が持つすべての演算の表です。値は 0〜4 の 5 つの�
 | Kleene 流（一列の 5 値） | `not`・`and`・`or`・`implies` |
 | Łukasiewicz（Ł₅） | `not`・`and`・`or`・`impliesLukasiewicz`・`andLukasiewicz`・`orLukasiewicz`。値 0・¼・½・¾・1 を 0〜4 と数える |
 | Gödel（G₅） | `and`・`or`・`impliesGodel`。否定は `impliesGodel(a, 0)` |
+| Sugihara（RM₅） | `not`・`and`・`or`・`impliesSugihara`。値 −2〜2 を 0〜4 と数える |
 | Post（P₅） | 巡回否定が `generatedBy`（1 を引く）、選言が `max`。逆向きは `generate`（1 を足す） |
 | Ferreira（2004） | 下の割り当てで、fig 2 の ¬・∧・∨ が `not`・`and`・`or`、もう 1 組の ∧・∨ が `andWeak`・`orWeak` |
 
@@ -319,11 +335,12 @@ U. Ferreira, "[A five-valued logic and a system](https://journal.info.unlp.edu.a
 
 ## trit-logic との対応
 
-一列の論理で、両端と真ん中の 3 つの値（0・2・4）だけを使うと、[trit-logic](https://github.com/radiann-kswg/trit-logic) の `false`・`null`・`true` と同じ表になります。`not`・`and`・`or`・`xor`・`implies`・`impliesLukasiewicz`・`impliesGodel`・`andWeak` で確かめています。五値では、その間に 1 と 3 の 2 段階が加わります。
+一列の論理で、両端と真ん中の 3 つの値（0・2・4）だけを使うと、[trit-logic](https://github.com/radiann-kswg/trit-logic) の `false`・`null`・`true` と同じ表になります。`not`・`and`・`or`・`xor`・`implies`・`impliesLukasiewicz`・`impliesGodel`・`impliesSugihara`（trit-logic の `impliesRM3`）・`andWeak` で確かめています。五値では、その間に 1 と 3 の 2 段階が加わります。
 
 ## 参考
 
 - [Many-valued logic](https://en.wikipedia.org/wiki/Many-valued_logic)（Wikipedia）: Łukasiewicz、Gödel、Post の一般の式
 - [Three-valued logic](https://en.wikipedia.org/wiki/Three-valued_logic)（Wikipedia）: 三値での各体系の表
 - U. Ferreira, "A five-valued logic and a system", JCS&T 4(3), pp. 134–140, 2004
+- W. Fussner, N. Galatos, "[Categories of models of R-mingle](https://cs.du.edu/~ngalatos/research/31-R-mingle%20Fussner%20Gaatos.pdf)", Annals of Pure and Applied Logic, 2019（例 2.6〜2.8）
 - V. Pătraşcu, "Entropy and Syntropy in the Context of Five-Valued Logics", arXiv:1506.02061
