@@ -1,6 +1,6 @@
 ---
 name: quint-logic
-description: Five-valued logic over the five phases 木火土金水 (wood, fire, earth, metal, water = 0..4) as arithmetic mod 5 — 相生 X+1, 相剋 X+2, 鏡映 4−X, 和, 関係, 積, 小, 大, 勝, 負. Use when evaluating or explaining 5値論理・五値論理・五行の演算・相生・相剋・quint・quinary logic・Bi-Quinary の五行側, the example readings of the five values (四属性と土用の基底 / 東西南北・中央 / 上下左右・未入力), building operation tables, or writing JavaScript / Unity C# / .NET C# code with the @radiann-kswg/quint-logic npm package, the com.radiann-kswg.quint-logic Unity package or the Radiann.QuintLogic NuGet package.
+description: Five-valued logic over the five phases 木火土金水 (wood, fire, earth, metal, water = 0..4) as arithmetic mod 5 — 相生 X+1, 相剋 X+2, 鏡映 4−X, 和, 関係, 積, 小, 大, 勝, 負 — plus the chain logic on 0<1<2<3<4 (NOT / AND / OR / NAND / NOR / XOR / implication in the Kleene, Łukasiewicz and Gödel five-valued forms) and the field operations of GF(5) (negate, subtract, inverse, divide). Use when evaluating or explaining 5値論理・五値論理・五行の演算・相生・相剋・quint・quinary logic・五値の NAND/NOR/XOR/含意・mod 5 の割り算・Bi-Quinary の五行側, the example readings of the five values (四属性と土用の基底 / 東西南北・中央 / 上下左右・未入力), building operation tables, or writing JavaScript / Unity C# / .NET C# code with the @radiann-kswg/quint-logic npm package, the com.radiann-kswg.quint-logic Unity package or the Radiann.QuintLogic NuGet package.
 argument-hint: "[expression] [name=0..4|木..水|wood..water ...]"
 ---
 
@@ -8,7 +8,9 @@ argument-hint: "[expression] [name=0..4|木..水|wood..water ...]"
 
 このプラグインは、五行を 5 つの値として扱う論理演算です。値は相生順に 木 0・火 1・土 2・金 3・水 4 で、演算はすべて 5 で割った余り（mod 5）の計算です。
 
-演算の定義は [BiQuinaryDecimalistStructure の演算仕様](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/docs/ARCHITECTURE.md)「五行・陰陽の論理演算」に従います。数への割り当ては回路用のもので、河図などの伝統的な数と五行の対応とは一致しません。5 つの値の読み方は 1 つに決めていません。占術上の意味は主張しません。
+同じ 5 つの値を 3 通りに見ます。輪（相生・相剋・関係・勝・負）、一列（`0<1<2<3<4` の上の NOT・AND・OR・NAND・NOR・XOR・含意）、体（mod 5 の足し算・引き算・掛け算・割り算）です。
+
+輪の演算と、和・関係・積・小・大・鏡映の定義は [BiQuinaryDecimalistStructure の演算仕様](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/docs/ARCHITECTURE.md)「五行・陰陽の論理演算」に従います。一列の論理と、反数・差・逆数・商は、このパッケージで足したもので、表の正本はリポジトリの `docs/OPERATIONS.md` です。数への割り当ては回路用のもので、河図などの伝統的な数と五行の対応とは一致しません。5 つの値の読み方は 1 つに決めていません。占術上の意味は主張しません。
 
 ## 5 つの値の読み方（解釈の一例）
 
@@ -42,7 +44,29 @@ argument-hint: "[expression] [name=0..4|木..水|wood..water ...]"
 | AND | 積 `multiply`／小 `min`／負 `succumb` | 積は `a·b` |
 | OR | 大 `max`／勝 `prevail` | |
 
-三値論理（trit-logic の Strong Kleene）は、真と偽の間に 3 つ目の値を置き、`false < null < true` という 1 本の順序の上で NOT・AND・OR を定めます。五行の 5 つの値も、4 つの値の間に土を置く形で読めます（解釈の一例）。数値の順序 `0<1<2<3<4` でも土は真ん中ですが、相生・相剋は巡回していて上下がありません。小・大は数値の順序による演算で、五行としての意味は持ちません。五行の関係（相生・相剋）で 2 つの値から 1 つを選ぶのが勝・負です。K₃ の `null` のように、決められないことを結果へ伝える値はありません。土を「未入力」と読む場合も、演算は土をほかの値と同じに計算します。
+三値論理（trit-logic の Strong Kleene）は、真と偽の間に 3 つ目の値を置き、`false < null < true` という 1 本の順序の上で NOT・AND・OR を定めます。五行の 5 つの値も、4 つの値の間に土を置く形で読めます（解釈の一例）。数値の順序 `0<1<2<3<4` でも土は真ん中ですが、相生・相剋は巡回していて上下がありません。小・大は数値の順序による演算で、五行としての意味は持ちません。五行の関係（相生・相剋）で 2 つの値から 1 つを選ぶのが勝・負です。K₃ の `null` のように、決められないことを結果へ伝える値は、ほとんどの演算にはありません。土を「未入力」と読む場合も、演算は土をほかの値と同じに計算します。例外は `andWeak`・`orWeak` で、土が 1 つでもあれば土を返します。
+
+## 一列の論理と体の演算
+
+輪の演算のほかに、次の関数がある。すべての表は、リポジトリの `docs/OPERATIONS.md` が正本。説明するときは、手元で表を作らず、下の式評価スクリプトで確かめる。
+
+| 関数 | 見方 | 決まり |
+| --- | --- | --- |
+| `not` `and` `or` | 一列（Kleene の五値版） | `mirror`・`min`・`max` の別名。`4−x`・小さい方・大きい方 |
+| `nand` `nor` `xor` `xnor` `implies` | 一列 | `not(and)`・`not(or)`・`and(or(a, b), nand(a, b))`・`not(xor)`・`or(not(a), b)` |
+| `impliesLukasiewicz` | Łukasiewicz（Ł₅） | `min(4, 4 − a + b)`。`a ≤ b` なら水（4） |
+| `andLukasiewicz` `orLukasiewicz` | Ł₅ の強い連言・選言 | `max(0, a + b − 4)`・`min(4, a + b)`。選言は 4 で止まる足し算 |
+| `impliesGodel` | Gödel（G₅） | `a ≤ b` なら水（4）、そうでなければ `b` |
+| `andWeak` `orWeak` | Bochvar・Weak Kleene の形 | 土が 1 つでもあれば土、無ければ小／大 |
+| `median` | 3 入力 | 3 つの値の真ん中。3 つめが木・水なら `and`・`or` |
+| `negate` `subtract` | 体 | `−x`・`a − b`。`subtract(a, b) = relation(b, a)` |
+| `inverse` `divide` | 体 | `x⁻¹`（1→1、2→3、3→2、4→4）・`a·b⁻¹`。木（0）の逆数と 0 での割り算は無い |
+
+- 一列の論理では、読み方の一例として木（0）が偽、水（4）が真、その間が 3 段階の中間。この並びに五行としての意味は無い。
+- `not`・`and`・`or` は交換律・結合律・分配律・ド・モルガンの法則を満たす。勝・負は結合律を満たさないので、3 つ以上の値をまとめるなら `and`・`or`・`median` が向く。
+- 木・土・水だけを使うと、trit-logic の `false`・`null`・`true` と同じ表になる（K₃・Ł₃・G₃・Weak Kleene のどれも）。trit-logic の RM₃・McCarthy・`consensus`・`cycleUp`／`cycleDown`・`is*` に当たる関数は無い（巡回は相生 `generate` がある）。
+- Ferreira の五値論理（2004）は、ff 木・uu 火・ii 土・kk 金・tt 水 と割り当てると、¬・∧・∨ が `not`・`and`・`or`、もう 1 組の ∧・∨ が `andWeak`・`orWeak` と同じ表になる。論文のほかの否定や含意は入っていない。Belnap の四値に 1 つ足した形の五値論理も入っていない。
+- 5 つの値だからこそ成り立つこと: 割り算ができる（5 が素数）。相生も相剋も 5 つすべてを巡る。違う 2 つの値の組は相生 5 組と相剋 5 組に分かれる。どの値も 2 つに勝ち 2 つに負ける。土を動かさない四半回転 `add(multiply(2, x), 3)` は 2 回で鏡映になる。`generate` と `min` の 2 つでどんな関数も作れる（Post の定理）。
 
 ## 演算表
 
@@ -117,10 +141,11 @@ node "${CLAUDE_PLUGIN_ROOT}/skills/quint-logic/scripts/quint-eval.mjs" "<式>" [
 ```
 
 - 値: `0`〜`4`、`木` `火` `土` `金` `水`、`wood` `fire` `earth` `metal` `water`（大文字小文字を区別しない）。
-- 関数: `generate` `overcome` `overcomeBy` `generatedBy` `mirror` `add` `relation` `multiply` `min` `max` `prevail` `succumb`。日本語の別名は `相生` `相剋` `鏡映` `和` `関係` `積` `小` `大` `勝` `負`。
+- 関数: `generate` `overcome` `overcomeBy` `generatedBy` `mirror` `add` `relation` `multiply` `min` `max` `prevail` `succumb` と、上の表の関数すべて（`nand`、`impliesLukasiewicz`、`median`、`divide` など）。日本語の別名は `相生` `相剋` `鏡映` `和` `関係` `積` `小` `大` `勝` `負` `否定` `論理積` `論理和` `含意` `中央値` `反数` `差` `逆数` `商`。
 - 中置演算子: `+`（和）、`-`（`a - b` は `relation(b, a)`）、`*`（積）と括弧。`*` が `+` `-` より先。単項の `-` は無い。
 - 値を与えた変数はその値で評価し、値を与えなかった変数は 0〜4 を総当たりして Markdown の表を出す（未割り当ての変数は 3 個まで）。
 - 結果は `3 金` のように数と行の名前で出す。`--json` を付けると `{ expression, assigned, variables, rows }` を数値の JSON で出す。
+- 0（木）での割り算になる行は、表では `—` と出す。値の決まった式が 0 での割り算になるときは、エラーで終了コード 2。
 - 構文エラーや不正な代入（`a=5` など）は終了コード 2。
 
 例:
@@ -130,6 +155,8 @@ node "${CLAUDE_PLUGIN_ROOT}/skills/quint-logic/scripts/quint-eval.mjs" "金 + �
 node "${CLAUDE_PLUGIN_ROOT}/skills/quint-logic/scripts/quint-eval.mjs" "relation(a, b)" a=木     # b の表
 node "${CLAUDE_PLUGIN_ROOT}/skills/quint-logic/scripts/quint-eval.mjs" "勝(木, 金)"              # => 3 金
 node "${CLAUDE_PLUGIN_ROOT}/skills/quint-logic/scripts/quint-eval.mjs" "1 - (x-c)*(x-c)*(x-c)*(x-c)" c=2
+node "${CLAUDE_PLUGIN_ROOT}/skills/quint-logic/scripts/quint-eval.mjs" "nand(a, b)"              # a と b の表
+node "${CLAUDE_PLUGIN_ROOT}/skills/quint-logic/scripts/quint-eval.mjs" "divide(3, 2)"            # => 4 水
 ```
 
 `/quint-logic:quint-logic 相剋(木)` のように、スキル呼び出しの引数（ARGUMENTS）として式と代入が渡された場合は、それをそのままこのスクリプトに渡して評価し、結果を示す。
@@ -152,7 +179,8 @@ relation(WOOD, EARTH);  // 2: 木が土を剋す
 prevail(WOOD, METAL);   // 3 (METAL): 金が木を剋す
 ```
 
-- 値は整数 `0`〜`4`。`WOOD`〜`WATER` はその定数。それ以外（範囲外の数、小数、文字列、`null`、`undefined` など）は `RangeError`。
+- 値は整数 `0`〜`4`。`WOOD`〜`WATER` はその定数。それ以外（範囲外の数、小数、文字列、`null`、`undefined` など）は `RangeError`。`inverse(0)` と `divide(a, 0)` も `RangeError`。
+- 一列の論理と体の演算も同じモジュールにある（`import { not, and, or, nand, implies, impliesLukasiewicz, median, divide } from '@radiann-kswg/quint-logic';`）。
 - 独自の型は追加しない。結果も整数 `0`〜`4`。
 - JavaScript の `+` `-` `*` は mod 5 にならないので、五行の値にはこのパッケージの関数を使う。
 
@@ -167,8 +195,8 @@ Quint next = Quint.Water.Generate();              // Wood
 Quint relation = Quint.Wood.Relation(Quint.Earth); // Earth（2: 木が土を剋す）
 ```
 
-- 値は `enum Quint { Wood, Fire, Earth, Metal, Water }`（0〜4）。拡張メソッド `Generate` `Overcome` `OvercomeBy` `GeneratedBy` `Mirror` `Add` `Relation` `Multiply` `Min` `Max` `Prevail` `Succumb` を提供する。
-- `(Quint)5` のような範囲外の値は `ArgumentOutOfRangeException`。
+- 値は `enum Quint { Wood, Fire, Earth, Metal, Water }`（0〜4）。拡張メソッド `Generate` `Overcome` `OvercomeBy` `GeneratedBy` `Mirror` `Add` `Relation` `Multiply` `Min` `Max` `Prevail` `Succumb` を提供する。一列の論理と体の演算は、JavaScript の関数名の先頭を大文字にしたもの（`Not`・`Nand`・`ImpliesLukasiewicz`・`Median`・`Divide` など）。
+- `(Quint)5` のような範囲外の値は `ArgumentOutOfRangeException`。`Quint.Wood.Inverse()` と `Wood` での `Divide` は `DivideByZeroException`。
 - `Relation` の結果も `Quint` で返る。行の名前としてではなく 0〜4 の関係の値として読む（`(int)` に変換すると読みやすい）。
 - 名前空間は trit-logic と同じ `Radiann.Logic`。クラス名が違うので併用できる。
 
@@ -179,4 +207,4 @@ Quint relation = Quint.Wood.Relation(Quint.Earth); // Earth（2: 木が土を剋
 
 ## テスト
 
-リポジトリのルートで `npm test`。Windows では `powershell -NoProfile -File tests/Test-QuintLogic.ps1` で C# 側の 200 ケースも確認できる。
+リポジトリのルートで `npm test`。Windows では `powershell -NoProfile -File tests/Test-QuintLogic.ps1` で C# 側の 659 ケースも確認できる。

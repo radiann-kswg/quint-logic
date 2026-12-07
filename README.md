@@ -5,6 +5,8 @@
 JavaScript、Unity C#、.NET C# で使えます。
 値は相生順に 0〜4 で、演算はすべて 5 で割った余り（mod 5）の計算です。三値論理の [trit-logic](https://github.com/radiann-kswg/trit-logic) と対になるパッケージです。
 
+相生・相剋・勝・負といった五行の演算のほかに、NAND・NOR・XOR・含意などの一般的な論理演算（Kleene・Łukasiewicz・Gödel の五値版）と、5 が素数であることによる割り算も使えます。
+
 ## 5 つの値の読み方（解釈の一例）
 
 パッケージが定めているのは、0〜4 の 5 つの値と、その演算の結果だけです。5 つの値が何を表すかは、1 つに決めていません。値と関数には五行の名前（木・火・土・金・水、相生・相剋）を付けていますが、ここに挙げる 3 つの読み方は、どれも解釈の一例です。使う場面に合うもので読めばよく、演算の結果と食い違わない限り、別の読み方を当ててもかまいません。
@@ -47,7 +49,7 @@ JavaScript、Unity C#、.NET C# で使えます。
 
 - 鏡映は未入力を動かさず、右と上、下と左を入れ替えます。
 - 向かい合う向き（左右、上下）は相剋の組です。勝 `prevail` は、左右では左、上下では上を返します。
-- 演算は、未入力（土）もほかの値と同じ 1 つの値として計算します。和 `add` で相手を変えない値は木（0）で、土ではありません。反対の向きへ移す関数もありません（右から左は `overcomeBy`、左から右は `overcome` です）。
+- 演算は、未入力（土）もほかの値と同じ 1 つの値として計算します（`andWeak`・`orWeak` だけは、土が 1 つでもあれば土を返します）。和 `add` で相手を変えない値は木（0）で、土ではありません。反対の向きへ移す関数もありません（右から左は `overcomeBy`、左から右は `overcome` です）。
 
 ## 1 つの行から見た 4 つの相手
 
@@ -77,6 +79,37 @@ JavaScript、Unity C#、.NET C# で使えます。
 
 ![図5　二値の NOT・XOR・AND と、五行で対応する 2 つずつの演算](docs/design/images/binary_split.png)
 
+## 一般的な論理演算（一列の論理）
+
+5 つの値を 0 < 1 < 2 < 3 < 4 と一列に並べると、二値や三値と同じ形の論理演算になります。NOT は鏡映 `mirror`、AND は小 `min`、OR は大 `max` で、`not`・`and`・`or` という別名でも呼べます。読み方の一例として、木（0）を偽、水（4）を真、その間を 3 段階の中間と読めます。この並びに五行としての意味はありません。
+
+```js
+import { not, and, or, nand, nor, xor, implies } from '@radiann-kswg/quint-logic';
+nand(3, 1);    // 3: not(and(3, 1))
+nor(3, 1);     // 1: not(or(3, 1))
+xor(4, 1);     // 3
+implies(3, 1); // 1: or(not(3), 1)
+```
+
+- `not`・`and`・`or` は、交換律・結合律・分配律・ド・モルガンの法則を満たします。勝 `prevail`・負 `succumb` は結合律を満たさないので、3 つ以上の値をまとめるときはこちらが向いています。
+- Łukasiewicz の含意 `impliesLukasiewicz` と、4 で止まる足し算 `orLukasiewicz`（裏返しが `andLukasiewicz`）、Gödel の含意 `impliesGodel`、土が 1 つでもあれば土になる `andWeak`・`orWeak`、3 つの値の真ん中 `median` もあります。
+- 両端と真ん中（木・土・水）だけを使うと、trit-logic の `false`・`null`・`true` と同じ表になります。
+- Ferreira の五値論理（[A five-valued logic and a system](https://journal.info.unlp.edu.ar/JCST/article/view/891), 2004）の ¬・∧・∨ は、値を ff 木・uu 火・ii 土・kk 金・tt 水 と割り当てると、`not`・`and`・`or`（もう 1 組は `andWeak`・`orWeak`）と同じ表になります。
+
+すべての表と、ほかの五値論理との対応は [docs/OPERATIONS.md](docs/OPERATIONS.md) にあります。
+
+## 5 つの値だからこそ
+
+値が 5 つあることで初めて成り立つことがあります。
+
+- 割り算ができます。5 が素数なので、0（木）以外の値には逆数があります（`inverse`・`divide`、反数は `negate`、差は `subtract`）。4 つや 6 つの値ではできません。
+- 1 歩ずつ巡る相生も、2 歩ずつ巡る相剋も、5 つすべてを通ります。違う 2 つの値の間柄は、相生の組と相剋の組にちょうど 5 組ずつ分かれます。
+- どの値も 2 つに勝ち、2 つに負ける総当たり（勝・負）は、値の数が奇数のときだけ作れます。
+- 土を動かさない四半回転 `add(multiply(2, x), 3)` は木→金→水→火→木と巡り、2 回行うと鏡映になります。三値論理には「2 回で NOT になる演算」はありません。
+- 相生 `generate` と小 `min` の 2 つを組み合わせると、5 つの値の上のどんな関数も作れます（Post の定理）。
+
+詳しくは [docs/OPERATIONS.md](docs/OPERATIONS.md)「5 つの値だからこそ」にあります。
+
 ## 演算の一覧
 
 | 演算 | 式 | 内容 |
@@ -90,8 +123,17 @@ JavaScript、Unity C#、.NET C# で使えます。
 | 積 `multiply` | `a·b` | |
 | 小 `min`／大 `max` | | 数値の順序 `0<1<2<3<4` によるもので、五行上の意味は持たない |
 | 勝 `prevail`／負 `succumb` | | 五行の関係による選択。勝は相剋の組では剋す側、相生の組では生じられる側、同じ行ではその行。負は選ばれなかった方 |
+| `not`／`and`／`or` | `4−x`／小／大 | 一列の論理の否定・連言・選言。`mirror`・`min`・`max` の別名 |
+| `nand`／`nor`／`xor`／`xnor` | | `not(and)`／`not(or)`／`and(or(a, b), nand(a, b))`／`not(xor)` |
+| `implies` | `max(4−a, b)` | Kleene 流の含意 |
+| `impliesLukasiewicz`／`impliesGodel` | `min(4, 4−a+b)`／`a≤b` なら 4、ほかは `b` | Łukasiewicz・Gödel の含意 |
+| `andLukasiewicz`／`orLukasiewicz` | `max(0, a+b−4)`／`min(4, a+b)` | Łukasiewicz の強い連言・選言。選言は 4 で止まる足し算 |
+| `andWeak`／`orWeak` | | 土が 1 つでもあれば土、無ければ小／大 |
+| `median` | | 3 つの値の真ん中 |
+| 反数 `negate`／差 `subtract` | `−x`／`a−b` | |
+| 逆数 `inverse`／商 `divide` | `x⁻¹`／`a·b⁻¹` | 0（木）の逆数と、0 での割り算は無い |
 
-演算の定義は [BiQuinaryDecimalistStructure の演算仕様](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/docs/ARCHITECTURE.md)「五行・陰陽の論理演算」に従います。陰陽（2 値）と十進桁の繰り上がりは含みません。数への割り当ては回路用のもので、伝統的な数と五行の対応とは一致しません。方位・季節・向きは読み方の一例で、それらを扱う関数や定数はありません。占術上の意味は主張しません。
+相生から勝・負までの五行の演算と、和・関係・積・小・大・鏡映の定義は、[BiQuinaryDecimalistStructure の演算仕様](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/docs/ARCHITECTURE.md)「五行・陰陽の論理演算」に従います。一列の論理（`not` から `median` まで）と、反数・差・逆数・商は、このパッケージで足したもので、表の正本は [docs/OPERATIONS.md](docs/OPERATIONS.md) です。陰陽（2 値）と十進桁の繰り上がりは含みません。数への割り当ては回路用のもので、伝統的な数と五行の対応とは一致しません。方位・季節・向きは読み方の一例で、それらを扱う関数や定数はありません。占術上の意味は主張しません。
 
 ## 使い方
 
@@ -111,7 +153,7 @@ relation(WOOD, EARTH);  // 2: 木が土を剋す
 prevail(WOOD, METAL);   // 3 (METAL): 金が木を剋す
 ```
 
-値は整数 `0`〜`4` で、`WOOD`〜`WATER` はその定数です。それ以外の値は `RangeError` になります。独自の型は追加しません。
+値は整数 `0`〜`4` で、`WOOD`〜`WATER` はその定数です。それ以外の値は `RangeError` になります。`inverse(0)` と `divide(a, 0)` も `RangeError` です。独自の型は追加しません。
 
 ### Unity C#
 
@@ -128,7 +170,7 @@ Quint next = Quint.Water.Generate();               // Wood
 Quint relation = Quint.Wood.Relation(Quint.Earth); // Earth（2: 木が土を剋す）
 ```
 
-`enum Quint { Wood, Fire, Earth, Metal, Water }` と、その拡張メソッド `Generate` / `Overcome` / `OvercomeBy` / `GeneratedBy` / `Mirror` / `Add` / `Relation` / `Multiply` / `Min` / `Max` / `Prevail` / `Succumb` を用意しています。範囲外の値は `ArgumentOutOfRangeException` になります。
+`enum Quint { Wood, Fire, Earth, Metal, Water }` と、その拡張メソッド `Generate` / `Overcome` / `OvercomeBy` / `GeneratedBy` / `Mirror` / `Add` / `Relation` / `Multiply` / `Min` / `Max` / `Prevail` / `Succumb` を用意しています。一列の論理（`Not` / `And` / `Or` / `Nand` / `Nor` / `Xor` / `Xnor` / `Implies` / `ImpliesLukasiewicz` / `ImpliesGodel` / `AndLukasiewicz` / `OrLukasiewicz` / `AndWeak` / `OrWeak` / `Median`）と体の演算（`Negate` / `Subtract` / `Inverse` / `Divide`）も同じ形です。範囲外の値は `ArgumentOutOfRangeException`、`Wood` の逆数と `Wood` での割り算は `DivideByZeroException` になります。
 
 ### C# (.NET)
 
@@ -150,7 +192,7 @@ dotnet add package Radiann.QuintLogic --source ./artifacts
 /plugin install quint-logic@quint-logic
 ```
 
-入れた後は `/quint-logic:quint-logic 金 + 土` や `/quint-logic:quint-logic relation(a, b) a=木` のように式を渡すと、結果や表を出します。式の評価には同梱の `skills/quint-logic/scripts/quint-eval.mjs`（Node.js 18 以上）を使います。
+入れた後は `/quint-logic:quint-logic 金 + 土` や `/quint-logic:quint-logic relation(a, b) a=木`、`/quint-logic:quint-logic nand(a, b)` のように式を渡すと、結果や表を出します。式の評価には同梱の `skills/quint-logic/scripts/quint-eval.mjs`（Node.js 18 以上）を使います。
 
 ## テスト
 
