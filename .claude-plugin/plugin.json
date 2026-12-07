@@ -1,0 +1,24 @@
+{
+  "name": "quint-logic",
+  "displayName": "Quint Logic",
+  "version": "0.1.0",
+  "description": "Five-valued logic over the five phases (wood, fire, earth, metal, water) as arithmetic mod 5: operation tables, an expression evaluator, and usage of the JavaScript, Unity C# and .NET C# packages.",
+  "author": {
+    "name": "radiann-kswg",
+    "url": "https://github.com/radiann-kswg"
+  },
+  "homepage": "https://github.com/radiann-kswg/quint-logic",
+  "repository": "https://github.com/radiann-kswg/quint-logic",
+  "license": "MIT",
+  "keywords": [
+    "five-valued-logic",
+    "quinary",
+    "quint",
+    "five-phases",
+    "wuxing",
+    "bi-quinary",
+    "javascript",
+    "csharp",
+    "unity"
+  ]
+}

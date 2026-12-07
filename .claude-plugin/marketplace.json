@@ -1,0 +1,15 @@
+{
+  "name": "quint-logic",
+  "description": "Five-phase five-valued logic plugin by radiann-kswg",
+  "owner": {
+    "name": "radiann-kswg",
+    "url": "https://github.com/radiann-kswg"
+  },
+  "plugins": [
+    {
+      "name": "quint-logic",
+      "source": "./",
+      "description": "Five-valued logic over the five phases (wood, fire, earth, metal, water) as arithmetic mod 5, for JavaScript, Unity C# and .NET C#."
+    }
+  ]
+}
