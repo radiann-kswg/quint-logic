@@ -9,17 +9,17 @@ JavaScript、Unity C#、.NET C# で使えます。
 
 ## 5 つの値の読み方（解釈の一例）
 
-パッケージが定めているのは、0〜4 の 5 つの値と、その演算の結果だけです。5 つの値が何を表すかは、1 つに決めていません。値と関数には五行の名前（木・火・土・金・水、相生・相剋）を付けていますが、ここに挙げる 3 つの読み方は、どれも解釈の一例です。使う場面に合うもので読めばよく、演算の結果と食い違わない限り、別の読み方を当ててもかまいません。
+パッケージが定めているのは、0〜4 の 5 つの値と、その演算の結果だけです。5 つの値が何を表すかは、1 つに決めていません。値と関数には五行の名前（木・火・土・金・水、相生・相剋）を付けていますが、ここに挙げる 4 つの読み方は、どれも解釈の一例です。使う場面に合うもので読めばよく、演算の結果と食い違わない限り、別の読み方を当ててもかまいません。
 
-3 つとも、「4 つの値があり、その間にもう 1 つの値がある」という形をしています。4 つに当たるのが木・火・金・水（0・1・3・4）、間に当たるのが土（2）です。trit-logic の「真と偽の間に中庸がある」という読み方と、対になる形です。
+どれも、「4 つの値があり、その間にもう 1 つの値がある」という形をしています。4 つに当たるのが木・火・金・水（0・1・3・4）、間に当たるのが土（2）です。trit-logic の「真と偽の間に中庸がある」という読み方と、対になる形です。
 
-| 値 | 名前 | 四属性と土用 | 東西南北と中央 | 上下左右と未入力 |
-| --- | --- | --- | --- | --- |
-| 0 | 木 `WOOD` | 木（春） | 東 | 右 |
-| 1 | 火 `FIRE` | 火（夏） | 南 | 下 |
-| 2 | 土 `EARTH` | 土用（基底） | 中央 | 未入力 |
-| 3 | 金 `METAL` | 金（秋） | 西 | 左 |
-| 4 | 水 `WATER` | 水（冬） | 北 | 上 |
+| 値 | 名前 | 四属性と土用 | 東西南北と中央 | 上下左右と未入力 | 先行する五値論理（Ferreira） |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 木 `WOOD` | 木（春） | 東 | 右 | 偽 ff `FALSE` |
+| 1 | 火 `FIRE` | 火（夏） | 南 | 下 | 未知 uu `UNKNOWN` |
+| 2 | 土 `EARTH` | 土用（基底） | 中央 | 未入力 | 矛盾 ii `INCONSISTENT` |
+| 3 | 金 `METAL` | 金（秋） | 西 | 左 | 既知 kk `KNOWN` |
+| 4 | 水 `WATER` | 水（冬） | 北 | 上 | 真 tt `TRUE` |
 
 ![図1　解釈の一例。木・火・金・水を東・南・西・北に、土を中央に置いた配置と、土から見た 4 つの値との間柄](docs/design/images/four_and_center.png)
 
@@ -64,6 +64,23 @@ JavaScript、Unity C#、.NET C# で使えます。
 ![図2　同じ 5 つの値の 3 つの見方。輪（歩数）、一列（大小）、体（四則）と、それぞれに属する演算](docs/design/images/three_views.png)
 
 3 つの見方は重なっています。輪の相生 `generate` は体の「1 を足す」で、関係 `relation(a, b)` は「b から a を引く」です。鏡映 `mirror` は一列の否定 `not` で、体では `4 − x` です。
+
+### 解釈の一例: 先行する五値論理の真理値
+
+Ferreira の五値論理（[A five-valued logic and a system](https://journal.info.unlp.edu.ar/JCST/article/view/891), JCS&T 4(3), 2004）の 5 つの真理値に当てる読み方です。論文では、値を tt（真）・kk（知られている可能性があり、矛盾は無い）・ii（矛盾）・uu（未知）・ff（偽）と書きます。これを水・金・土・火・木に当てると、論文の否定・連言・選言の表が、このパッケージの `not`・`and`・`or`（もう 1 組は `andWeak`・`orWeak`）と一致します。
+
+この読み方の名前は、値の別名として使えます。値は五行の名前と同じで、どちらで書いても結果は変わりません。
+
+```js
+import { TRUE, KNOWN, INCONSISTENT, UNKNOWN, FALSE, not, and, andWeak } from '@radiann-kswg/quint-logic';
+not(TRUE);                    // 0 (FALSE、木)
+and(KNOWN, UNKNOWN);          // 1 (UNKNOWN、火)
+andWeak(INCONSISTENT, FALSE); // 2 (INCONSISTENT、土)
+```
+
+- 矛盾（土）は否定で動かない真ん中の値で、`andWeak`・`orWeak` では 1 つでもあれば結果が矛盾になります。
+- 名前は論文の値の意味を英語にしたもので、論文が定数名を定めているわけではありません。この割り当ても解釈の一例です。
+- C# では、`enum Quint` には足さず、`QuintTruth.True` のような定数として用意しています（`Quint.Water.ToString()` が五行の名前を返すままにするため）。
 
 ## 1 つの行から見た 4 つの相手
 
@@ -119,7 +136,7 @@ implies(3, 1); // 1: or(not(3), 1)
 - `orLukasiewicz` は 4 で止まる足し算で、`andLukasiewicz` はその裏返しです。
 - `andWeak`・`orWeak` は、土が 1 つでもあれば土を返します。無ければ小・大です。
 - `median` は 3 つの値の真ん中を返します。
-- Ferreira の五値論理（[A five-valued logic and a system](https://journal.info.unlp.edu.ar/JCST/article/view/891), 2004）の ¬・∧・∨ は、値を ff 木・uu 火・ii 土・kk 金・tt 水 と割り当てると、`not`・`and`・`or`（もう 1 組は `andWeak`・`orWeak`）と同じ表になります。
+- Ferreira の五値論理の ¬・∧・∨ は、値を ff 木・uu 火・ii 土・kk 金・tt 水 と割り当てると、`not`・`and`・`or`（もう 1 組は `andWeak`・`orWeak`）と同じ表になります。この名前は `FALSE`・`UNKNOWN`・`INCONSISTENT`・`KNOWN`・`TRUE` として使えます（「解釈の一例: 先行する五値論理の真理値」）。
 
 すべての表と、ほかの五値論理との対応は [docs/OPERATIONS.md](docs/OPERATIONS.md) にあります。
 
@@ -185,7 +202,7 @@ relation(WOOD, EARTH);  // 2: 木が土を剋す
 prevail(WOOD, METAL);   // 3 (METAL): 金が木を剋す
 ```
 
-値は整数 `0`〜`4` で、`WOOD`〜`WATER` はその定数です。それ以外の値は `RangeError` になります。`inverse(0)` と `divide(a, 0)` も `RangeError` です。独自の型は追加しません。
+値は整数 `0`〜`4` で、`WOOD`〜`WATER` はその定数です。`FALSE`・`UNKNOWN`・`INCONSISTENT`・`KNOWN`・`TRUE` も同じ値の定数です（木〜水の順）。それ以外の値は `RangeError` になります。`inverse(0)` と `divide(a, 0)` も `RangeError` です。独自の型は追加しません。
 
 ### Unity C#
 
@@ -202,7 +219,7 @@ Quint next = Quint.Water.Generate();               // Wood
 Quint relation = Quint.Wood.Relation(Quint.Earth); // Earth（2: 木が土を剋す）
 ```
 
-`enum Quint { Wood, Fire, Earth, Metal, Water }` と、その拡張メソッド `Generate` / `Overcome` / `OvercomeBy` / `GeneratedBy` / `Mirror` / `Add` / `Relation` / `Multiply` / `Min` / `Max` / `Prevail` / `Succumb` を用意しています。一列の論理（`Not` / `And` / `Or` / `Nand` / `Nor` / `Xor` / `Xnor` / `Implies` / `ImpliesLukasiewicz` / `ImpliesGodel` / `AndLukasiewicz` / `OrLukasiewicz` / `AndWeak` / `OrWeak` / `Median`）と体の演算（`Negate` / `Subtract` / `Inverse` / `Divide`）も同じ形です。範囲外の値は `ArgumentOutOfRangeException`、`Wood` の逆数と `Wood` での割り算は `DivideByZeroException` になります。
+`enum Quint { Wood, Fire, Earth, Metal, Water }`、同じ値の定数 `QuintTruth.False`・`Unknown`・`Inconsistent`・`Known`・`True`、と `Quint` の拡張メソッド `Generate` / `Overcome` / `OvercomeBy` / `GeneratedBy` / `Mirror` / `Add` / `Relation` / `Multiply` / `Min` / `Max` / `Prevail` / `Succumb` を用意しています。一列の論理（`Not` / `And` / `Or` / `Nand` / `Nor` / `Xor` / `Xnor` / `Implies` / `ImpliesLukasiewicz` / `ImpliesGodel` / `AndLukasiewicz` / `OrLukasiewicz` / `AndWeak` / `OrWeak` / `Median`）と体の演算（`Negate` / `Subtract` / `Inverse` / `Divide`）も同じ形です。範囲外の値は `ArgumentOutOfRangeException`、`Wood` の逆数と `Wood` での割り算は `DivideByZeroException` になります。
 
 ### C# (.NET)
 
@@ -224,7 +241,7 @@ dotnet add package Radiann.QuintLogic --source ./artifacts
 /plugin install quint-logic@quint-logic
 ```
 
-入れた後は `/quint-logic:quint-logic 金 + 土` や `/quint-logic:quint-logic relation(a, b) a=木`、`/quint-logic:quint-logic nand(a, b)` のように式を渡すと、結果や表を出します。式の評価には同梱の `skills/quint-logic/scripts/quint-eval.mjs`（Node.js 18 以上）を使います。
+値は `0`〜`4`、`木`〜`水`、`wood`〜`water`、`false`・`unknown`・`inconsistent`・`known`・`true` のどれで書いてもかまいません。入れた後は `/quint-logic:quint-logic 金 + 土` や `/quint-logic:quint-logic relation(a, b) a=木`、`/quint-logic:quint-logic nand(a, b)` のように式を渡すと、結果や表を出します。式の評価には同梱の `skills/quint-logic/scripts/quint-eval.mjs`（Node.js 18 以上）を使います。
 
 ## テスト
 

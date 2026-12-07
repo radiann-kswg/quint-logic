@@ -7,6 +7,9 @@ is arithmetic mod 5.
 What the five values stand for is not fixed by the package. Four attributes with Earth as the
 base between them, the four compass directions and the centre, or up / down / left / right and
 "no input" are all example readings; the operation tables are the same under any of them.
+Another reading takes the truth values of an earlier five-valued logic (U. Ferreira, 2004: ff, uu, ii,
+kk, tt); `QuintTruth.False`, `Unknown`, `Inconsistent`, `Known` and `True` are constants for
+`Wood` to `Water` under that reading. They live outside the enum so that `ToString()` keeps the phase names.
 
 ```csharp
 using Radiann.Logic;

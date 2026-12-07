@@ -1,7 +1,7 @@
 ---
 name: quint-logic
 description: Five-valued logic over the five phases 木火土金水 (wood, fire, earth, metal, water = 0..4) as arithmetic mod 5 — 相生 X+1, 相剋 X+2, 鏡映 4−X, 和, 関係, 積, 小, 大, 勝, 負 — plus the chain logic on 0<1<2<3<4 (NOT / AND / OR / NAND / NOR / XOR / implication in the Kleene, Łukasiewicz and Gödel five-valued forms) and the field operations of GF(5) (negate, subtract, inverse, divide). Use when evaluating or explaining 5値論理・五値論理・五行の演算・相生・相剋・quint・quinary logic・五値の NAND/NOR/XOR/含意・mod 5 の割り算・Bi-Quinary の五行側, the example readings of the five values (四属性と土用の基底 / 東西南北・中央 / 上下左右・未入力), building operation tables, or writing JavaScript / Unity C# / .NET C# code with the @radiann-kswg/quint-logic npm package, the com.radiann-kswg.quint-logic Unity package or the Radiann.QuintLogic NuGet package.
-argument-hint: "[expression] [name=0..4|木..水|wood..water ...]"
+argument-hint: "[expression] [name=0..4|木..水|wood..water|false..true ...]"
 ---
 
 # Quint Logic（五行の五値論理）
@@ -140,7 +140,7 @@ argument-hint: "[expression] [name=0..4|木..水|wood..water ...]"
 node "${CLAUDE_PLUGIN_ROOT}/skills/quint-logic/scripts/quint-eval.mjs" "<式>" [name=値 ...] [--json]
 ```
 
-- 値: `0`〜`4`、`木` `火` `土` `金` `水`、`wood` `fire` `earth` `metal` `water`（大文字小文字を区別しない）。
+- 値: `0`〜`4`、`木` `火` `土` `金` `水`、`wood` `fire` `earth` `metal` `water`、`false` `unknown` `inconsistent` `known` `true`（大文字小文字を区別しない）。最後の組は Ferreira（2004）の ff・uu・ii・kk・tt にあたる別名で、割り当ては解釈の一例。
 - 関数: `generate` `overcome` `overcomeBy` `generatedBy` `mirror` `add` `relation` `multiply` `min` `max` `prevail` `succumb` と、上の表の関数すべて（`nand`、`impliesLukasiewicz`、`median`、`divide` など）。日本語の別名は `相生` `相剋` `鏡映` `和` `関係` `積` `小` `大` `勝` `負` `否定` `論理積` `論理和` `含意` `中央値` `反数` `差` `逆数` `商`。
 - 中置演算子: `+`（和）、`-`（`a - b` は `relation(b, a)`）、`*`（積）と括弧。`*` が `+` `-` より先。単項の `-` は無い。
 - 値を与えた変数はその値で評価し、値を与えなかった変数は 0〜4 を総当たりして Markdown の表を出す（未割り当ての変数は 3 個まで）。
@@ -179,7 +179,7 @@ relation(WOOD, EARTH);  // 2: 木が土を剋す
 prevail(WOOD, METAL);   // 3 (METAL): 金が木を剋す
 ```
 
-- 値は整数 `0`〜`4`。`WOOD`〜`WATER` はその定数。それ以外（範囲外の数、小数、文字列、`null`、`undefined` など）は `RangeError`。`inverse(0)` と `divide(a, 0)` も `RangeError`。
+- 値は整数 `0`〜`4`。`WOOD`〜`WATER` はその定数。`FALSE`・`UNKNOWN`・`INCONSISTENT`・`KNOWN`・`TRUE` は同じ値の別名（Ferreira 2004 の ff・uu・ii・kk・tt。解釈の一例）。それ以外（範囲外の数、小数、文字列、`null`、`undefined` など）は `RangeError`。`inverse(0)` と `divide(a, 0)` も `RangeError`。
 - 一列の論理と体の演算も同じモジュールにある（`import { not, and, or, nand, implies, impliesLukasiewicz, median, divide } from '@radiann-kswg/quint-logic';`）。
 - 独自の型は追加しない。結果も整数 `0`〜`4`。
 - JavaScript の `+` `-` `*` は mod 5 にならないので、五行の値にはこのパッケージの関数を使う。
@@ -195,7 +195,7 @@ Quint next = Quint.Water.Generate();              // Wood
 Quint relation = Quint.Wood.Relation(Quint.Earth); // Earth（2: 木が土を剋す）
 ```
 
-- 値は `enum Quint { Wood, Fire, Earth, Metal, Water }`（0〜4）。拡張メソッド `Generate` `Overcome` `OvercomeBy` `GeneratedBy` `Mirror` `Add` `Relation` `Multiply` `Min` `Max` `Prevail` `Succumb` を提供する。一列の論理と体の演算は、JavaScript の関数名の先頭を大文字にしたもの（`Not`・`Nand`・`ImpliesLukasiewicz`・`Median`・`Divide` など）。
+- 値は `enum Quint { Wood, Fire, Earth, Metal, Water }`（0〜4）。同じ値の別名は `QuintTruth.False`・`Unknown`・`Inconsistent`・`Known`・`True`（enum の外の定数。`ToString()` は五行名のまま）。拡張メソッド `Generate` `Overcome` `OvercomeBy` `GeneratedBy` `Mirror` `Add` `Relation` `Multiply` `Min` `Max` `Prevail` `Succumb` を提供する。一列の論理と体の演算は、JavaScript の関数名の先頭を大文字にしたもの（`Not`・`Nand`・`ImpliesLukasiewicz`・`Median`・`Divide` など）。
 - `(Quint)5` のような範囲外の値は `ArgumentOutOfRangeException`。`Quint.Wood.Inverse()` と `Wood` での `Divide` は `DivideByZeroException`。
 - `Relation` の結果も `Quint` で返る。行の名前としてではなく 0〜4 の関係の値として読む（`(int)` に変換すると読みやすい）。
 - 名前空間は trit-logic と同じ `Radiann.Logic`。クラス名が違うので併用できる。

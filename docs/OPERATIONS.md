@@ -292,6 +292,10 @@ U. Ferreira, "[A five-valued logic and a system](https://journal.info.unlp.edu.a
 | 論文の値 | ff | uu | ii | kk | tt |
 | --- | --- | --- | --- | --- | --- |
 | quint-logic の値 | 0 木 | 1 火 | 2 土 | 3 金 | 4 水 |
+| 定数（JavaScript） | `FALSE` | `UNKNOWN` | `INCONSISTENT` | `KNOWN` | `TRUE` |
+| 定数（C#） | `QuintTruth.False` | `QuintTruth.Unknown` | `QuintTruth.Inconsistent` | `QuintTruth.Known` | `QuintTruth.True` |
+
+定数の名前は論文の値の意味を英語にしたもので、論文が定めた名前ではありません。割り当ても解釈の一例です。値は五行の定数と同じなので、混ぜて使えます。
 
 - 1 組めの ¬・∧・∨ は、`not`・`and`・`or` と同じ表です。ii（土）は否定で動かない真ん中の値になります。
 - 2 組めの ∧・∨ は、`andWeak`・`orWeak` と同じ表です。ii が 1 つでもあれば ii になります。
