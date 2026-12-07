@@ -17,11 +17,11 @@
 | `prevail.png` | QuintPrevail | 勝 `prevail(a, b)` の 5×5 の表と、3 つの決まり | `README.md`「勝と負」、`js/quint.js` の `prevail`・`succumb` |
 | `binary_split.png` | QuintSplit | 二値の NOT・XOR・AND にあたる演算が 2 つずつあること | `README.md`「二値の演算は 2 つに分かれる」 |
 | `chain_logic.png` | QuintChain | 一列の論理。`not` の表と、`and`・`or`・`nand`・`nor`・`xor` の 5×5 の表 | `README.md`「一般的な論理演算（一列の論理）」、`docs/OPERATIONS.md`、`js/quint.js` |
-| `chain_systems.png` | QuintSystems | 含意の 3 通り（`implies`・`impliesLukasiewicz`・`impliesGodel`）、`orLukasiewicz`・`andWeak` の表、Ferreira（2004）の値との割り当て | `README.md`「含意と、ほかの体系の演算」、`docs/OPERATIONS.md`、`js/quint.js` |
+| `chain_systems.png` | QuintSystems | 含意の 3 通り（`implies`・`impliesLukasiewicz`・`impliesGodel`）、`orLukasiewicz`・`andWeak` の表、Ferreira（2004）の値との割り当てと、その定数名 `FALSE`〜`TRUE` | `README.md`「含意と、ほかの体系の演算」、`docs/OPERATIONS.md`、`js/quint.js` |
 | `only_five.png` | QuintOnlyFive | 5 つの値だからこそ成り立つこと。1 歩ずつ・2 歩ずつの巡回、2 勝 2 敗、四半回転、2 つの演算から作れる 1 入力の関数の数 | `README.md`「5 つの値だからこそ」、`docs/OPERATIONS.md`「5 つの値だからこそ」 |
 | `field.png` | QuintField | 体の演算。`multiply`・`divide` の表、逆数の組、5 つ・4 つ・6 つの値での比較 | `README.md`「割り算ができる（体の演算）」、`docs/OPERATIONS.md`、`js/quint.js` の `multiply`・`inverse`・`divide` |
 
-書き出し: 2026-12-07。v0.2.0 に対応。
+書き出し: 2026-12-07。v0.3.0 に対応（`chain_systems.png` は v0.3.0 で書き出し直し、ほかは v0.2.0 のまま）。
 
 ## 図の約束
 
