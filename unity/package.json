@@ -1,6 +1,6 @@
 {
   "name": "com.radiann-kswg.quint-logic",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "displayName": "Quint Logic",
   "description": "Five-valued logic over the five phases (wood, fire, earth, metal, water) as arithmetic mod 5.",
   "author": {

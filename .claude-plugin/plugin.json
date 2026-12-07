@@ -1,7 +1,7 @@
 {
   "name": "quint-logic",
   "displayName": "Quint Logic",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Five-valued logic over the five phases (wood, fire, earth, metal, water) as arithmetic mod 5: operation tables, an expression evaluator, and usage of the JavaScript, Unity C# and .NET C# packages.",
   "author": {
     "name": "radiann-kswg",

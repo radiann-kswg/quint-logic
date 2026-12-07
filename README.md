@@ -204,7 +204,7 @@ implies(3, 1); // 1: or(not(3), 1)
 ### JavaScript (ES modules)
 
 ```sh
-npm install git+https://github.com/radiann-kswg/quint-logic.git#v0.2.0
+npm install git+https://github.com/radiann-kswg/quint-logic.git#v0.3.0
 ```
 
 ```js
@@ -224,7 +224,7 @@ prevail(WOOD, METAL);   // 3 (METAL): 金が木を剋す
 Package Manager の **Install package from git URL** に次を入力します（[Unity公式手順](https://docs.unity3d.com/jp/current/Manual/upm-git.html)）。
 
 ```text
-https://github.com/radiann-kswg/quint-logic.git?path=/unity#v0.2.0
+https://github.com/radiann-kswg/quint-logic.git?path=/unity#v0.3.0
 ```
 
 ```csharp
