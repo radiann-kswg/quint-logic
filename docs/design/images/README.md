@@ -1,6 +1,6 @@
 # 閲覧用の図
 
-五行の演算と、一列の論理・体の演算を人が読み取るための図です。Claude Design のキャンバス「リポジトリ README 図解」の頁「quint-logic」で作図し、PNG に書き出しました。
+五値論理の演算（一列の論理・体の演算）と、解釈の一例である五行の演算を人が読み取るための図です。Claude Design のキャンバス「リポジトリ README 図解」の頁「quint-logic」で作図し、PNG に書き出しました。
 
 - 正本ではありません。内容の正本は下の表の「対応する箇所」です。食い違ったら正本を正とし、図を直します。
 - 図を直すときは、キャンバスのアートボードを直してから書き出し直します。この PNG を画像編集で直しません。
@@ -8,29 +8,30 @@
 - 0.2.0 で足した 5 枚（`three_views.png`・`chain_logic.png`・`chain_systems.png`・`field.png`・`only_five.png`）は、表のマスと計算例を `js/quint.js` の関数の実行結果から生成しました。図に書いた言い換え（`nand = not(and(a, b))` など、含意の式、4 で止まる足し算、逆数の組、2 勝 2 敗、四半回転を 2 回行うと鏡映になること）と、関数の数（3,125・5・4）も、作図時に総当たりで確かめています。
 - 2×5 符号（陰陽と五行）と回路の図はここに置きません。それらは [BiQuinaryDecimalistStructure](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure) の `docs/design/images/` にあります。
 
-| ファイル | アートボード | 内容 | 対応する箇所 |
-|---|---|---|---|
-| `four_and_center.png` | QuintCompass | 解釈の一例。木・火・金・水を東・南・西・北に、土を中央に置いた配置と、土から見た 4 つの値との間柄。名札に方位・季節・十字キーの向きを添える | `README.md`「5 つの値の読み方（解釈の一例）」、`js/quint.js` の `generate`・`relation`・`mirror` |
-| `three_views.png` | QuintViews | 同じ 5 つの値の 3 つの見方。輪（歩数）・一列（大小）・体（四則）と、それぞれに属する演算 | `README.md`「演算の 3 つの見方」、`docs/OPERATIONS.md` |
-| `four_neighbors.png` | QuintFour | 木を例に、相生・相剋・剋される・生じられるの 4 つの相手 | `README.md`「1 つの行から見た 4 つの相手」、`js/quint.js` の `generate`・`overcome`・`overcomeBy`・`generatedBy` |
-| `mirror_relation.png` | QuintMirrorRelation | 鏡映（土を軸にした折り返し）と、関係の 5 つの値の読み方 | `README.md`「鏡映と関係」、`js/quint.js` の `mirror`・`relation` |
-| `prevail.png` | QuintPrevail | 勝 `prevail(a, b)` の 5×5 の表と、3 つの決まり | `README.md`「勝と負」、`js/quint.js` の `prevail`・`succumb` |
-| `binary_split.png` | QuintSplit | 二値の NOT・XOR・AND にあたる演算が 2 つずつあること | `README.md`「二値の演算は 2 つに分かれる」 |
-| `chain_logic.png` | QuintChain | 一列の論理。`not` の表と、`and`・`or`・`nand`・`nor`・`xor` の 5×5 の表 | `README.md`「一般的な論理演算（一列の論理）」、`docs/OPERATIONS.md`、`js/quint.js` |
-| `chain_systems.png` | QuintSystems | 含意の 3 通り（`implies`・`impliesLukasiewicz`・`impliesGodel`）、`orLukasiewicz`・`andWeak` の表、Ferreira（2004）の値との割り当てと、その定数名 `FALSE`〜`TRUE` | `README.md`「含意と、ほかの体系の演算」、`docs/OPERATIONS.md`、`js/quint.js` |
-| `only_five.png` | QuintOnlyFive | 5 つの値だからこそ成り立つこと。1 歩ずつ・2 歩ずつの巡回、2 勝 2 敗、四半回転、2 つの演算から作れる 1 入力の関数の数 | `README.md`「5 つの値だからこそ」、`docs/OPERATIONS.md`「5 つの値だからこそ」 |
-| `field.png` | QuintField | 体の演算。`multiply`・`divide` の表、逆数の組、5 つ・4 つ・6 つの値での比較 | `README.md`「割り算ができる（体の演算）」、`docs/OPERATIONS.md`、`js/quint.js` の `multiply`・`inverse`・`divide` |
+| 図 | ファイル | アートボード | 内容 | 対応する箇所 |
+|---|---|---|---|---|
+| 1 | `three_views.png` | QuintViews | 同じ 5 つの値の 3 つの見方。輪（歩数）・一列（大小）・体（四則）と、それぞれに属する演算 | `README.md`「演算の 3 つの見方」、`docs/OPERATIONS.md` |
+| 2 | `chain_logic.png` | QuintChain | 一列の論理。`not` の表と、`and`・`or`・`nand`・`nor`・`xor` の 5×5 の表 | `README.md`「一列の論理」、`docs/OPERATIONS.md`、`js/quint.js` |
+| 3 | `chain_systems.png` | QuintSystems | 含意の 3 通り（`implies`・`impliesLukasiewicz`・`impliesGodel`）、`orLukasiewicz`・`andWeak` の表、Ferreira（2004）の値との割り当てと、その定数名 `FALSE`〜`TRUE` | `README.md`「含意と、ほかの体系の演算」、`docs/OPERATIONS.md`、`js/quint.js` |
+| 4 | `field.png` | QuintField | 体の演算。`multiply`・`divide` の表、逆数の組、5 つ・4 つ・6 つの値での比較 | `README.md`「体の演算」、`docs/OPERATIONS.md`、`js/quint.js` の `multiply`・`inverse`・`divide` |
+| 5 | `only_five.png` | QuintOnlyFive | 5 つの値だからこそ成り立つこと。1 歩ずつ・2 歩ずつの巡回、2 勝 2 敗、四半回転、2 つの演算から作れる 1 入力の関数の数 | `README.md`「5 つの値だからこそ」、`docs/OPERATIONS.md`「5 つの値だからこそ」 |
+| 6 | `four_and_center.png` | QuintCompass | 解釈の一例。木・火・金・水を東・南・西・北に、土を中央に置いた配置と、土から見た 4 つの値との間柄。名札に方位・季節・十字キーの向きを添える | `README.md`「五行・方位・向きの読み方」、`js/quint.js` の `generate`・`relation`・`mirror` |
+| 7 | `four_neighbors.png` | QuintFour | 木を例に、相生・相剋・剋される・生じられるの 4 つの相手 | `README.md`「1 つの値から見た 4 つの相手」、`js/quint.js` の `generate`・`overcome`・`overcomeBy`・`generatedBy` |
+| 8 | `mirror_relation.png` | QuintMirrorRelation | 鏡映（土を軸にした折り返し）と、関係の 5 つの値の読み方 | `README.md`「鏡映と関係」、`js/quint.js` の `mirror`・`relation` |
+| 9 | `prevail.png` | QuintPrevail | 勝 `prevail(a, b)` の 5×5 の表と、3 つの決まり | `README.md`「勝と負」、`js/quint.js` の `prevail`・`succumb` |
+| 10 | `binary_split.png` | QuintSplit | 二値の NOT・XOR・AND にあたる演算が 2 つずつあること | `README.md`「二値の演算は 2 つに分かれる」 |
 
-書き出し: 2026-12-07。v0.3.0 に対応（`chain_systems.png` は v0.3.0 で書き出し直し、ほかは v0.2.0 のまま）。
+書き出し: 2026-12-07。v0.3.0 に対応。図 1〜5 は v0.3.0 で、数を主にした形に書き出し直しました。図 6〜10 は v0.2.0 のままです。
 
 ## 図の約束
 
-- 五行の色は BiQuinaryDecimalistStructure の図と同じです。木 = 緑 `#2f7d5a`、火 = 赤 `#c43a2f`、土 = 黄土 `#b98a12`、金 = 灰 `#7d858d`、水 = 青 `#1e4f8f`。色だけに頼らず、どの行にも漢字を添えます。
+- 五行の色は BiQuinaryDecimalistStructure の図と同じです。木 = 緑 `#2f7d5a`、火 = 赤 `#c43a2f`、土 = 黄土 `#b98a12`、金 = 灰 `#7d858d`、水 = 青 `#1e4f8f`。色だけに頼らず、どの値にも数か漢字を添えます。
 - 実線の矢印は相生の向き、破線の矢印は相剋の向きです。
-- 5×5 の表は行が a、列が b です。色と字は結果の値で、体の演算の図では「0 木」のように数を添えます。
+- 値は数で書きます。図 1〜5 では「0 木」のように数を主にして、五行の名前を小さく添えます。五行の名前は読み方の一例です。図 6〜10 は五行の読み方の図なので、五行の名前を主にしています。
+- 5×5 の表は行が a、列が b です。色と数は結果の値です。
 - 太い輪郭のマスは、積が 1 になる組（互いに逆数）です。「—」は値が無いマス（0 での割り算）です。
 - 灰色の丸と数だけの輪は、6 つの値と比べるための図で、五行の値ではありません。
-- 一列に並べる図は、左を 0（木）、右を 4（水）にします。この並びは数の順で、五行としての意味はありません。
+- 一列に並べる図は、左を 0、右を 4 にします。この並びは数の順で、五行としての意味はありません。
 - 方位を描く図は北を上にします。方位・季節・向きは読み方の一例で、占術上の意味は主張しません。
 - 文字は図の幅 1128 px に対して 13 px 以上です。
 - 書体は見出しが明朝（Noto Serif JP）、本文がゴシック（BIZ UDP ゴシック）、コードが等幅です。
