@@ -51,17 +51,31 @@ JavaScript、Unity C#、.NET C# で使えます。
 - 向かい合う向き（左右、上下）は相剋の組です。勝 `prevail` は、左右では左、上下では上を返します。
 - 演算は、未入力（土）もほかの値と同じ 1 つの値として計算します（`andWeak`・`orWeak` だけは、土が 1 つでもあれば土を返します）。和 `add` で相手を変えない値は木（0）で、土ではありません。反対の向きへ移す関数もありません（右から左は `overcomeBy`、左から右は `overcome` です）。
 
+## 演算の 3 つの見方
+
+同じ 5 つの値でも、並べ方を変えると、その上で決まる演算の族が変わります。このパッケージの演算は、次の 3 つの見方のどれかに属します。
+
+| 見方 | 並べ方 | 演算 | この文書の節 |
+| --- | --- | --- | --- |
+| 輪 | 相生の順に輪にする。決め手は歩数 | `generate`・`overcome`・`relation`・`prevail`・`succumb` | 「1 つの行から見た 4 つの相手」「鏡映と関係」「勝と負」 |
+| 一列 | 0 < 1 < 2 < 3 < 4 と並べる。決め手は大小 | `not`・`and`・`or`・`nand`・`nor`・`xor`・`implies`・`median` など | 「一般的な論理演算（一列の論理）」 |
+| 体 | 5 で割った余りで計算する。決め手は四則 | `add`・`subtract`・`negate`・`multiply`・`inverse`・`divide` | 「二値の演算は 2 つに分かれる」「5 つの値だからこそ」 |
+
+![図2　同じ 5 つの値の 3 つの見方。輪（歩数）、一列（大小）、体（四則）と、それぞれに属する演算](docs/design/images/three_views.png)
+
+3 つの見方は重なっています。輪の相生 `generate` は体の「1 を足す」で、関係 `relation(a, b)` は「b から a を引く」です。鏡映 `mirror` は一列の否定 `not` で、体では `4 − x` です。
+
 ## 1 つの行から見た 4 つの相手
 
 五行を相生の順に輪に並べると、ある行から見た相手は「何歩先か」で決まります。1 歩先が生む行、2 歩先が剋す行、3 歩先が自分を剋す行、4 歩先が自分を生む行です。どの行から見ても同じ形になります。
 
-![図2　木を例にした 4 つの相手。実線が相生、破線が相剋](docs/design/images/four_neighbors.png)
+![図3　木を例にした 4 つの相手。実線が相生、破線が相剋](docs/design/images/four_neighbors.png)
 
 ## 鏡映と関係
 
 鏡映 `mirror` は、5 つの並びを土で折り返して、木と水、火と金を入れ替えます。関係 `relation(a, b)` は、a から b まで相生の向きに何歩かを数え、その歩数が 2 つの行の間柄を表します。
 
-![図3　鏡映の入れ替えと、関係の値 0〜4 の読み方](docs/design/images/mirror_relation.png)
+![図4　鏡映の入れ替えと、関係の値 0〜4 の読み方](docs/design/images/mirror_relation.png)
 
 十進の桁を `d = 5Y + X`（Y は陰陽、X は五行）と分けると、九の補数 `9 − d` は陰陽の反転と五行の鏡映になります。土の桁 2 と 7 は互いに入れ替わり、五行は土のままです。陰陽と桁はこのパッケージの外で、[BiQuinaryDecimalistStructure](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure) が扱います。
 
@@ -69,7 +83,7 @@ JavaScript、Unity C#、.NET C# で使えます。
 
 勝 `prevail(a, b)` は、五行の関係で 2 つの行から 1 つを選びます。相剋の組では剋す側、相生の組では生じられる側、同じ行どうしではその行です。負 `succumb(a, b)` は選ばれなかった方を返します。
 
-![図4　勝 prevail(a, b) の表と 3 つの決まり](docs/design/images/prevail.png)
+![図5　勝 prevail(a, b) の表と 3 つの決まり](docs/design/images/prevail.png)
 
 どの行も、ほかの 4 つのうち 2 つに勝ち、2 つに負けます。いちばん強い行が無いため、勝と負は結合律を満たしません。
 
@@ -77,11 +91,13 @@ JavaScript、Unity C#、.NET C# で使えます。
 
 二値の NOT・XOR・AND は、五行ではそれぞれ相生と鏡映、和と関係、積と小の 2 つに分かれます。
 
-![図5　二値の NOT・XOR・AND と、五行で対応する 2 つずつの演算](docs/design/images/binary_split.png)
+![図6　二値の NOT・XOR・AND と、五行で対応する 2 つずつの演算](docs/design/images/binary_split.png)
 
 ## 一般的な論理演算（一列の論理）
 
 5 つの値を 0 < 1 < 2 < 3 < 4 と一列に並べると、二値や三値と同じ形の論理演算になります。NOT は鏡映 `mirror`、AND は小 `min`、OR は大 `max` で、`not`・`and`・`or` という別名でも呼べます。読み方の一例として、木（0）を偽、水（4）を真、その間を 3 段階の中間と読めます。この並びに五行としての意味はありません。
+
+![図7　一列の論理。not の表と、and・or・nand・nor・xor の 5×5 の表](docs/design/images/chain_logic.png)
 
 ```js
 import { not, and, or, nand, nor, xor, implies } from '@radiann-kswg/quint-logic';
@@ -92,8 +108,17 @@ implies(3, 1); // 1: or(not(3), 1)
 ```
 
 - `not`・`and`・`or` は、交換律・結合律・分配律・ド・モルガンの法則を満たします。勝 `prevail`・負 `succumb` は結合律を満たさないので、3 つ以上の値をまとめるときはこちらが向いています。
-- Łukasiewicz の含意 `impliesLukasiewicz` と、4 で止まる足し算 `orLukasiewicz`（裏返しが `andLukasiewicz`）、Gödel の含意 `impliesGodel`、土が 1 つでもあれば土になる `andWeak`・`orWeak`、3 つの値の真ん中 `median` もあります。
-- 両端と真ん中（木・土・水）だけを使うと、trit-logic の `false`・`null`・`true` と同じ表になります。
+- 両端と真ん中（木・土・水）だけを使うと、trit-logic の `false`・`null`・`true` と同じ表になります。五値では、その間に火と金の 2 段階が加わります。
+
+### 含意と、ほかの体系の演算
+
+含意は 3 つあります。Kleene 流の `implies` は `or(not(a), b)`、Łukasiewicz の `impliesLukasiewicz` と Gödel の `impliesGodel` は、a が b 以下なら水（4）を返します。
+
+![図8　含意の 3 通り（implies・impliesLukasiewicz・impliesGodel）と、orLukasiewicz・andWeak の表、Ferreira の五値論理との割り当て](docs/design/images/chain_systems.png)
+
+- `orLukasiewicz` は 4 で止まる足し算で、`andLukasiewicz` はその裏返しです。
+- `andWeak`・`orWeak` は、土が 1 つでもあれば土を返します。無ければ小・大です。
+- `median` は 3 つの値の真ん中を返します。
 - Ferreira の五値論理（[A five-valued logic and a system](https://journal.info.unlp.edu.ar/JCST/article/view/891), 2004）の ¬・∧・∨ は、値を ff 木・uu 火・ii 土・kk 金・tt 水 と割り当てると、`not`・`and`・`or`（もう 1 組は `andWeak`・`orWeak`）と同じ表になります。
 
 すべての表と、ほかの五値論理との対応は [docs/OPERATIONS.md](docs/OPERATIONS.md) にあります。
@@ -102,11 +127,18 @@ implies(3, 1); // 1: or(not(3), 1)
 
 値が 5 つあることで初めて成り立つことがあります。
 
-- 割り算ができます。5 が素数なので、0（木）以外の値には逆数があります（`inverse`・`divide`、反数は `negate`、差は `subtract`）。4 つや 6 つの値ではできません。
+![図9　5 つの値だからこそ成り立つこと。1 歩ずつと 2 歩ずつの巡回、2 勝 2 敗の総当たり、土を動かさない四半回転、2 つの演算から作れる関数の数](docs/design/images/only_five.png)
+
 - 1 歩ずつ巡る相生も、2 歩ずつ巡る相剋も、5 つすべてを通ります。違う 2 つの値の間柄は、相生の組と相剋の組にちょうど 5 組ずつ分かれます。
 - どの値も 2 つに勝ち、2 つに負ける総当たり（勝・負）は、値の数が奇数のときだけ作れます。
 - 土を動かさない四半回転 `add(multiply(2, x), 3)` は木→金→水→火→木と巡り、2 回行うと鏡映になります。三値論理には「2 回で NOT になる演算」はありません。
 - 相生 `generate` と小 `min` の 2 つを組み合わせると、5 つの値の上のどんな関数も作れます（Post の定理）。
+
+### 割り算ができる（体の演算）
+
+5 が素数なので、0（木）以外の値には逆数があり、割り算ができます（`inverse`・`divide`、反数は `negate`、差は `subtract`）。4 つや 6 つの値ではできません。
+
+![図10　体の演算。multiply と divide の表、逆数の組、2 に何を掛けたら 1 になるかを 5 つ・4 つ・6 つの値で比べた表](docs/design/images/field.png)
 
 詳しくは [docs/OPERATIONS.md](docs/OPERATIONS.md)「5 つの値だからこそ」にあります。
 
