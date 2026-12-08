@@ -28,6 +28,9 @@ const INFIX = {
 };
 
 export class QuintSyntaxError extends Error {}
+// V8 reports a stack overflow as a RangeError. An expression too long or nested too deep for the stack
+// is an input error: it must not be read as a row without a value, nor end as a crash.
+const tooDeep = error => error instanceof RangeError && /call stack/i.test(error.message);
 
 // null marks a result that does not exist (a division by 0 木).
 export const label = x => (x === null ? '—' : `${x} ${KANJI[x]}`);
@@ -113,7 +116,7 @@ export function valueTable(source, assigned = {}) {
   const walk = (index, env) => {
     if (index === free.length) {
       let result = null;
-      try { result = evaluate(tree, env); } catch (error) { if (!(error instanceof RangeError)) throw error; }
+      try { result = evaluate(tree, env); } catch (error) { if (!(error instanceof RangeError) || tooDeep(error)) throw error; }
       rows.push({ inputs: { ...env }, result });
       return;
     }
@@ -152,10 +155,10 @@ function main(argv) {
     if (json) {
       console.log(JSON.stringify({ expression: args[0], assigned, ...table }));
     } else if (table.variables.length === 0) {
-      if (table.rows[0].result === null) throw new QuintSyntaxError('The expression divides by 0 (木) and has no value');
-      console.log(label(table.rows[0].result));
+      if (table.rows[0].result !== null) console.log(label(table.rows[0].result));
     } else {
-      const header = [...table.variables, args[0]];
+      // A line break in the expression would break the table.
+      const header = [...table.variables, args[0].replace(/\s*[\r\n]+\s*/g, ' ')];
       console.log(`| ${header.join(' | ')} |`);
       console.log(`|${header.map(() => ' --- |').join('')}`);
       for (const row of table.rows) {
@@ -163,8 +166,11 @@ function main(argv) {
         console.log(`| ${cells.map(label).join(' | ')} |`);
       }
     }
+    // A closed expression without a value ends with exit code 2 in either format. JSON has printed its row (result: null).
+    if (table.variables.length === 0 && table.rows[0].result === null) throw new QuintSyntaxError('The expression divides by 0 (木) and has no value');
     return 0;
   } catch (error) {
+    if (tooDeep(error)) error = new QuintSyntaxError('The expression is too long or nested too deep');
     if (!(error instanceof QuintSyntaxError)) throw error;
     console.error(`quint-eval: ${error.message}`);
     return 2;
