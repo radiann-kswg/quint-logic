@@ -121,6 +121,8 @@ test('rejects anything other than the integers 0 to 4', () => {
     }
   }
   deepEqual([add(-0, -0), min(-0, 0), multiply(-0, 3)], [0, 0, 0]);
+  // 勝・負は引数のどちらかを返す。-0 を渡しても、返すのは 0（deepEqual は 0 と -0 を区別する）
+  deepEqual([prevail(-0, 0), prevail(-0, 2), prevail(2, -0), succumb(0, -0), succumb(-0, 1), succumb(3, -0)], [0, 0, 0, 0, 0, 0]);
 });
 
 // 以下の表は docs/OPERATIONS.md の表と同じもの（行が a、列が b）。実装とは別に定義から作った

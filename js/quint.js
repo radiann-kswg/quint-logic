@@ -30,8 +30,8 @@ export function multiply(a, b) { return (quint(a) * quint(b)) % 5; }
 export function min(a, b) { return Math.min(quint(a), quint(b)); }
 export function max(a, b) { return Math.max(quint(a), quint(b)); }
 // 勝・負: 五行の関係で決まる選択。相剋の組では剋す側、相生の組では生じられる側が勝つ。比和はその行
-export function prevail(a, b) { return relation(a, b) % 2 ? b : a; }
-export function succumb(a, b) { return relation(a, b) % 2 ? a : b; }
+export function prevail(a, b) { return quint(relation(a, b) % 2 ? b : a); } // 選んだ引数の -0 を 0 にそろえる
+export function succumb(a, b) { return quint(relation(a, b) % 2 ? a : b); }
 
 // 一列の論理: 数の並び 木<火<土<金<水 を偽から真への段階として読む Kleene 流の演算。
 // not・and・or は mirror・min・max の別名。表の正本は docs/OPERATIONS.md。
