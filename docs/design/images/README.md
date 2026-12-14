@@ -9,6 +9,7 @@
 - 図 11（`names.png`）は、README を「冒頭に要点、残りは折りたたみ」の構成にしたときに足しました。図に書いた語と式（定数名、C# の `enum Quint` と `QuintTruth` の名前、式評価で書ける語・記号・日本語名、演算の優先順位、範囲外の値の例外）は、作図時に `js/quint.js`・`unity/Runtime/QuintLogic.cs`・`skills/quint-logic/scripts/quint-eval.mjs` と照合しています。
 - 図 12（`prior.png`）は、README の「詳しく」の章のうち図が無かった「先行する五値論理との対応」に足しました。体系ごとの関数の割り当て、否定の 3 通りの結果、`andWeak`・`orWeak` が `and`・`or` と違うマス（4 つずつ）は、作図時に `js/quint.js` を実行して確かめています。
 - 0.5.0 で `impliesSugihara` を足したときに、図 3 と図 12 を出し直しました。図 3 は含意が 4 通りになり、Ferreira の値の割り当ては図 12 にまとめました（図 3 からは外しています）。図 12 は体系の表に Sugihara（RM₅）の行が入りました。`impliesSugihara` の式と「2 以上になるのは a が b 以下のときだけ」は、作図時に総当たりで確かめています。
+- 図 13（`cheatsheat_division.png`）と図 14（`cheatsheat_families.png`）は、`cheatsheat/`（5 進の位取りの応用例）を README から案内するために足しました。生成スクリプト `cheat.mjs`（`lib.mjs` の部品を使う）が `cheatsheat/examples/radix.mjs` と `js/quint.js` を実行して、筆算の桁、0〜24 の上位 2 桁、反例（n = 125、切る桁を 2 つにしたときの n = 14）、`divide(1, 3)`、6 系統の計算例をその場で確かめてから描きます。値が実装と合わなければ書き出しを止めます。全数照合の件数と根拠の種類（式・報告・案）は `cheatsheat/tests/radix.test.mjs` と [bit-logic-cheatsheat の比較表](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/docs/radix.md) に合わせています。位取りの桁なので、桁の色は値 0〜4 の印として使い、五行の名前は添えていません。
 - 図の番号は作った順です。README に出てくる順ではありません（README は `names.png` が最初です）。README の画像の代替文には番号を書いていません。
 - 2×5 符号（陰陽と五行）と回路の図はここに置きません。それらは [BiQuinaryDecimalistStructure](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure) の `docs/design/images/` にあります。
 
@@ -26,8 +27,10 @@
 | 10 | `binary_split.png` | QuintSplit | 二値の NOT・XOR・AND にあたる演算が 2 つずつあること | `README.md`「二値の演算は 2 つに分かれる」 |
 | 11 | `names.png` | QuintNames | 値と名前の早見表。値ごとの定数名（先行する五値論理・五行）と式評価で書ける語、同じ演算の 3 つの書き方（JavaScript・C#・式評価）、式評価だけの記号と日本語名 | `README.md`「5 つの値」「値の名前と予約語」、`js/quint.js`、`unity/Runtime/QuintLogic.cs`、`skills/quint-logic/scripts/quint-eval.mjs` |
 | 12 | `prior.png` | QuintPrior | 先行する五値論理との対応。体系（Kleene 流・Ł₅・G₅・RM₅・P₅・Ferreira）ごとの否定・連言と選言・含意にあたる関数、値の読み替え、否定の 3 通り、`andWeak`・`orWeak` の表（`and`・`or` と違うマスに太枠） | `README.md`「先行する五値論理との対応」、`docs/OPERATIONS.md`「先行する五値論理との対応」 |
+| 13 | `cheatsheat_division.png` | QuintCheatDivision | 3 で割る商を、積の上位 2 桁から読む。5 進の筆算 3 行、全 25 入力の上位 2 桁、範囲と桁数を変えたときの反例、体の `divide` との違い | `README.md`「応用例（5 進の位取り）」、`cheatsheat/README.md`「1」、`cheatsheat/examples/radix.mjs` の `high` |
+| 14 | `cheatsheat_families.png` | QuintCheatFamilies | 桁の意味を変えて使う 6 つの応用。系統ごとの計算例、全数照合の件数、根拠の種類（式・報告・案） | `README.md`「応用例（5 進の位取り）」、`cheatsheat/README.md`「2〜6」、`cheatsheat/tests/radix.test.mjs` |
 
-書き出し: 2026-12-07。図 3・12 は版 0.5.0、ほかは版 0.3.0 の内容に対応します（0.4.0 では演算を変えていません）。図 1〜5 は、タグ `v0.3.0` の後に、数を主にした形へ書き出し直しました（演算と版は変えていません）。図 6〜10 は v0.2.0 のときの書き出しのままです。図 11・12 は同じ日に足しました。
+書き出し: 2026-12-07。図 3・12 は版 0.5.0、ほかは版 0.3.0 の内容に対応します（0.4.0 では演算を変えていません）。図 1〜5 は、タグ `v0.3.0` の後に、数を主にした形へ書き出し直しました（演算と版は変えていません）。図 6〜10 は v0.2.0 のときの書き出しのままです。図 11・12 は同じ日に足しました。図 13・14 は 2026-12-14 に、Codex のコミット `bf87581` の `cheatsheat/` に合わせて書き出しました。
 
 ## 図の約束
 
@@ -35,6 +38,7 @@
 - 実線の矢印は相生の向き、破線の矢印は相剋の向きです。
 - 値は数で書きます。図 1〜5 と図 11・12 では「0 木」のように数を主にして、五行の名前を小さく添えます。五行の名前は読み方の一例です。図 6〜10 は五行の読み方の図なので、五行の名前を主にしています。
 - 5×5 の表は行が a、列が b です。色と数は結果の値です。
+- 図 13・14 の桁の箱は位取りの桁です。色は値 0〜4 の印で、五行の意味はありません。点線の箱は、商を読むときに捨てる下位の桁です。
 - 太い輪郭のマスは、図 4 では積が 1 になる組（互いに逆数）、図 12 では `and`・`or` と結果が違うマスです。「—」は値が無いマス（0 での割り算）です。
 - 灰色の丸と数だけの輪は、6 つの値と比べるための図で、五行の値ではありません。
 - 一列に並べる図は、左を 0、右を 4 にします。この並びは数の順で、五行としての意味はありません。
