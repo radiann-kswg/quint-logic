@@ -1,17 +1,27 @@
-# 5進の応用例を試す
+# 5 進の応用例（cheatsheat）
 
-[本体の値と演算](../README.md)では、値は 0〜4。`multiply(3,4)=2`、`divide(1,3)=2` は法5の体での積と商。整数の 1÷3 の商は 0。 [実装](../js/quint.js)と[演算表](../docs/OPERATIONS.md)も参照。上位桁を保った多桁整数の乗除算は独立に計算する。
+**0〜4 の桁を、位取りの整数・個数・ビットの組・座標・記号として読み替える 6 つの計算例です。どれも二値の CPU で動く JavaScript で、全件を別の数え方と突き合わせています。5 値の信号で動く回路の動作と、処理の速さは確かめていません。**
+
+![桁の意味を変えて使う 6 つの応用。整数の乗除算、多重集合、ワード内並列の比較、Gray 符号・Morton 順、記号列とトライ、桁上げの先読みの計算例と、全数照合の件数、根拠の種類](../docs/design/images/cheatsheat_families.png)
+
+ここの桁は、[本体](../README.md)の値と同じ 0〜4 ですが、演算は別物です。本体の `multiply(3, 4) = 2`・`divide(1, 3) = 2` は 5 で割った余りの体の積と商で、整数の 1 ÷ 3 の商は 0 です。ここでは上位の桁を捨てずに、多桁の整数として掛け算・割り算をします。本体の [実装](../js/quint.js) と [演算表](../docs/OPERATIONS.md) は使いません（違いを確かめるテストだけが本体を読みます）。
 
 ## まず試す
 
-リポジトリ直下で Node.js 24 を使う。追加インストールは不要。
+リポジトリ直下で実行します。追加のインストールは要りません。テスト 11 件は、Node.js 24.16.0（作成時の記録）と 22.23.5 で通っています。
 
 ```sh
 node cheatsheat/examples/demo.mjs
 node --test cheatsheat/tests/radix.test.mjs
 ```
 
-[デモ](examples/demo.mjs)と[計算式](examples/radix.mjs)は単独で動く。[テスト](tests/radix.test.mjs)だけが本体の JavaScript も読み、上記の違いを確認する。値は BigInt、添字と桁数は小さい整数。すべて二値 CPU 上で行う本調査のデモで、物理的な5値信号の実験や速度測定は含まない。
+| ファイル | 中身 |
+|---|---|
+| [examples/radix.mjs](examples/radix.mjs) | 6 系統の計算式。単独で動き、本体を読みません |
+| [examples/demo.mjs](examples/demo.mjs) | 下の表と同じ例を表示します |
+| [tests/radix.test.mjs](tests/radix.test.mjs) | 全数照合。本体の `multiply`・`divide` との違いも確かめます |
+
+値は BigInt、添字と桁数は小さい整数です。このテストは `npm test` には入っていないので、上のコマンドで別に実行します。
 
 ## 1. 3（5進）で割る商を、積の左 2 桁から読む
 
@@ -20,6 +30,8 @@ node --test cheatsheat/tests/radix.test.mjs
 1. `B = 5^3 = 125`、`x = ceil(B/y) = 42` とする。`n×x` を丸めず 5 桁確保する。
 2. 右 3 桁を落とし、残りを商 q とする。`e = xy−B = 1` なので `Ne = 24 < 125`。誤差 `ne/(yB)` は次の整数までの最小距離 `1/y` より小さい。補正は不要。
 3. 余りは `r = n−qy`。同じ条件なら下位桁 L だけでも `floor(Ly/B) = r` となる。実際 `Ly = rB + ne`。最近整数へは `2r ≥ y` のときだけ 1 を足す（丁度半分は上）。定数 `11`（5進）倍なら 1 桁左へ送り元の数を足す。最大入力を幅 2 桁のまま処理すると桁があふれる。
+
+![3 で割る商を、積の上位 2 桁から読む。5 進の筆算 3 行、0〜24 の上位 2 桁、範囲と桁数を変えたときの反例、体の divide との違い](../docs/design/images/cheatsheat_division.png)
 
 2 × 132 と 3 × 132 の間で商が 0 から 1 に変わる。下表は中央列だけが5進。`│` は読み取り位置を示す。
 
@@ -59,14 +71,27 @@ node --test cheatsheat/tests/radix.test.mjs
 | 5 トライ | 1 桁を枝とする最大 5 分岐の木。01・02・10 のうち先頭が 0 の語は 2 個。接頭辞の長さだけ枝をたどり、節点の通過数を返す。 | 空接頭辞は全件、重複はその回数だけ数える。枝がなければ 0。全接頭辞を線形走査と比較。 |
 | 6 先読み加算 | 局所和 s が 5 以上なら生成 G、4 なら伝播 P。上位 H と下位 L を `(GH ∨ PH·GL, PH·PL)` で結合。`444 + 000 + 1 = 1000`。 | 2 項と 0/1 の入力キャリーで全 31250 件をリップル・整数和と比較。冗長桁、3 項加算、GF(2) 多項式積には適用しない。 |
 
-[2〜7進の比較表と調査資料](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/docs/radix.md) に他基数での検査と採用例をまとめた。
+3〜7 進の同じ検査と採用例は、[2〜7 進の比較表と調査資料](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/docs/radix.md) にまとめてあります。
+
+## 根拠の強さと、確かめていないこと
+
+比較表の 5 進の行にある資料と、そこで確かめられなかったことです。種類は比較表と同じ言葉で、**実装**は公開コード、**報告**は著者による実験、**案**は論文・特許の設計やシミュレーション、**式**は一般の定義・定理を 5 進に当てはめたものです。
+
+| 系統 | 種類と資料 | 確かめていないこと |
+|---|---|---|
+| 1 整数の乗除算 | 式: Lemire ほかの定理 1・2（商と余りの条件）。案: Lablans の特許公開 [0097]（1 桁の定数倍） | 5 値の素子でこの割り算をする回路と製品。Lablans の [0089] は 2 倍の写像を「非可逆」と書くが、5 で割った余りの 2 倍は 0, 2, 4, 1, 3 と相異なり、整数の計算と合わない（調査記録による） |
+| 2 多重集合 | 式: Girish・John §2 の上限付き多重集合を上限 4 で使う | 専用のハードウェア |
+| 3 ワード内並列 | 報告: Gottlieb・Reinert の Listing 1（5 記号をビット面に分けて照合） | ここの例は 1 桁を横に並べてガードを置く独自の詰め方で、ビット面の方式とは格納順が違う |
+| 4 Gray・Morton | 式: Bouyuklieva ほかの定理 2、Dick §2.3 の桁の交互配置 | 5 値の機器での採用。Morton の格子への読み替えはこの調査の一般化 |
+| 5 記号列・トライ | 報告: Gottlieb・Reinert の表 2（5 記号の rank の実験） | select の実測 |
+| 6 先読み加算 | 式: Weinberger の特許（任意の基数の桁上げ）と Brent・Kung | 5 値の信号で動く先読み加算器の実測。ここは区間を倍々にまとめる論理シミュレーションで、特定の回路の配線や遅延は再現していない |
 
 ## 出典と適用範囲
 
-2026-12-14 確認。以下は原理の出典。上の定数・桁幅・検査件数はこのデモの設定である。
+2026-12-14 確認。以下は原理の出典です。上の定数・桁幅・検査件数はこのデモの設定です。
 
-- 整数は [Lemire ほか §4.1–4.2](https://arxiv.org/pdf/2012.12369) の商と余りの条件を参照。シフト加算と丸めは位取りと余りから導出。
-- 集合は [Girish & John §2](https://www.uav.ro/jour/index.php/tamcs/article/download/2146/1930#page=3) の上限付き多重集合、ワードは [Vigna §4](https://vigna.di.unimi.it/ftp/papers/Broadword.pdf) の二進フィールド比較を参照。
-- [Bouyuklieva ほか §2・Algorithm 7](https://www.mdpi.com/1999-4893/17/7/311) の反射 Gray と [Dick §2.3](https://arxiv.org/pdf/1007.0842v4#page=10) の桁交互配置を参照。格子の読み方は本調査の一般化。
-- [Ferragina ほか §3.1–3.2](https://www.cs.helsinki.fi/u/vmakinen/papers/talg07.pdf) の多記号列への問い合わせを、ここでは位置列で実装。論文の圧縮木は実装していない。トライは [Sedgewick・Wayne §5.2 の TrieST](https://github.com/kevin-wayne/algs4/blob/master/src/main/java/edu/princeton/cs/algs4/TrieST.java#L47-L162) の256分岐と keysWithPrefix を参考に、キーを桁列に変え、接頭辞に一致する語数を保持する。
-- [Weinberger, Circuits For Any Radix](https://patents.google.com/patent/US3983382A/en) と [Brent & Kung §§3–4](https://maths-people.anu.edu.au/brent/pd/rpb060.pdf) を参照。ここでは区間長を倍にする論理シミュレーションを行い、特定回路の配線や遅延は再現しない。
+- 整数は [Lemire・Bartlett・Kaser §4.1–4.2](https://arxiv.org/pdf/2012.12369v3#page=6)（著者稿 v3）の商と余りの条件を参照。シフト加算と丸めは位取りと余りから導出。5 進の 1 桁定数倍の先行例は [Lablans, US20060031278A1](https://patents.google.com/patent/US20060031278A1/en) の [0097]–[0098]。
+- 集合は [Girish & John §2](https://www.uav.ro/jour/index.php/tamcs/article/download/2146/1930#page=3) の上限付き多重集合、ワードは [Vigna §4](https://vigna.di.unimi.it/ftp/papers/Broadword.pdf) の二進フィールド比較を参照。5 記号のビット面による照合と rank の実験は [Gottlieb・Reinert（2025）](https://link.springer.com/article/10.1186/s13015-025-00291-9) の Listing 1・表 2。
+- [Bouyuklieva ほか §2・定理 2・Algorithm 7](https://www.mdpi.com/1999-4893/17/7/311) の反射 Gray と [Dick §2.3](https://arxiv.org/pdf/1007.0842v4#page=10) の桁交互配置を参照。格子の読み方は本調査の一般化。
+- [Ferragina ほか §3.1–3.2](https://www.cs.helsinki.fi/u/vmakinen/papers/talg07.pdf) の多記号列への問い合わせを、ここでは位置列で実装。論文の圧縮木は実装していない。トライは [Sedgewick・Wayne §5.2 の TrieST](https://github.com/kevin-wayne/algs4/blob/master/src/main/java/edu/princeton/cs/algs4/TrieST.java#L47-L162) の 256 分岐と keysWithPrefix を参考に、キーを桁列に変え、接頭辞に一致する語数を保持する。
+- [Weinberger, Circuits For Any Radix](https://patents.google.com/patent/US3983382A/en) と [Brent & Kung §§3–4](https://maths-people.anu.edu.au/brent/pd/rpb060.pdf) を参照。ここでは区間長を倍にする論理シミュレーション（各段で全位置を更新する Kogge–Stone 型）を行い、特定回路の配線や遅延は再現しない。
