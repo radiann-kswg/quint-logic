@@ -40,7 +40,7 @@ Unity C#・.NET・Claude Code プラグインでの入れ方は、下の「使�
 
 | 見方 | 決め手 | 演算 |
 | --- | --- | --- |
-| 一列 | 0 < 1 < 2 < 3 < 4 の大小 | `not`・`and`・`or`・`nand`・`nor`・`xor`・`xnor`・`implies`・`median`・`min`・`max`・`mirror`・`impliesLukasiewicz`・`andLukasiewicz`・`orLukasiewicz`・`impliesGodel`・`impliesSugihara`・`andWeak`・`orWeak` |
+| 一列 | 0 < 1 < 2 < 3 < 4 の大小 | `not`・`and`・`or`・`nand`・`implies`・`median` ほか 13 個（Łukasiewicz・Gödel・Sugihara の含意、弱い連言・選言など） |
 | 体 | 5 で割った余りの四則 | `add`・`subtract`・`negate`・`multiply`・`inverse`・`divide` |
 | 輪 | 1 を足す向きの輪の上の歩数 | `generate`・`overcome`・`overcomeBy`・`generatedBy`・`relation`・`prevail`・`succumb` |
 
