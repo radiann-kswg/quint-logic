@@ -44,7 +44,7 @@ Unity C#・.NET・Claude Code プラグインでの入れ方は、下の「使�
 | 体 | 5 で割った余りの四則 | `add`・`subtract`・`negate`・`multiply`・`inverse`・`divide` |
 | 輪 | 1 を足す向きの輪の上の歩数 | `generate`・`overcome`・`overcomeBy`・`generatedBy`・`relation`・`prevail`・`succumb` |
 
-![同じ 5 つの値の 3 つの見方。輪（歩数）、一列（大小）、体（四則）と、それぞれに属する演算](docs/design/images/three_views.png)
+![同じ 5 つの値の 3 つの見方。一列（大小）、体（四則）、輪（歩数）と、それぞれに属する演算](docs/design/images/three_views.png)
 
 `and`・`or` は一列の小さい方・大きい方で、`min`・`max` の別名です。quadit-logic の `and`・`or` は桁ごとの演算で、意味が違います。輪の演算の名前は五行から借りたもので、五行は値の読み方の一例です。
 

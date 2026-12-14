@@ -17,7 +17,7 @@
 
 | 図 | ファイル | アートボード | 内容 | 対応する箇所 |
 |---|---|---|---|---|
-| 1 | `three_views.png` | QuintViews | 同じ 5 つの値の 3 つの見方。輪（歩数）・一列（大小）・体（四則）と、それぞれに属する演算 | `README.md`「演算の早見表」、`docs/OPERATIONS.md` |
+| 1 | `three_views.png` | QuintViews | 同じ 5 つの値の 3 つの見方。一列（大小）・体（四則）・輪（歩数）と、それぞれに属する演算 | `README.md`「演算の早見表」、`docs/OPERATIONS.md` |
 | 2 | `chain_logic.png` | QuintChain | 一列の論理。`not` の表と、`and`・`or`・`nand`・`nor`・`xor` の 5×5 の表 | `README.md`「一列の論理」、`docs/OPERATIONS.md`、`js/quint.js` |
 | 3 | `chain_systems.png` | QuintSystems | 含意の 4 通り（`implies`・`impliesLukasiewicz`・`impliesGodel`・`impliesSugihara`）と、`orLukasiewicz`・`andWeak` の表 | `README.md`「含意と、ほかの体系の演算」、`docs/OPERATIONS.md`、`js/quint.js` |
 | 4 | `field.png` | QuintField | 体の演算。`multiply`・`divide` の表、逆数の組、5 つ・4 つ・6 つの値での比較 | `README.md`「体の演算」、`docs/OPERATIONS.md`、`js/quint.js` の `multiply`・`inverse`・`divide` |
@@ -36,7 +36,7 @@
 | 17 | `eval.png` | QuintEval | 式評価の流れ。式 → 語を値に → 木 → 総当たりの表。`divide(3, a)` の値の無いマスと、0 での割り算・範囲外の値の扱い | `README.md`「値の名前と予約語」、`skills/quint-logic/scripts/quint-eval.mjs` の `parse`・`valueTable` |
 | 18 | `use.png` | QuintUse | 1 つの表を 4 つの入口から使う。正本 → 2 つの実装 → npm・プラグイン・Unity・.NET → 2 つのテスト | `README.md`「使い方」「テストと図」、`package.json`、`unity/package.json`、`dotnet/RadianN.QuintLogic.csproj`、`tests/Test-QuintLogic.ps1` |
 
-書き出し: 2026-12-07。図 3・12 は版 0.5.0、ほかは版 0.3.0 の内容に対応します（0.4.0 では演算を変えていません）。図 1〜5 は、タグ `v0.3.0` の後に、数を主にした形へ書き出し直しました（演算と版は変えていません）。図 6〜10 は v0.2.0 のときの書き出しのままです。図 11・12 は同じ日に足しました。図 13・14 は 2026-12-14 に、Codex のコミット `bf87581` の `cheatsheat/` に合わせて書き出しました。図 15 と図 16 以降は同じ日に、版 0.5.0 の内容で書き出しました。
+書き出し: 2026-12-07。図 3・12 は版 0.5.0、ほかは版 0.3.0 の内容に対応します（0.4.0 では演算を変えていません）。図 1〜5 は、タグ `v0.3.0` の後に、数を主にした形へ書き出し直しました（演算と版は変えていません）。図 6〜10 は v0.2.0 のときの内容です。図 11・12 は同じ日に足しました。図 13・14 は 2026-12-14 に、Codex のコミット `bf87581` の `cheatsheat/` に合わせて書き出しました。図 15 と図 16 以降は同じ日に、版 0.5.0 の内容で書き出しました。同じ日に、文字の下限を 13 px から 16 px に上げて図 1〜18 をすべて書き出し直し、図 1 は一列・体・輪の順に並べ替えました（演算と版は変えていません）。
 
 ## 図の約束
 
@@ -49,5 +49,5 @@
 - 灰色の丸と数だけの輪は、6 つの値と比べるための図で、五行の値ではありません。
 - 一列に並べる図は、左を 0、右を 4 にします。この並びは数の順で、五行としての意味はありません。
 - 方位を描く図は北を上にします。方位・季節・向きは読み方の一例で、占術上の意味は主張しません。
-- 文字は図の幅 1128 px に対して 13 px 以上です。
+- 文字は図の幅 1128 px に対して 16 px 以上です。GitHub の本文幅（約 830 px）に縮めても、約 12 px で読めます。生成スクリプトの図は `lib.mjs` の `page()` が、図 6〜10 は書き出しのときに、これより小さい字を 16 px に上げます。
 - 書体は見出しが明朝（Noto Serif JP）、本文がゴシック（BIZ UDP ゴシック）、コードが等幅です。
