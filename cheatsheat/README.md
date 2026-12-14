@@ -25,7 +25,16 @@ dotnet run --project cheatsheat/tests/QuintRadix.Tests.csproj
 | [csharp/QuintRadix.cs](csharp/QuintRadix.cs) | `radix.mjs` と同じ計算の C# 版（`RadianN.Cheatsheat.QuintRadix`）。Unity・.NET Standard 2.0 で通る C# 5 の書き方です。パッケージには入れていない見本です |
 | [tests/QuintRadixTests.cs](tests/QuintRadixTests.cs) | `radix.test.mjs` と同じ 12 件の全数照合の C# 版。[Test-QuintRadix.ps1](tests/Test-QuintRadix.ps1)（Add-Type）と [QuintRadix.Tests.csproj](tests/QuintRadix.Tests.csproj)（dotnet run）の両方がこの 1 本を使います |
 
-値は BigInt、添字と桁数は小さい整数（Number）です。範囲外の値、BigInt 以外の桁、穴のある配列は `RangeError` になります。C# 版は値が `BigInteger`、位置と長さが `int` で、範囲外は `ArgumentOutOfRangeException`、`null` は `ArgumentNullException`、長さの違いは `ArgumentException` になります。JavaScript のテストは `npm test` に、C# のテストは `tests/Test-QuintLogic.ps1` にも入っています。上のコマンドは応用例だけを確かめるときに使います。
+| 場合 | JavaScript | C# |
+| --- | --- | --- |
+| 値の型 | `BigInt` | `BigInteger` |
+| 添字・桁数・長さの型 | 小さい整数（`Number`） | `int` |
+| 範囲外の値・桁・添字 | `RangeError` | `ArgumentOutOfRangeException` |
+| BigInt 以外の桁、穴のある配列 | `RangeError` | （型で防がれる） |
+| 配列の代わりに `null` | `RangeError` | `ArgumentNullException` |
+| 長さの違い | `RangeError` | `ArgumentException` |
+
+JavaScript のテストは `npm test` に、C# のテストは `tests/Test-QuintLogic.ps1` にも入っています。上のコマンドは応用例だけを確かめるときに使います。
 
 ## 1. 3 で割る商を、積の上位 2 桁から読む
 
