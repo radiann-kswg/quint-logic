@@ -14,8 +14,6 @@ JavaScript・Unity C#・.NET C#・Claude Code プラグインで使えます。�
 | 3 | 既知 `KNOWN` | 金 `METAL` |
 | 4 | 真 `TRUE` | 水 `WATER` |
 
-![値と名前の早見表。5 つの値それぞれの、JavaScript と C# の定数（先行する五値論理の名前・五行の名前）、式評価で書ける語。下に、同じ演算の 3 つの書き方と、式評価の記号と日本語名](docs/design/images/names.png)
-
 - 値は整数 `0`〜`4` です。どの名前も同じ値の定数で、混ぜて書けます。5 つの値が何を表すかは決めていません（Ferreira や五行の名前は、解釈の一例です）。
 - 2 は値の並びの真ん中で、否定 `not` で動かない値は 2 だけです。0・2・4 だけを使うと、trit-logic の `false`・`null`・`true` と同じ表になります。
 
@@ -58,6 +56,8 @@ Unity C#・.NET・Claude Code プラグインでの入れ方は、下の「使�
 
 <details>
 <summary><b>値の名前と予約語</b>　言語ごとの定数、式評価で書ける語、範囲外の値</summary>
+
+![値と名前の早見表。5 つの値それぞれの、JavaScript と C# の定数（先行する五値論理の名前・五行の名前）、式評価で書ける語。下に、同じ演算の 3 つの書き方と、式評価の記号と日本語名](docs/design/images/names.png)
 
 #### 値の名前
 
@@ -212,26 +212,6 @@ divide(3, 2);   // 4: 2 × 4 = 8 → 3
 - `generate`（1 を足す）と `min` の 2 つを組み合わせると、5 つの値の上のどんな関数も作れます（Post の定理）。
 
 詳しくは [docs/OPERATIONS.md](docs/OPERATIONS.md)「5 つの値だからこそ」にあります。
-
-</details>
-
-<details>
-<summary><b>応用例（5 進の位取り）</b>　0〜4 の桁で整数・個数・座標・記号を扱う 6 つの計算例</summary>
-
-[cheatsheat/](cheatsheat/README.md) に、0〜4 の桁を位取りの整数・個数・ビットの組・座標・記号として読む計算例が 6 つあります。パッケージに含まれない例のコードで、本体の演算は使いません。
-
-![3 で割る商を、積の上位 2 桁から読む。5 進の筆算 3 行、0〜24 の上位 2 桁、範囲と桁数を変えたときの反例、体の divide との違い](docs/design/images/cheatsheat_division.png)
-
-- 本体の `divide(1, 3)` は 5 で割った余りの体の商で `2` ですが、整数の 1 ÷ 3 の商は 0 です。応用例は上位の桁を捨てない、多桁の整数の計算です。
-- 3 で割る商は、`n × 132`（5 進。十進の 42）の右 3 桁を落とした残りです。0〜24 の全件で正しく、範囲を広げると n = 125 で外れます。
-- ほかの 5 つは、上限 4 の多重集合、ガード付きのワード内並列比較、反射 Gray 符号と Morton 順、記号列の rank・select とトライ、桁上げの先読みです。
-
-```sh
-node cheatsheat/examples/demo.mjs
-node --test cheatsheat/tests/radix.test.mjs
-```
-
-どれも二値の CPU で動く JavaScript と C#（[csharp/QuintRadix.cs](cheatsheat/csharp/QuintRadix.cs)、Unity・.NET 両用の見本でパッケージには入れていません）で、全件を別の数え方と突き合わせています。5 値の信号で動く回路の動作と処理の速さは確かめていません。系統ごとの根拠と確かめていないことは [cheatsheat/README.md](cheatsheat/README.md) の「根拠の強さと、確かめていないこと」にあります。
 
 </details>
 
@@ -420,6 +400,26 @@ dotnet add package RadianN.QuintLogic --source ./artifacts
 /quint-logic:quint-logic and(known, unknown)
 /quint-logic:quint-logic 金 + 土
 ```
+
+</details>
+
+<details>
+<summary><b>応用例（5 進の桁）</b>　定数での割り算、多重集合、Gray・Morton、先読み加算など 6 系統</summary>
+
+[cheatsheat/](cheatsheat/README.md) に、0〜4 の桁を位取りの整数・個数・ビットの組・座標・記号として読む計算例が 6 つあります。パッケージに含まれない例のコードで、本体の演算は使いません。
+
+![3 で割る商を、積の上位 2 桁から読む。5 進の筆算 3 行、0〜24 の上位 2 桁、範囲と桁数を変えたときの反例、体の divide との違い](docs/design/images/cheatsheat_division.png)
+
+- 本体の `divide(1, 3)` は 5 で割った余りの体の商で `2` ですが、整数の 1 ÷ 3 の商は 0 です。応用例は上位の桁を捨てない、多桁の整数の計算です。
+- 3 で割る商は、`n × 132`（5 進。十進の 42）の右 3 桁を落とした残りです。0〜24 の全件で正しく、範囲を広げると n = 125 で外れます。
+- ほかの 5 つは、上限 4 の多重集合、ガード付きのワード内並列比較、反射 Gray 符号と Morton 順、記号列の rank・select とトライ、桁上げの先読みです。
+
+```sh
+node cheatsheat/examples/demo.mjs
+node --test cheatsheat/tests/radix.test.mjs
+```
+
+どれも二値の CPU で動く JavaScript と C#（[csharp/QuintRadix.cs](cheatsheat/csharp/QuintRadix.cs)、Unity・.NET 両用の見本でパッケージには入れていません）で、全件を別の数え方と突き合わせています。5 値の信号で動く回路の動作と処理の速さは確かめていません。系統ごとの根拠と確かめていないことは [cheatsheat/README.md](cheatsheat/README.md) の「根拠の強さと、確かめていないこと」にあります。
 
 </details>
 

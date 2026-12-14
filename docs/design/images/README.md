@@ -12,7 +12,7 @@
 - 図 13（`cheatsheat_division.png`）と図 14（`cheatsheat_families.png`）は、`cheatsheat/`（5 進の位取りの応用例）を README から案内するために足しました。生成スクリプト `cheat.mjs`（`lib.mjs` の部品を使う）が `cheatsheat/examples/radix.mjs` と `js/quint.js` を実行して、筆算の桁、0〜24 の上位 2 桁、反例（n = 125、切る桁を 2 つにしたときの n = 14）、`divide(1, 3)`、6 系統の計算例をその場で確かめてから描きます。値が実装と合わなければ書き出しを止めます。全数照合の件数と根拠の種類（式・報告・案）は `cheatsheat/tests/radix.test.mjs` と [bit-logic-cheatsheat の比較表](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/docs/radix.md) に合わせています。位取りの桁なので、桁の色は値 0〜4 の印として使い、五行の名前は添えていません。
 - 図 15（`trit_link.png`）は、`docs/OPERATIONS.md` に図を入れたとき、図が無かった「trit-logic との対応」に足しました。生成スクリプト `ops.mjs` が `js/quint.js` と、隣に置いた trit-logic の `js/trit.js` を実行して、9 つの演算（`not`・`and`・`or`・`xor`・`implies`・`impliesLukasiewicz`・`impliesGodel`・`impliesSugihara` と `impliesRM3`・`andWeak`）が 0・2・4 の上で三値の表と同じになることを確かめてから描きます。合わなければ書き出しを止めます。
 - 図 16 からは、README の「詳しく」のうち文字が中心だった章に足した図です。生成スクリプト `guide.mjs`（`node build.mjs guide`）が `js/quint.js` と `skills/quint-logic/scripts/quint-eval.mjs` を実行し、置き場所と版は `package.json` などの実ファイルを読んで、図に書く内容を確かめてから描きます。合わなければ書き出しを止めます。
-- 図の番号は作った順です。README に出てくる順ではありません（README は `names.png` が最初です）。README の画像の代替文には番号を書いていません。
+- 図の番号は作った順です。README に出てくる順ではありません（README は `three_views.png` が最初です）。README の画像の代替文には番号を書いていません。
 - 2×5 符号（陰陽と五行）と回路の図はここに置きません。それらは [BiQuinaryDecimalistStructure](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure) の `docs/design/images/` にあります。
 
 | 図 | ファイル | アートボード | 内容 | 対応する箇所 |
@@ -27,10 +27,10 @@
 | 8 | `mirror_relation.png` | QuintMirrorRelation | 鏡映（土を軸にした折り返し）と、関係の 5 つの値の読み方 | `README.md`「鏡映と関係」、`js/quint.js` の `mirror`・`relation` |
 | 9 | `prevail.png` | QuintPrevail | 勝 `prevail(a, b)` の 5×5 の表と、3 つの決まり | `README.md`「勝と負」、`js/quint.js` の `prevail`・`succumb` |
 | 10 | `binary_split.png` | QuintSplit | 二値の NOT・XOR・AND にあたる演算が 2 つずつあること | `README.md`「二値の演算は 2 つに分かれる」 |
-| 11 | `names.png` | QuintNames | 値と名前の早見表。値ごとの定数名（先行する五値論理・五行）と式評価で書ける語、同じ演算の 3 つの書き方（JavaScript・C#・式評価）、式評価だけの記号と日本語名 | `README.md`「5 つの値」「値の名前と予約語」、`js/quint.js`、`unity/Runtime/QuintLogic.cs`、`skills/quint-logic/scripts/quint-eval.mjs` |
+| 11 | `names.png` | QuintNames | 値と名前の早見表。値ごとの定数名（先行する五値論理・五行）と式評価で書ける語、同じ演算の 3 つの書き方（JavaScript・C#・式評価）、式評価だけの記号と日本語名 | `README.md`「値の名前と予約語」、`js/quint.js`、`unity/Runtime/QuintLogic.cs`、`skills/quint-logic/scripts/quint-eval.mjs` |
 | 12 | `prior.png` | QuintPrior | 先行する五値論理との対応。体系（Kleene 流・Ł₅・G₅・RM₅・P₅・Ferreira）ごとの否定・連言と選言・含意にあたる関数、値の読み替え、否定の 3 通り、`andWeak`・`orWeak` の表（`and`・`or` と違うマスに太枠） | `README.md`「先行する五値論理との対応」、`docs/OPERATIONS.md`「先行する五値論理との対応」 |
-| 13 | `cheatsheat_division.png` | QuintCheatDivision | 3 で割る商を、積の上位 2 桁から読む。5 進の筆算 3 行、全 25 入力の上位 2 桁、範囲と桁数を変えたときの反例、体の `divide` との違い | `README.md`「応用例（5 進の位取り）」、`cheatsheat/README.md`「1」、`cheatsheat/examples/radix.mjs` の `high` |
-| 14 | `cheatsheat_families.png` | QuintCheatFamilies | 桁の意味を変えて使う 6 つの応用。系統ごとの計算例、全数照合の件数、根拠の種類（式・報告・案） | `README.md`「応用例（5 進の位取り）」、`cheatsheat/README.md`「2〜6」、`cheatsheat/tests/radix.test.mjs` |
+| 13 | `cheatsheat_division.png` | QuintCheatDivision | 3 で割る商を、積の上位 2 桁から読む。5 進の筆算 3 行、全 25 入力の上位 2 桁、範囲と桁数を変えたときの反例、体の `divide` との違い | `README.md`「応用例（5 進の桁）」、`cheatsheat/README.md`「1」、`cheatsheat/examples/radix.mjs` の `high` |
+| 14 | `cheatsheat_families.png` | QuintCheatFamilies | 桁の意味を変えて使う 6 つの応用。系統ごとの計算例、全数照合の件数、根拠の種類（式・報告・案） | `README.md`「応用例（5 進の桁）」、`cheatsheat/README.md`「2〜6」、`cheatsheat/tests/radix.test.mjs` |
 | 15 | `trit_link.png` | QuintTrit | 両端と真ん中の 0・2・4 を trit-logic の `false`・`null`・`true` に重ねた図。`and`・`implies`・`impliesSugihara` の 5×5 の表のうち 0・2・4 の 9 マスと、三値の 3×3 の表 | `docs/OPERATIONS.md`「trit-logic との対応」、`tests/quint.test.js` |
 | 16 | `chain_readings.png` | QuintReadings | 一列の読み方。度合い・Łukasiewicz の値・IEEE 1164 の信号を同じ 0〜4 に重ね、`and`・`or`・`not` が数直線の上で何を選ぶか | `README.md`「一列の読み方」、`js/quint.js` の `and`・`or`・`not`・`impliesLukasiewicz` |
 | 17 | `eval.png` | QuintEval | 式評価の流れ。式 → 語を値に → 木 → 総当たりの表。`divide(3, a)` の値の無いマスと、0 での割り算・範囲外の値の扱い | `README.md`「値の名前と予約語」、`skills/quint-logic/scripts/quint-eval.mjs` の `parse`・`valueTable` |
