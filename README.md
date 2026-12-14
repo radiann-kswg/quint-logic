@@ -214,6 +214,26 @@ divide(3, 2);   // 4: 2 × 4 = 8 → 3
 </details>
 
 <details>
+<summary><b>応用例（5 進の位取り）</b>　0〜4 の桁で整数・個数・座標・記号を扱う 6 つの計算例</summary>
+
+[cheatsheat/](cheatsheat/README.md) に、0〜4 の桁を位取りの整数・個数・ビットの組・座標・記号として読む計算例が 6 つあります。パッケージに含まれない例のコードで、本体の演算は使いません。
+
+![3 で割る商を、積の上位 2 桁から読む。5 進の筆算 3 行、0〜24 の上位 2 桁、範囲と桁数を変えたときの反例、体の divide との違い](docs/design/images/cheatsheat_division.png)
+
+- 本体の `divide(1, 3)` は 5 で割った余りの体の商で `2` ですが、整数の 1 ÷ 3 の商は 0 です。応用例は上位の桁を捨てない、多桁の整数の計算です。
+- 3 で割る商は、`n × 132`（5 進。十進の 42）の右 3 桁を落とした残りです。0〜24 の全件で正しく、範囲を広げると n = 125 で外れます。
+- ほかの 5 つは、上限 4 の多重集合、ガード付きのワード内並列比較、反射 Gray 符号と Morton 順、記号列の rank・select とトライ、桁上げの先読みです。
+
+```sh
+node cheatsheat/examples/demo.mjs
+node --test cheatsheat/tests/radix.test.mjs
+```
+
+どれも二値の CPU で動く JavaScript で、全件を別の数え方と突き合わせています。5 値の信号で動く回路の動作と処理の速さは確かめていません。系統ごとの根拠と確かめていないことは [cheatsheat/README.md](cheatsheat/README.md) の「根拠の強さと、確かめていないこと」にあります。
+
+</details>
+
+<details>
 <summary><b>値の読み方（解釈の一例）</b>　偽から真への度合い、信号の強さ、五行・方位・向き</summary>
 
 ここからは論理の外の読み方です。5 つの値を何かに当てると、演算がその何かの性質になる、という例です。値と演算の結果は、ここまでの章と同じです。
@@ -400,7 +420,7 @@ dotnet add package RadianN.QuintLogic --source ./artifacts
 <details>
 <summary><b>テストと図</b>　確かめ方、図の作り方</summary>
 
-- テスト: `npm test`（式評価スクリプトと、この README の例の確認を含む）と、Windows で `powershell -NoProfile -File tests/Test-QuintLogic.ps1` を実行します。
+- テスト: `npm test`（式評価スクリプトと、この README の例の確認を含む）と、Windows で `powershell -NoProfile -File tests/Test-QuintLogic.ps1` を実行します。応用例のテストは `npm test` に入っていないので、`node --test cheatsheat/tests/radix.test.mjs` を別に実行します。
 - 図: Claude Design で作図し、PNG に書き出したものです。表のマスは `js/quint.js` の実行結果です。図の一覧、対応する正本、色と線の約束は [docs/design/images/README.md](docs/design/images/README.md) にあります。2×5 符号と回路の図は [BiQuinaryDecimalistStructure](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure) にあります。
 
 </details>
