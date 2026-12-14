@@ -229,7 +229,7 @@ node cheatsheat/examples/demo.mjs
 node --test cheatsheat/tests/radix.test.mjs
 ```
 
-どれも二値の CPU で動く JavaScript で、全件を別の数え方と突き合わせています。5 値の信号で動く回路の動作と処理の速さは確かめていません。系統ごとの根拠と確かめていないことは [cheatsheat/README.md](cheatsheat/README.md) の「根拠の強さと、確かめていないこと」にあります。
+どれも二値の CPU で動く JavaScript と C#（[csharp/QuintRadix.cs](cheatsheat/csharp/QuintRadix.cs)、Unity・.NET 両用の見本でパッケージには入れていません）で、全件を別の数え方と突き合わせています。5 値の信号で動く回路の動作と処理の速さは確かめていません。系統ごとの根拠と確かめていないことは [cheatsheat/README.md](cheatsheat/README.md) の「根拠の強さと、確かめていないこと」にあります。
 
 </details>
 
@@ -420,7 +420,7 @@ dotnet add package RadianN.QuintLogic --source ./artifacts
 <details>
 <summary><b>テストと図</b>　確かめ方、図の作り方</summary>
 
-- テスト: `npm test`（式評価スクリプトと、この README の例の確認を含む）と、Windows で `powershell -NoProfile -File tests/Test-QuintLogic.ps1` を実行します。`npm test` には応用例（[cheatsheat/](cheatsheat/README.md)）のテストも入っています。
+- テスト: `npm test`（式評価スクリプトと、この README の例の確認を含む）と、Windows で `powershell -NoProfile -File tests/Test-QuintLogic.ps1` を実行します。`npm test` と `.ps1` には応用例（[cheatsheat/](cheatsheat/README.md)）の JavaScript 版と C# 版のテストも入っています。
 - 図: Claude Design で作図し、PNG に書き出したものです。表のマスは `js/quint.js` の実行結果です。図の一覧、対応する正本、色と線の約束は [docs/design/images/README.md](docs/design/images/README.md) にあります。2×5 符号と回路の図は [BiQuinaryDecimalistStructure](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure) にあります。
 
 </details>

@@ -1,6 +1,6 @@
 # 5 進の応用例（cheatsheat）
 
-**0〜4 の桁を、位取りの整数・個数・ビットの組・座標・記号として読み替える 6 つの計算例です。どれも二値の CPU で動く JavaScript で、全件を別の数え方と突き合わせています。5 値の信号で動く回路の動作と、処理の速さは確かめていません。**
+**0〜4 の桁を、位取りの整数・個数・ビットの組・座標・記号として読み替える 6 つの計算例です。どれも二値の CPU で動く JavaScript と C#（Unity・.NET）で、全件を別の数え方と突き合わせています。5 値の信号で動く回路の動作と、処理の速さは確かめていません。**
 
 ![桁の意味を変えて使う 6 つの応用。整数の乗除算、多重集合、ワード内並列の比較、Gray 符号・Morton 順、記号列とトライ、桁上げの先読みの計算例と、全数照合の件数、根拠の種類](../docs/design/images/cheatsheat_families.png)
 
@@ -8,11 +8,13 @@
 
 ## まず試す
 
-リポジトリ直下で実行します。追加のインストールは要りません。テスト 11 件は、Node.js 24.16.0（作成時の記録）と 22.23.5 で通っています。
+リポジトリ直下で実行します。追加のインストールは要りません。JavaScript のテスト 12 件は Node.js 24.16.0 と 22.23.5 で、C# の同じ 12 件は Windows PowerShell 5.1（.NET Framework）と .NET 10 で通っています。
 
 ```sh
 node cheatsheat/examples/demo.mjs
 node --test cheatsheat/tests/radix.test.mjs
+powershell -NoProfile -File cheatsheat/tests/Test-QuintRadix.ps1
+dotnet run --project cheatsheat/tests/QuintRadix.Tests.csproj
 ```
 
 | ファイル | 中身 |
@@ -20,8 +22,10 @@ node --test cheatsheat/tests/radix.test.mjs
 | [examples/radix.mjs](examples/radix.mjs) | 6 系統の計算式。単独で動き、本体を読みません |
 | [examples/demo.mjs](examples/demo.mjs) | 下の表と同じ例を表示します |
 | [tests/radix.test.mjs](tests/radix.test.mjs) | 全数照合。本体の `multiply`・`divide` との違いも確かめます |
+| [csharp/QuintRadix.cs](csharp/QuintRadix.cs) | `radix.mjs` と同じ計算の C# 版（`RadianN.Cheatsheat.QuintRadix`）。Unity・.NET Standard 2.0 で通る C# 5 の書き方です。パッケージには入れていない見本です |
+| [tests/QuintRadixTests.cs](tests/QuintRadixTests.cs) | `radix.test.mjs` と同じ 12 件の全数照合の C# 版。[Test-QuintRadix.ps1](tests/Test-QuintRadix.ps1)（Add-Type）と [QuintRadix.Tests.csproj](tests/QuintRadix.Tests.csproj)（dotnet run）の両方がこの 1 本を使います |
 
-値は BigInt、添字と桁数は小さい整数（Number）です。範囲外の値、BigInt 以外の桁、穴のある配列は `RangeError` になります。このテストはリポジトリ直下の `npm test` にも入っています。上のコマンドは応用例だけを確かめるときに使います。
+値は BigInt、添字と桁数は小さい整数（Number）です。範囲外の値、BigInt 以外の桁、穴のある配列は `RangeError` になります。C# 版は値が `BigInteger`、位置と長さが `int` で、範囲外は `ArgumentOutOfRangeException`、`null` は `ArgumentNullException`、長さの違いは `ArgumentException` になります。JavaScript のテストは `npm test` に、C# のテストは `tests/Test-QuintLogic.ps1` にも入っています。上のコマンドは応用例だけを確かめるときに使います。
 
 ## 1. 3（5進）で割る商を、積の左 2 桁から読む
 

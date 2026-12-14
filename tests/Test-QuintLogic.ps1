@@ -155,3 +155,6 @@ namespace RadianN.Logic
 '@) -Language CSharp
 $count = [RadianN.Logic.QuintLogicTests]::Run()
 Write-Output "Passed all $count quint cases."
+# The cheatsheat examples (C#) in a child process: they load QuintLogic.cs again, which Add-Type can't do twice in one session.
+powershell -NoProfile -File (Join-Path $PSScriptRoot '../cheatsheat/tests/Test-QuintRadix.ps1')
+if ($LASTEXITCODE -ne 0) { throw 'cheatsheat C# tests failed' }

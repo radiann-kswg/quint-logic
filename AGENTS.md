@@ -46,6 +46,7 @@ powershell -NoProfile -File tests/Test-QuintLogic.ps1
 
 - `npm test` は `tests/quint.test.js`、`tests/quint-eval.test.js`（式評価スクリプト）、`tests/readme.test.js`（README の `js` の例の結果と、リンク先の有無）、`cheatsheat/tests/radix.test.mjs`（5 進の位取りの応用例の全数照合）を走らせる。
 - `cheatsheat/`（5 進の位取りの応用例）はパッケージの `files` に含まれない例のコードで、5 つの値の論理演算という本体の範囲の外にある。本体の演算は使わない（違いを確かめるテストだけが読む）。全数テストは `npm test` に入っている（単独では `node --test cheatsheat/tests/radix.test.mjs`）。桁列は `checkWord`、整数は `checkInput` で検査し、範囲外・BigInt 以外・疎配列は `RangeError` にする。`radix.mjs` は兄弟パッケージの `cheatsheat/` と定数以外を同じ形にしてあるので、直すときは兄弟にも同じ直しを提案する。
+- `cheatsheat/csharp/QuintRadix.cs` は `radix.mjs` の C# 版（パッケージに入れない見本、公開 API ではない）。`radix.mjs` を変えたら C# 版と `cheatsheat/tests/QuintRadixTests.cs` も同じに直す。Windows PowerShell 5.1 の Add-Type が C# 5 までしか通らないので C# 5 で書き、`using` は名前空間の中に置く（ソースをつないで 1 本にするため）。`tests/Test-QuintLogic.ps1` が最後に `cheatsheat/tests/Test-QuintRadix.ps1` を子プロセスで走らせる。.NET では `dotnet run --project cheatsheat/tests/QuintRadix.Tests.csproj`。
 - `.ps1` は UTF-8（BOM 付き）で保存する。Windows PowerShell 5.1 は BOM の無い UTF-8 を別の文字コードとして読む。
 
 ## README の構成
