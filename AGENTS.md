@@ -45,7 +45,7 @@ powershell -NoProfile -File tests/Test-QuintLogic.ps1
 ```
 
 - `npm test` は `tests/quint.test.js`、`tests/quint-eval.test.js`（式評価スクリプト）、`tests/readme.test.js`（README の `js` の例の結果と、リンク先の有無）、`cheatsheat/tests/radix.test.mjs`（5 進の位取りの応用例の全数照合）を走らせる。
-- `cheatsheat/`（5 進の位取りの応用例）はパッケージの `files` に含まれない例のコードで、5 つの値の論理演算という本体の範囲の外にある。本体の演算は使わない（違いを確かめるテストだけが読む）。応用例だけを確かめるときは `node --test cheatsheat/tests/radix.test.mjs` を実行する（`npm test` にも入っている）。
+- `cheatsheat/`（5 進の位取りの応用例）はパッケージの `files` に含まれない例のコードで、5 つの値の論理演算という本体の範囲の外にある。本体の演算は使わない（違いを確かめるテストだけが読む）。全数テストは `npm test` に入っている（単独では `node --test cheatsheat/tests/radix.test.mjs`）。桁列は `checkWord`、整数は `checkInput` で検査し、範囲外・BigInt 以外・疎配列は `RangeError` にする。`radix.mjs` は兄弟パッケージの `cheatsheat/` と定数以外を同じ形にしてあるので、直すときは兄弟にも同じ直しを提案する。
 - `.ps1` は UTF-8（BOM 付き）で保存する。Windows PowerShell 5.1 は BOM の無い UTF-8 を別の文字コードとして読む。
 
 ## README の構成

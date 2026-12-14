@@ -21,7 +21,7 @@ node --test cheatsheat/tests/radix.test.mjs
 | [examples/demo.mjs](examples/demo.mjs) | 下の表と同じ例を表示します |
 | [tests/radix.test.mjs](tests/radix.test.mjs) | 全数照合。本体の `multiply`・`divide` との違いも確かめます |
 
-値は BigInt、添字と桁数は小さい整数です。このテストはリポジトリ直下の `npm test` にも入っています。上のコマンドは応用例だけを確かめるときに使います。
+値は BigInt、添字と桁数は小さい整数（Number）です。範囲外の値、BigInt 以外の桁、穴のある配列は `RangeError` になります。このテストはリポジトリ直下の `npm test` にも入っています。上のコマンドは応用例だけを確かめるときに使います。
 
 ## 1. 3（5進）で割る商を、積の左 2 桁から読む
 
