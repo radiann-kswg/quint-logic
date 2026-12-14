@@ -1,15 +1,16 @@
 # 閲覧用の図
 
-五値論理の演算（一列の論理・体の演算）と、解釈の一例である五行の演算を人が読み取るための図です。Claude Design のキャンバス「リポジトリ README 図解」の頁「quint-logic」で作図し、PNG に書き出しました。
+五値論理の演算（一列の論理・体の演算）と、解釈の一例である五行の演算を人が読み取るための図です。Claude Design のキャンバス「quint-logic README 図解」で作図し、PNG に書き出しました（図 1〜14 は、複数のリポジトリで共用していたキャンバス「リポジトリ README 図解」の頁「quint-logic」で描き、2026-12-14 に写しました）。
 
 - 正本ではありません。内容の正本は下の表の「対応する箇所」です。食い違ったら正本を正とし、図を直します。
-- 図を直すときは、この PNG を画像編集で直しません。図 1〜5 と図 11・12 は生成スクリプト（`lib.mjs`・`build.mjs`・`quint.mjs`）を直して `node build.mjs quint` で PNG とアートボードを出し直します（1 枚だけなら `node build.mjs quint QuintNames` のようにアートボードの名前を足します）。図 6〜10 はキャンバスのアートボード（`.dc.html`）を直してから、`node shoot.mjs <アートボード> <出力.png>` で書き出し直します。どちらのスクリプトもこのリポジトリには含めていません。写しはキャンバスの `project/work/` にあります。アートボードは HTML の文字と表、インラインの SVG でできていて、画像の埋め込みはありません。2026-12-07 に、キャンバスから読み戻したソースを描いて、ここの PNG と 1 画素ずつ一致することを確かめました。
+- 図を直すときは、この PNG を画像編集で直しません。図 1〜5 と図 11・12 は生成スクリプト（`lib.mjs`・`build.mjs`・`quint.mjs`）を直して `node build.mjs quint` で PNG とアートボードを出し直します（1 枚だけなら `node build.mjs quint QuintNames` のようにアートボードの名前を足します）。図 6〜10 はキャンバスのアートボード（`.dc.html`）を直してから、`node shoot.mjs <アートボード> <出力.png>` で書き出し直します。どちらのスクリプトもこのリポジトリには含めていません。写しはキャンバスの `project/work/` にあります。図 15 は生成スクリプト `ops.mjs` で、`node build.mjs ops` で出し直します。アートボードは HTML の文字と表、インラインの SVG でできていて、画像の埋め込みはありません。2026-12-07 に、キャンバスから読み戻したソースを描いて、ここの PNG と 1 画素ずつ一致することを確かめました。
 - 図の中の演算結果（四方と中央の間柄、相手の行、鏡映の例、勝の表）は、作図時に `js/quint.js` の関数を実行して得た値です。
 - 0.2.0 で足した 5 枚（`three_views.png`・`chain_logic.png`・`chain_systems.png`・`field.png`・`only_five.png`）は、表のマスと計算例を `js/quint.js` の関数の実行結果から生成しました。図に書いた言い換え（`nand = not(and(a, b))` など、含意の式、4 で止まる足し算、逆数の組、2 勝 2 敗、四半回転を 2 回行うと鏡映になること）と、関数の数（3,125・5・4）も、作図時に総当たりで確かめています。
 - 図 11（`names.png`）は、README を「冒頭に要点、残りは折りたたみ」の構成にしたときに足しました。図に書いた語と式（定数名、C# の `enum Quint` と `QuintTruth` の名前、式評価で書ける語・記号・日本語名、演算の優先順位、範囲外の値の例外）は、作図時に `js/quint.js`・`unity/Runtime/QuintLogic.cs`・`skills/quint-logic/scripts/quint-eval.mjs` と照合しています。
 - 図 12（`prior.png`）は、README の「詳しく」の章のうち図が無かった「先行する五値論理との対応」に足しました。体系ごとの関数の割り当て、否定の 3 通りの結果、`andWeak`・`orWeak` が `and`・`or` と違うマス（4 つずつ）は、作図時に `js/quint.js` を実行して確かめています。
 - 0.5.0 で `impliesSugihara` を足したときに、図 3 と図 12 を出し直しました。図 3 は含意が 4 通りになり、Ferreira の値の割り当ては図 12 にまとめました（図 3 からは外しています）。図 12 は体系の表に Sugihara（RM₅）の行が入りました。`impliesSugihara` の式と「2 以上になるのは a が b 以下のときだけ」は、作図時に総当たりで確かめています。
 - 図 13（`cheatsheat_division.png`）と図 14（`cheatsheat_families.png`）は、`cheatsheat/`（5 進の位取りの応用例）を README から案内するために足しました。生成スクリプト `cheat.mjs`（`lib.mjs` の部品を使う）が `cheatsheat/examples/radix.mjs` と `js/quint.js` を実行して、筆算の桁、0〜24 の上位 2 桁、反例（n = 125、切る桁を 2 つにしたときの n = 14）、`divide(1, 3)`、6 系統の計算例をその場で確かめてから描きます。値が実装と合わなければ書き出しを止めます。全数照合の件数と根拠の種類（式・報告・案）は `cheatsheat/tests/radix.test.mjs` と [bit-logic-cheatsheat の比較表](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/docs/radix.md) に合わせています。位取りの桁なので、桁の色は値 0〜4 の印として使い、五行の名前は添えていません。
+- 図 15（`trit_link.png`）は、`docs/OPERATIONS.md` に図を入れたとき、図が無かった「trit-logic との対応」に足しました。生成スクリプト `ops.mjs` が `js/quint.js` と、隣に置いた trit-logic の `js/trit.js` を実行して、9 つの演算（`not`・`and`・`or`・`xor`・`implies`・`impliesLukasiewicz`・`impliesGodel`・`impliesSugihara` と `impliesRM3`・`andWeak`）が 0・2・4 の上で三値の表と同じになることを確かめてから描きます。合わなければ書き出しを止めます。
 - 図の番号は作った順です。README に出てくる順ではありません（README は `names.png` が最初です）。README の画像の代替文には番号を書いていません。
 - 2×5 符号（陰陽と五行）と回路の図はここに置きません。それらは [BiQuinaryDecimalistStructure](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure) の `docs/design/images/` にあります。
 
@@ -29,14 +30,15 @@
 | 12 | `prior.png` | QuintPrior | 先行する五値論理との対応。体系（Kleene 流・Ł₅・G₅・RM₅・P₅・Ferreira）ごとの否定・連言と選言・含意にあたる関数、値の読み替え、否定の 3 通り、`andWeak`・`orWeak` の表（`and`・`or` と違うマスに太枠） | `README.md`「先行する五値論理との対応」、`docs/OPERATIONS.md`「先行する五値論理との対応」 |
 | 13 | `cheatsheat_division.png` | QuintCheatDivision | 3 で割る商を、積の上位 2 桁から読む。5 進の筆算 3 行、全 25 入力の上位 2 桁、範囲と桁数を変えたときの反例、体の `divide` との違い | `README.md`「応用例（5 進の位取り）」、`cheatsheat/README.md`「1」、`cheatsheat/examples/radix.mjs` の `high` |
 | 14 | `cheatsheat_families.png` | QuintCheatFamilies | 桁の意味を変えて使う 6 つの応用。系統ごとの計算例、全数照合の件数、根拠の種類（式・報告・案） | `README.md`「応用例（5 進の位取り）」、`cheatsheat/README.md`「2〜6」、`cheatsheat/tests/radix.test.mjs` |
+| 15 | `trit_link.png` | QuintTrit | 両端と真ん中の 0・2・4 を trit-logic の `false`・`null`・`true` に重ねた図。`and`・`implies`・`impliesSugihara` の 5×5 の表のうち 0・2・4 の 9 マスと、三値の 3×3 の表 | `docs/OPERATIONS.md`「trit-logic との対応」、`tests/quint.test.js` |
 
-書き出し: 2026-12-07。図 3・12 は版 0.5.0、ほかは版 0.3.0 の内容に対応します（0.4.0 では演算を変えていません）。図 1〜5 は、タグ `v0.3.0` の後に、数を主にした形へ書き出し直しました（演算と版は変えていません）。図 6〜10 は v0.2.0 のときの書き出しのままです。図 11・12 は同じ日に足しました。図 13・14 は 2026-12-14 に、Codex のコミット `bf87581` の `cheatsheat/` に合わせて書き出しました。
+書き出し: 2026-12-07。図 3・12 は版 0.5.0、ほかは版 0.3.0 の内容に対応します（0.4.0 では演算を変えていません）。図 1〜5 は、タグ `v0.3.0` の後に、数を主にした形へ書き出し直しました（演算と版は変えていません）。図 6〜10 は v0.2.0 のときの書き出しのままです。図 11・12 は同じ日に足しました。図 13・14 は 2026-12-14 に、Codex のコミット `bf87581` の `cheatsheat/` に合わせて書き出しました。図 15 は同じ日に、版 0.5.0 の内容で書き出しました。
 
 ## 図の約束
 
 - 五行の色は BiQuinaryDecimalistStructure の図と同じです。木 = 緑 `#2f7d5a`、火 = 赤 `#c43a2f`、土 = 黄土 `#b98a12`、金 = 灰 `#7d858d`、水 = 青 `#1e4f8f`。色だけに頼らず、どの値にも数か漢字を添えます。
 - 実線の矢印は相生の向き、破線の矢印は相剋の向きです。
-- 値は数で書きます。図 1〜5 と図 11・12 では「0 木」のように数を主にして、五行の名前を小さく添えます。五行の名前は読み方の一例です。図 6〜10 は五行の読み方の図なので、五行の名前を主にしています。
+- 値は数で書きます。図 1〜5 と図 11・12・15 では「0 木」のように数を主にして、五行の名前を小さく添えます。五行の名前は読み方の一例です。図 6〜10 は五行の読み方の図なので、五行の名前を主にしています。
 - 5×5 の表は行が a、列が b です。色と数は結果の値です。
 - 図 13・14 の桁の箱は位取りの桁です。色は値 0〜4 の印で、五行の意味はありません。点線の箱は、商を読むときに捨てる下位の桁です。
 - 太い輪郭のマスは、図 4 では積が 1 になる組（互いに逆数）、図 12 では `and`・`or` と結果が違うマスです。「—」は値が無いマス（0 での割り算）です。

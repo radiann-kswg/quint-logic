@@ -11,6 +11,8 @@ quint-logic が持つすべての演算の表です。値は 0〜4 の 5 つの�
 
 同じ 5 つの値を、3 通りの並べ方で見ます。どの演算も、このうちのどれかの上で決まっています。
 
+![同じ 5 つの値の 3 つの見方。輪（歩数）、一列（大小）、体（四則）と、それぞれに属する演算](design/images/three_views.png)
+
 | 見方 | 並べ方 | 演算 |
 | --- | --- | --- |
 | 一列 | 0 < 1 < 2 < 3 < 4 と一列にする。両端と真ん中がある | `mirror`（`not`） `min`（`and`） `max`（`or`） `nand` `nor` `xor` `xnor` `implies` `impliesLukasiewicz` `impliesGodel` `impliesSugihara` `andLukasiewicz` `orLukasiewicz` `andWeak` `orWeak` `median` |
@@ -48,6 +50,8 @@ quint-logic が持つすべての演算の表です。値は 0〜4 の 5 つの�
 ## 一列の論理
 
 数の並び 0 < 1 < 2 < 3 < 4 の上の論理です。読み方の一例として、0 を偽、4 を真、その間を 3 段階の中間と読めます。
+
+![一列の論理。not の表と、and・or・nand・nor・xor の 5×5 の表](design/images/chain_logic.png)
 
 | x | 0 木 | 1 火 | 2 土 | 3 金 | 4 水 |
 | --- | --- | --- | --- | --- | --- |
@@ -113,6 +117,8 @@ quint-logic が持つすべての演算の表です。値は 0〜4 の 5 つの�
 - `nand(a, b) = not(and(a, b)) = or(not(a), not(b))`、`nor(a, b) = not(or(a, b)) = and(not(a), not(b))`、`implies(a, b) = or(not(a), b)` です。
 - 排中律と矛盾律は成り立ちません。`or(a, not(a))` は 2 以上、`and(a, not(a))` は 2 以下にはなりますが、4 や 0 に決まるとは限りません。
 - `xor` と `xnor` は、片方が 2 なら 2 になります。どちらも交換律と結合律を満たします。
+
+![含意の 4 通り（implies・impliesLukasiewicz・impliesGodel・impliesSugihara）と、orLukasiewicz・andWeak の表](design/images/chain_systems.png)
 
 ### Łukasiewicz（Ł₅）
 
@@ -197,6 +203,8 @@ Sugihara 鎖は、整数の上で否定を符号の反転、含意を「`x ≤ y
 
 ## 先行する五値論理との対応
 
+![先行する五値論理との対応。体系（Kleene 流・Ł₅・G₅・RM₅・P₅・Ferreira）ごとの否定・連言と選言・含意にあたる関数の表、値の読み替え（Ferreira の ff〜tt、Ł₅ の 0〜1）、否定の 3 通り、andWeak・orWeak が and・or と違う 4 マスずつ](design/images/prior.png)
+
 | 体系 | このパッケージでの書き方 |
 | --- | --- |
 | Kleene 流（一列の 5 値） | `not`・`and`・`or`・`implies` |
@@ -239,6 +247,8 @@ U. Ferreira, "[A five-valued logic and a system](https://journal.info.unlp.edu.a
 ## 体の演算
 
 5 は素数なので、5 で割った余りの計算では、0 以外のどの値にも掛けて 1 になる相手（逆数）があります。そのため、足し算・引き算・掛け算・割り算がそろいます。
+
+![体の演算。multiply と divide の表、逆数の組、2 に何を掛けたら 1 になるかを 5 つ・4 つ・6 つの値で比べた表](design/images/field.png)
 
 | x | 0 木 | 1 火 | 2 土 | 3 金 | 4 水 |
 | --- | --- | --- | --- | --- | --- |
@@ -286,6 +296,8 @@ U. Ferreira, "[A five-valued logic and a system](https://journal.info.unlp.edu.a
 
 値が 5 つあることで初めて成り立つことを挙げます。どれもテスト（`tests/quint.test.js`）で確かめています。
 
+![5 つの値だからこそ成り立つこと。1 歩ずつと 2 歩ずつの巡回、2 勝 2 敗の総当たり、2 を動かさない四半回転、2 つの演算から作れる関数の数](design/images/only_five.png)
+
 - **割り算ができる。** 5 が素数だからです。4 つの値では `2·2` が 0 になり、2 に逆数がありません。6 つの値でも同じことが起きます。
 - **1 歩ずつ巡っても、2 歩ずつ巡っても、5 つすべてを通る。** 1 歩ずつ（相生）は 0→1→2→3→4、2 歩ずつ（相剋）は 0→2→4→1→3 と巡ります。4 つや 6 つの値では、2 歩ずつ進むと半分しか通りません。2 倍する `multiply(2, x)` は、1 歩ずつの輪を 2 歩ずつの輪に写します。
 - **2 つの値の間柄が、1 歩違いと 2 歩違いにちょうど半分ずつ分かれる。** 違う 2 つの値は、輪の上で 1 歩離れている（五行では相生の組）か、2 歩離れている（相剋の組）かのどちらかで、それぞれ 5 組ずつあります。歩数は `min(relation(a, b), relation(b, a))` で求まります。`relation(a, b)` を 2 乗しても区別でき、同じ値は 0、1 歩違いは 1、2 歩違いは 4 になります。
@@ -298,6 +310,8 @@ U. Ferreira, "[A five-valued logic and a system](https://journal.info.unlp.edu.a
 ## 輪の演算（五行の名前による読み方）
 
 値を 1 を足す向きに輪に並べ、何歩離れているかで決まる演算です。関数の名前は五行（相生・相剋・勝・負）から借りています。五行・方位・向きの読み方は README の「五行の演算と読み方（解釈の一例）」にあります。
+
+![木を例にした 4 つの相手。実線が相生、破線が相剋](design/images/four_neighbors.png)
 
 | x | 0 木 | 1 火 | 2 土 | 3 金 | 4 水 |
 | --- | --- | --- | --- | --- | --- |
@@ -333,9 +347,13 @@ U. Ferreira, "[A five-valued logic and a system](https://journal.info.unlp.edu.a
 - 勝・負は交換律・冪等律・吸収律を満たしますが、結合律は満たしません。どの値も 2 つに勝ち、2 つに負けるためです。
 - 鏡映は勝と負を入れ替えます（`mirror(prevail(a, b)) = succumb(mirror(a), mirror(b))`）。一列の論理のド・モルガンの法則と同じ形です。
 
+![勝 prevail(a, b) の表と 3 つの決まり](design/images/prevail.png)
+
 ## trit-logic との対応
 
 一列の論理で、両端と真ん中の 3 つの値（0・2・4）だけを使うと、[trit-logic](https://github.com/radiann-kswg/trit-logic) の `false`・`null`・`true` と同じ表になります。`not`・`and`・`or`・`xor`・`implies`・`impliesLukasiewicz`・`impliesGodel`・`impliesSugihara`（trit-logic の `impliesRM3`）・`andWeak` で確かめています。五値では、その間に 1 と 3 の 2 段階が加わります。
+
+![両端と真ん中の 0・2・4 を、trit-logic の false・null・true に重ねた図。and・implies・impliesSugihara の 5×5 の表のうち 9 マスが、三値の表と同じになる](design/images/trit_link.png)
 
 ## 参考
 
