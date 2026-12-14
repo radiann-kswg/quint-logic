@@ -136,7 +136,7 @@ implies(3, 1); // 1: or(not(3), 1)
 | `implies` | Kleene 流 | `or(not(a), b)` |
 | `impliesLukasiewicz` | Łukasiewicz（Ł₅） | a が b 以下なら 4。足りない分だけ 4 から下がる |
 | `impliesGodel` | Gödel（G₅） | a が b 以下なら 4。そうでなければ b |
-| `impliesSugihara` | Sugihara 鎖（RM₅） | a が b 以下なら `or(not(a), b)`。そうでなければ `and(not(a), b)` |
+| `impliesSugihara` | Sugihara（RM₅） | a が b 以下なら `or(not(a), b)`。そうでなければ `and(not(a), b)` |
 | `andLukasiewicz`・`orLukasiewicz` | Łukasiewicz（Ł₅） | 選言は 4 で止まる足し算。連言はその裏返し |
 | `andWeak`・`orWeak` | Bochvar の形 | 2 が 1 つでもあれば 2。無ければ小さい方・大きい方 |
 | `median` | | 3 つの値の真ん中 |
@@ -344,7 +344,7 @@ prevail(WOOD, METAL);   // 3 (METAL): 金が木を剋す
 
 #### Unity C#
 
-Package Manager の **Install package from git URL** に次を入力します（[Unity公式手順](https://docs.unity3d.com/jp/current/Manual/upm-git.html)）。
+Package Manager の **Install package from git URL** に次を入力します（[Unity 公式手順](https://docs.unity3d.com/jp/current/Manual/upm-git.html)）。
 
 ```text
 https://github.com/radiann-kswg/quint-logic.git?path=/unity#v0.5.0
@@ -374,7 +374,7 @@ dotnet add package RadianN.QuintLogic --source ./artifacts
 
 #### Claude Code プラグイン
 
-このリポジトリは Claude Code のプラグイン兼マーケットプレイスでもあります。演算表、式の評価、上の 3 言語での使い方をまとめたスキル `quint-logic` が入ります。
+このリポジトリは Claude Code のプラグイン兼マーケットプレイスでもあります。演算表、式の評価、JavaScript と C# での使い方をまとめたスキル `quint-logic` が入ります。
 
 ```text
 /plugin marketplace add radiann-kswg/quint-logic
