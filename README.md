@@ -340,19 +340,7 @@ prevail(WOOD, METAL);   // 3 (METAL): 金が木を剋す
 
 #### JavaScript (ES modules)
 
-```sh
-npm install git+https://github.com/radiann-kswg/quint-logic.git#v0.5.0
-```
-
-```js
-import { TRUE, UNKNOWN, EARTH, not, and, or, implies, divide, generate } from '@radiann-kswg/quint-logic';
-not(3);             // 1
-and(TRUE, UNKNOWN); // 1 (UNKNOWN)
-or(1, 3);           // 3
-implies(4, 2);      // 2
-divide(3, 2);       // 4: 2 × 4 = 8 → 3
-generate(EARTH);    // 3 (METAL)
-```
+導入と例は、上の「まず試す」のとおりです。
 
 #### Unity C#
 
