@@ -356,6 +356,8 @@ prevail(WOOD, METAL);   // 3 (METAL): 金が木を剋す
 <details>
 <summary><b>使い方</b>　JavaScript／Unity C#／.NET／Claude Code プラグイン</summary>
 
+![1 つの表を 4 つの入口から使う図。正本の docs/OPERATIONS.md から、JavaScript の実装 js/quint.js（npm・Claude Code プラグイン）と C# の実装 unity/Runtime/QuintLogic.cs（Unity・.NET）に分かれ、それぞれを npm test と tests/Test-QuintLogic.ps1 が確かめる](docs/design/images/use.png)
+
 #### JavaScript (ES modules)
 
 ```sh
