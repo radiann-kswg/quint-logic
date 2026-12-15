@@ -21,13 +21,13 @@
 | 11 | `names.png` | QuintNames | 値と名前の早見表。値ごとの定数名（先行する五値論理・五行）と式評価で書ける語、同じ演算の 3 つの書き方（JavaScript・C#・式評価）、式評価だけの記号と日本語名 | `README.md`「値の名前と予約語」、`js/quint.js`、`unity/Runtime/QuintLogic.cs`、`skills/quint-logic/scripts/quint-eval.mjs` |
 | 12 | `prior.png` | QuintPrior | 先行する五値論理との対応。体系（Kleene 流・Ł₅・G₅・RM₅・P₅・Ferreira）ごとの否定・連言と選言・含意にあたる関数、値の読み替え、否定の 3 通り、`andWeak`・`orWeak` の表（`and`・`or` と違うマスに太枠） | `README.md`「先行する五値論理との対応」、`docs/OPERATIONS.md`「先行する五値論理との対応」 |
 | 13 | `cheatsheat_division.png` | QuintCheatDivision | 3 で割る商を、積の上位 2 桁から読む。5 進の筆算 3 行、全 25 入力の上位 2 桁、範囲と桁数を変えたときの反例、体の `divide` との違い | `README.md`「応用例（5 進の桁）」、`cheatsheat/README.md`「1」、`cheatsheat/examples/radix.mjs` の `high` |
-| 14 | `cheatsheat_families.png` | QuintCheatFamilies | 桁の意味を変えて使う 6 つの応用。系統ごとの計算例、全数照合の件数、根拠の種類（式・報告・案） | `README.md`「応用例（5 進の桁）」、`cheatsheat/README.md`「2〜6」、`cheatsheat/tests/radix.test.mjs` |
+| 14 | `cheatsheat_families.png` | QuintCheatFamilies | 桁の意味を変えて使う 6 つの応用。系統ごとの計算例（Morton 順の札に範囲検索の要点）、全数照合の件数、根拠の種類（式・報告・案） | `README.md`「応用例（5 進の桁）」、`cheatsheat/README.md`「2〜6」、`cheatsheat/tests/radix.test.mjs` |
 | 15 | `trit_link.png` | QuintTrit | 両端と真ん中の 0・2・4 を trit-logic の `false`・`null`・`true` に重ねた図。`and`・`implies`・`impliesSugihara` の 5×5 の表のうち 0・2・4 の 9 マスと、三値の 3×3 の表 | `docs/OPERATIONS.md`「trit-logic との対応」、`tests/quint.test.js` |
 | 16 | `chain_readings.png` | QuintReadings | 一列の読み方。度合い・Łukasiewicz の値・IEEE 1164 の信号を同じ 0〜4 に重ね、`and`・`or`・`not` が数直線の上で何を選ぶか | `README.md`「一列の読み方」、`js/quint.js` の `and`・`or`・`not`・`impliesLukasiewicz` |
 | 17 | `eval.png` | QuintEval | 式評価の流れ。式 → 語を値に → 木 → 総当たりの表。`divide(3, a)` の値の無いマスと、0 での割り算・範囲外の値の扱い | `README.md`「値の名前と予約語」、`skills/quint-logic/scripts/quint-eval.mjs` の `parse`・`valueTable` |
 | 18 | `use.png` | QuintUse | 1 つの表を 4 つの入口から使う。正本 → 2 つの実装 → npm・プラグイン・Unity・.NET → 2 つのテスト | `README.md`「使い方」「テストと図」、`package.json`、`unity/package.json`、`dotnet/RadianN.QuintLogic.csproj`、`tests/Test-QuintLogic.ps1` |
 
-書き出し: 2026-12-07。図 3・12 は版 0.5.0、ほかは版 0.3.0 の内容に対応します（0.4.0 では演算を変えていません）。図 1〜5 は、タグ `v0.3.0` の後に、数を主にした形へ書き出し直しました（演算と版は変えていません）。図 6〜10 は v0.2.0 のときの内容です。図 11・12 は同じ日に足しました。図 13・14 は 2026-12-14 に、Codex のコミット `bf87581` の `cheatsheat/` に合わせて書き出しました。図 15 と図 16 以降は同じ日に、版 0.5.0 の内容で書き出しました。同じ日に、文字の下限を 13 px から 16 px に上げて図 1〜18 をすべて書き出し直し、図 1 は一列・体・輪の順に並べ替えました（演算と版は変えていません）。
+書き出し: 2026-12-07。図 3・12 は版 0.5.0、ほかは版 0.3.0 の内容に対応します（0.4.0 では演算を変えていません）。図 1〜5 は、タグ `v0.3.0` の後に、数を主にした形へ書き出し直しました（演算と版は変えていません）。図 6〜10 は v0.2.0 のときの内容です。図 11・12 は同じ日に足しました。図 13・14 は 2026-12-14 に、Codex のコミット `bf87581` の `cheatsheat/` に合わせて書き出しました。図 15 と図 16 以降は同じ日に、版 0.5.0 の内容で書き出しました。同じ日に、文字の下限を 13 px から 16 px に上げて図 1〜18 をすべて書き出し直し、図 1 は一列・体・輪の順に並べ替えました（演算と版は変えていません）。2026-12-15 に、図 14 の Morton 順の札へ範囲検索（`mortonRanges`）の要点を足して書き出し直しました。
 
 ## 図の直し方
 
