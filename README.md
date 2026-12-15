@@ -402,6 +402,8 @@ dotnet add package RadianN.QuintLogic --source ./artifacts
 - 3 で割る商は、`n × 132`（5 進。十進の 42）の右 3 桁を落とした残りです。0〜24 の全件で正しく、範囲を広げると n = 125 で外れます。
 - ほかの 5 つは、上限 4 の多重集合、ガード付きのワード内並列比較、反射 Gray 符号と Morton 順、記号列の rank・select とトライ、桁上げの先読みです。
 
+[Morton 順で地図の 4 マスを探す例](cheatsheat/README.md#morton-range)では、5 進の区画の角をまたぐと、両隅の番号を含む 127 個のうち 123 個が範囲外になります。
+
 ```sh
 node cheatsheat/examples/demo.mjs
 node --test cheatsheat/tests/radix.test.mjs
