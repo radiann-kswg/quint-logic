@@ -1,12 +1,28 @@
 # 5 進の応用例（cheatsheat）
 
-**0〜4 の桁を、位取りの整数・個数・ビットの組・座標・記号として読み替える 6 つの計算例です。どれも二値の CPU で動く JavaScript と C#（Unity・.NET）で、全件を別の数え方と突き合わせています。5 値の信号で動く回路の動作と、処理の速さは確かめていません。**
+**0〜4 の桁を、位取りの整数・個数・ビットの組・座標・記号として読み替える 6 つの計算例です。どれも二値の CPU で動く JavaScript・Python・C#（Unity・.NET）で、別の数え方と突き合わせています。5 値の信号で動く回路の動作と、処理の速さは確かめていません。**
 
 ![桁の意味を変えて使う 6 つの応用。整数の乗除算、多重集合、ワード内並列の比較、Gray 符号・Morton 順、記号列とトライ、桁上げの先読みの計算例と、全数照合の件数、根拠の種類](../docs/design/images/cheatsheat_families.png)
 
 ここの桁は、[本体](../README.md)の値と同じ 0〜4 ですが、演算は別物です。本体の `multiply(3, 4) = 2`・`divide(1, 3) = 2` は 5 で割った余りの体の積と商で、整数の 1 ÷ 3 の商は 0 です。ここでは上位の桁を捨てずに、多桁の整数として掛け算・割り算をします。本体の [実装](../js/quint.js) と [演算表](../docs/OPERATIONS.md) は使いません（違いを確かめるテストだけが本体を読みます）。
 
 ## まず試す
+
+### Python
+
+リポジトリ直下で [radix.py](examples/radix.py) を読み込む。Python 3.10 以上の標準ライブラリのみを使う。桁列は上位から並べたリストまたはタプルで、各桁は 0〜4 の整数とする。
+
+```python
+from cheatsheat.examples import radix as r
+
+result = r.high(4)
+assert (result.q, result.r, r.direct(4)) == (1, 1, 1)
+assert r.prefix([4], [0], 1) == [1, 0]
+```
+
+`python -m unittest discover -s tests -p test_radix.py` で[応用例のテスト](../tests/test_radix.py)を実行する。固定除算は全入力、先読み加算は 3 桁の全組と入力キャリー 2 通り、Morton 順は全点と代表的な長方形を照合する。
+
+### JavaScript と C#
 
 リポジトリ直下で実行します。追加のインストールは要りません。JavaScript のテスト 12 件は Node.js 24.16.0 と 22.23.5 で、C# の同じ 12 件は Windows PowerShell 5.1（.NET Framework）と .NET 10 で通っています。
 

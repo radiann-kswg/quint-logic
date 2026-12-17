@@ -2,7 +2,7 @@
 
 **0〜4 の 5 つの値で、論理演算（否定・連言・選言・含意など）と、5 で割った余りの四則を計算する、依存ライブラリなしの五値論理です。**
 
-JavaScript・Unity C#・.NET C#・Claude Code プラグインで使えます。三値論理の [trit-logic](https://github.com/radiann-kswg/trit-logic)、四値論理の [quadit-logic](https://github.com/radiann-kswg/quadit-logic)、六値論理の [sext-logic](https://github.com/radiann-kswg/sext-logic)、七値論理の [sept-logic](https://github.com/radiann-kswg/sept-logic)、平衡 n 進の算術の [balanced-radix](https://github.com/radiann-kswg/balanced-radix) の兄弟パッケージです。
+JavaScript・Python・Unity C#・.NET C#・Claude Code プラグインで使えます。三値論理の [trit-logic](https://github.com/radiann-kswg/trit-logic)、四値論理の [quadit-logic](https://github.com/radiann-kswg/quadit-logic)、六値論理の [sext-logic](https://github.com/radiann-kswg/sext-logic)、七値論理の [sept-logic](https://github.com/radiann-kswg/sept-logic)、平衡 n 進の算術の [balanced-radix](https://github.com/radiann-kswg/balanced-radix) の兄弟パッケージです。
 
 ## 5 つの値
 
@@ -18,6 +18,8 @@ JavaScript・Unity C#・.NET C#・Claude Code プラグインで使えます。�
 - 2 は値の並びの真ん中で、否定 `not` で動かない値は 2 だけです。0・2・4 だけを使うと、trit-logic の `false`・`null`・`true` と同じ表になります。
 
 ## まず試す
+
+[Python](#python) はリポジトリ直下で `python -m pip install .` を実行し、`import quint_logic` で使えます。
 
 ```sh
 npm install git+https://github.com/radiann-kswg/quint-logic.git#v0.5.0
@@ -69,7 +71,7 @@ Unity C#・.NET・Claude Code プラグインでの入れ方は、下の「使�
 | 3 | `KNOWN`・`METAL` | `QuintTruth.Known`・`Quint.Metal` | `3`・`known`・`metal`・`金` |
 | 4 | `TRUE`・`WATER` | `QuintTruth.True`・`Quint.Water` | `4`・`true`・`water`・`水` |
 
-- JavaScript の値は整数そのもので、独自の型は足していません。C# の型は `enum Quint { Wood, Fire, Earth, Metal, Water }`（要素の名前は五行から借りたもの）で、`QuintTruth` は同じ値の定数です。
+- JavaScript と Python の値は整数そのもので、独自の型は足していません。C# の型は `enum Quint { Wood, Fire, Earth, Metal, Water }`（要素の名前は五行から借りたもの）で、`QuintTruth` は同じ値の定数です。
 - 式評価は、大文字と小文字を区別しません。値の語は変数の名前に使えないので、変数には a・b・c などを使います。
 - `FALSE`〜`TRUE` は、Ferreira の論文の値の意味を英語にしたものです（下の「先行する五値論理との対応」）。
 
@@ -334,9 +336,32 @@ prevail(WOOD, METAL);   // 3 (METAL): 金が木を剋す
 </details>
 
 <details>
-<summary><b>使い方</b>　JavaScript／Unity C#／.NET／Claude Code プラグイン</summary>
+<summary><b>使い方</b>　JavaScript／Python／Unity C#／.NET／Claude Code プラグイン</summary>
 
 ![1 つの表を 4 つの入口から使う図。正本の docs/OPERATIONS.md から、JavaScript の実装 js/quint.js（npm・Claude Code プラグイン）と C# の実装 unity/Runtime/QuintLogic.cs（Unity・.NET）に分かれ、それぞれを npm test と tests/Test-QuintLogic.ps1 が確かめる](docs/design/images/use.png)
+
+#### Python
+
+Python 3.10 以上で、リポジトリ直下から `python -m pip install .` で導入します。[実装](python/quint_logic.py)の実行には標準ライブラリだけを使います。
+
+```python
+import quint_logic as L
+
+assert L.and_(2, 0) == 0
+assert L.divide(1, 3) == 2
+```
+
+値は整数 0〜4。`divide` は法 5 の体の商です。
+
+| 項目 | Python での扱い |
+| --- | --- |
+| 論理演算の予約語 | `and_`・`or_`・`not_` |
+| 関数名 | snake_case（`andWeak → and_weak`） |
+| 整数以外（`bool` を含む） | `TypeError` |
+| 範囲外の値 | `ValueError` |
+| 0 での除算 | `ZeroDivisionError` |
+
+リポジトリ直下で `python -m unittest discover -s tests` を実行します。Node.js があるときは、JavaScript の全公開関数について値の全組み合わせも照合します。[位取りの例](cheatsheat/examples/radix.py)はパッケージに含めません。
 
 #### JavaScript (ES modules)
 
@@ -374,7 +399,7 @@ dotnet add package RadianN.QuintLogic --source ./artifacts
 
 #### Claude Code プラグイン
 
-このリポジトリは Claude Code のプラグイン兼マーケットプレイスでもあります。演算表、式の評価、JavaScript と C# での使い方をまとめたスキル `quint-logic` が入ります。
+このリポジトリは Claude Code のプラグイン兼マーケットプレイスでもあります。演算表、式の評価、JavaScript・Python・C# での使い方をまとめたスキル `quint-logic` が入ります。
 
 ```text
 /plugin marketplace add radiann-kswg/quint-logic
@@ -409,7 +434,7 @@ node cheatsheat/examples/demo.mjs
 node --test cheatsheat/tests/radix.test.mjs
 ```
 
-どれも二値の CPU で動く JavaScript と C#（[csharp/QuintRadix.cs](cheatsheat/csharp/QuintRadix.cs)、Unity・.NET 両用の見本でパッケージには入れていません）で、全件を別の数え方と突き合わせています。5 値の信号で動く回路の動作と処理の速さは確かめていません。系統ごとの根拠と確かめていないことは [cheatsheat/README.md](cheatsheat/README.md) の「根拠の強さと、確かめていないこと」にあります。
+どれも二値の CPU で動く JavaScript・Python・C#（[csharp/QuintRadix.cs](cheatsheat/csharp/QuintRadix.cs)、Unity・.NET 両用の見本でパッケージには入れていません）で、別の数え方と突き合わせています。5 値の信号で動く回路の動作と処理の速さは確かめていません。系統ごとの根拠と確かめていないことは [cheatsheat/README.md](cheatsheat/README.md) の「根拠の強さと、確かめていないこと」にあります。
 
 </details>
 

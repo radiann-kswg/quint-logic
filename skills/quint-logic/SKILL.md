@@ -1,6 +1,6 @@
 ---
 name: quint-logic
-description: Five-valued logic on the values 0..4 — the chain logic on 0<1<2<3<4 (NOT / AND / OR / NAND / NOR / XOR / implication in the Kleene, Łukasiewicz, Gödel, Sugihara RM5 and Bochvar five-valued forms), the truth values of Ferreira's five-valued logic (FALSE / UNKNOWN / INCONSISTENT / KNOWN / TRUE), the field operations of GF(5) (add, subtract, negate, multiply, inverse, divide), and, as one example reading, the five phases 木火土金水 (wood, fire, earth, metal, water) with the ring operations 相生 X+1, 相剋 X+2, 関係, 勝, 負. Use when evaluating or explaining 5値論理・五値論理・quint・quinary logic・五値の NAND/NOR/XOR/含意・mod 5 の割り算・五行の演算・相生・相剋・Bi-Quinary の五行側, the example readings of the five values (真偽の度合い / Ferreira の真理値 / 四属性と土用の基底 / 東西南北・中央 / 上下左右・未入力), building operation tables, or writing JavaScript / Unity C# / .NET C# code with the @radiann-kswg/quint-logic npm package, the com.radiann-kswg.quint-logic Unity package or the RadianN.QuintLogic NuGet package.
+description: Five-valued logic on the values 0..4 — the chain logic on 0<1<2<3<4 (NOT / AND / OR / NAND / NOR / XOR / implication in the Kleene, Łukasiewicz, Gödel, Sugihara RM5 and Bochvar five-valued forms), the truth values of Ferreira's five-valued logic (FALSE / UNKNOWN / INCONSISTENT / KNOWN / TRUE), the field operations of GF(5) (add, subtract, negate, multiply, inverse, divide), and, as one example reading, the five phases 木火土金水 (wood, fire, earth, metal, water) with the ring operations 相生 X+1, 相剋 X+2, 関係, 勝, 負. Use when evaluating or explaining 5値論理・五値論理・quint・quinary logic・五値の NAND/NOR/XOR/含意・mod 5 の割り算・五行の演算・相生・相剋・Bi-Quinary の五行側, the example readings of the five values (真偽の度合い / Ferreira の真理値 / 四属性と土用の基底 / 東西南北・中央 / 上下左右・未入力), building operation tables, or writing Python / JavaScript / Unity C# / .NET C# code with the @radiann-kswg/quint-logic npm package, the com.radiann-kswg.quint-logic Unity package or the RadianN.QuintLogic NuGet package.
 argument-hint: "[expression] [name=0..4|false..true|木..水|wood..water ...]"
 ---
 
@@ -159,6 +159,19 @@ node "${CLAUDE_PLUGIN_ROOT}/skills/quint-logic/scripts/quint-eval.mjs" "relation
 
 ## コードを書くとき
 
+### Python
+
+Python 3.10 以上。リポジトリ直下で `python -m pip install .`。関数は snake_case（andWeak → and_weak）。予約語には `_` を付ける。値は整数 0〜4。`divide` は法 5 の体の商です。
+
+```python
+import quint_logic as L
+
+assert L.and_(2, 0) == 0
+assert L.divide(1, 3) == 2
+```
+
+符号なしの位取りは [cheatsheat/examples/radix.py](../../cheatsheat/examples/radix.py) の例を参照する。本体の公開 API には含めない。
+
 ### JavaScript（ES modules）
 
 ```sh
@@ -210,5 +223,7 @@ Quint next = Quint.Water.Generate();                // Wood（0）
 最初の積の上位が商。下位 k 桁に除数を掛け、二度目の積の上位が余り。`Ne < B` を先に確かめ、等号を含め条件を外れたら直接法は使わない。商は合うのに直接余りが外れる例（除数 12、入力 18）も示す。
 
 ## テスト
+
+Python はリポジトリ直下で `python -m unittest discover -s tests`。
 
 リポジトリのルートで `npm test`。Windows では `powershell -NoProfile -File tests/Test-QuintLogic.ps1` で C# 側の 684 ケースも確認できる。

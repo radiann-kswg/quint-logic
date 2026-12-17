@@ -1,6 +1,6 @@
 # 演算の仕様
 
-quint-logic が持つすべての演算の表です。値は 0〜4 の 5 つの整数です。JavaScript（`js/quint.js`）と C#（`unity/Runtime/QuintLogic.cs`）は、どちらもこの表と同じ結果を返します。
+quint-logic が持つすべての演算の表です。値は 0〜4 の 5 つの整数です。JavaScript（`js/quint.js`）・Python（`python/quint_logic.py`）・C#（`unity/Runtime/QuintLogic.cs`）は、共通の入力範囲でこの表と同じ結果を返します。
 
 - 5 つの値が何を表すかは決めていません。真偽の段階、先行する五値論理の真理値、五行の名前、方位、向きは、どれも読み方の一例です。定めているのは表だけです。表の見出しの「0 木」のような漢字は、五行の名前による読み方を添えたものです。
 - v0.1.0 からある演算（和・積・小・大・鏡映と、相生から勝・負までの輪の演算）は変えていません。定義の正本は [BiQuinaryDecimalistStructure の演算仕様](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/docs/ARCHITECTURE.md)「五行・陰陽の論理演算」です。

@@ -25,7 +25,7 @@
 
 ## 共通方針
 
-- **表の正本は 2 つ。** 一列の論理（`not` から `median` まで）と、差・反数・逆数・商の表は `docs/OPERATIONS.md`。和・積・小・大・鏡映と、相生から勝・負までの輪の演算は、[BiQuinaryDecimalistStructure](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure) の `docs/ARCHITECTURE.md`「五行・陰陽の論理演算」。JavaScript（`js/quint.js`）と C#（`unity/Runtime/QuintLogic.cs`）は、どちらもこの 2 つと同じ結果を返す。演算を足す・変えるときは、2 つの実装、両方のテスト、仕様書、`skills/quint-logic/SKILL.md`、README をそろえて直す。
+- **表の正本は 2 つ。** 一列の論理（`not` から `median` まで）と、差・反数・逆数・商の表は `docs/OPERATIONS.md`。和・積・小・大・鏡映と、相生から勝・負までの輪の演算は、[BiQuinaryDecimalistStructure](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure) の `docs/ARCHITECTURE.md`「五行・陰陽の論理演算」。JavaScript（`js/quint.js`）・Python（`python/quint_logic.py`）・C#（`unity/Runtime/QuintLogic.cs`）は、共通の入力範囲でこの 2 つと同じ結果を返す。演算を足す・変えるときは、3 言語の実装とテスト、仕様書、`skills/quint-logic/SKILL.md`、README をそろえて直す。
 - **既存の関数の結果は変えない。** ほかの体系の演算は、名前で選んで使う追加の演算として足す。
 - **主役は五値論理。** 値は 0〜4 の数。文書は、値・一列の論理・体の演算・先行する五値論理との対応を先に書く。五行・方位・輪の演算は副で、後ろの章に「解釈の一例」「五行の名前による読み方」と書く。
 - **値の読み方を 1 つに決めない。** 定めているのは値と演算の結果だけ。「木・火・土・金・水」「東西南北と中央」「上下左右と未入力」は解釈の一例として並べ、断定しない。
@@ -34,13 +34,15 @@
 - **先行する体系との対応は、確かめた範囲だけを書く。** 表が一致することをテストで確かめ、出典を仕様書に書く。確かめられないものは入れない。
 - **依存ライブラリを足さない。** JavaScript は標準の機能だけ、C# は .NET Standard 2.0 と C# 5 の構文だけで書く（Windows PowerShell 5.1 の `Add-Type` でテストするため）。
 - 兄弟パッケージ [trit-logic](https://github.com/radiann-kswg/trit-logic)（三値）・[quadit-logic](https://github.com/radiann-kswg/quadit-logic)（四値）・[sext-logic](https://github.com/radiann-kswg/sext-logic)（六値）・[sept-logic](https://github.com/radiann-kswg/sept-logic)（七値）・[balanced-radix](https://github.com/radiann-kswg/balanced-radix)（平衡 n 進の算術）と、ディレクトリ構成・名前空間 `RadianN.Logic`・ライセンス・版の付け方をそろえる。
+- Python 3.10 以上で、実行時は標準ライブラリのみ。関数名は snake_case とし、予約語には末尾に `_` を付ける。`cheatsheat/examples/radix.py` は JavaScript・C# と同じ応用例を保ち、配布パッケージに含めない。
 
 ## 検証
 
-変更したら、両方を実行する。
+変更したら、3 言語のテストを実行する。
 
 ```sh
 npm test
+python -m unittest discover -s tests
 powershell -NoProfile -File tests/Test-QuintLogic.ps1
 ```
 
@@ -67,5 +69,5 @@ powershell -NoProfile -File tests/Test-QuintLogic.ps1
 
 ## 版と公開
 
-- 版は `package.json`・`unity/package.json`・`dotnet/RadianN.QuintLogic.csproj`・`.claude-plugin/plugin.json` の 4 か所と、README・SKILL.md の導入 URL（`#v0.5.0`）でそろえる。
+- 版は `package.json`・`unity/package.json`・`dotnet/RadianN.QuintLogic.csproj`・`.claude-plugin/plugin.json`・`pyproject.toml` の 5 か所と、README・SKILL.md の導入 URL（`#v0.5.0`）でそろえる。
 - push・タグ・リリース・nuget.org や npm への公開は、所有者の指示があるときだけ行う。
