@@ -24,10 +24,10 @@
 | 14 | `cheatsheat_families.png` | QuintCheatFamilies | 桁の意味を変えて使う 6 つの応用。系統ごとの計算例（Morton 順の札に範囲検索の要点）、全数照合の件数、根拠の種類（式・報告・案） | `README.md`「応用例（5 進の桁）」、`cheatsheat/README.md`「2〜6」、`cheatsheat/tests/radix.test.mjs` |
 | 15 | `trit_link.png` | QuintTrit | 両端と真ん中の 0・2・4 を trit-logic の `false`・`null`・`true` に重ねた図。`and`・`implies`・`impliesSugihara` の 5×5 の表のうち 0・2・4 の 9 マスと、三値の 3×3 の表 | `docs/OPERATIONS.md`「trit-logic との対応」、`tests/quint.test.js` |
 | 16 | `chain_readings.png` | QuintReadings | 一列の読み方。度合い・Łukasiewicz の値・IEEE 1164 の信号を同じ 0〜4 に重ね、`and`・`or`・`not` が数直線の上で何を選ぶか | `README.md`「一列の読み方」、`js/quint.js` の `and`・`or`・`not`・`impliesLukasiewicz` |
-| 17 | `eval.png` | QuintEval | 式評価の流れ。式 → 語を値に → 木 → 総当たりの表。`divide(3, a)` の値の無いマスと、0 での割り算・範囲外の値の扱い | `README.md`「値の名前と予約語」、`skills/quint-logic/scripts/quint-eval.mjs` の `parse`・`valueTable` |
-| 18 | `use.png` | QuintUse | 1 つの表を 4 つの入口から使う。正本 → 2 つの実装 → npm・プラグイン・Unity・.NET → 2 つのテスト | `README.md`「使い方」「テストと図」、`package.json`、`unity/package.json`、`dotnet/RadianN.QuintLogic.csproj`、`tests/Test-QuintLogic.ps1` |
+| 17 | `eval.png` | QuintEval | 式評価の流れ。式 → 語を値に → 木 → 総当たりの表。`divide(3, a)` の値の無いマスと、0 での割り算・範囲外の値の扱い（JavaScript・Python・C#・式評価） | `README.md`「値の名前と予約語」「Python」、`skills/quint-logic/scripts/quint-eval.mjs` の `parse`・`valueTable`、`python/quint_logic.py` |
+| 18 | `use.png` | QuintUse | 1 つの表を 3 つの言語と 5 つの入口から使う。正本 → 3 つの実装 → npm・プラグイン・Python・Unity・.NET → 3 つのテスト、下に入れ方の表 | `README.md`「使い方」「テストと図」、`package.json`、`unity/package.json`、`pyproject.toml`、`dotnet/RadianN.QuintLogic.csproj`、`tests/Test-QuintLogic.ps1`、`tests/test_quint.py`・`tests/test_radix.py` |
 
-書き出し: 2026-12-07。図 3・12 は版 0.5.0、ほかは版 0.3.0 の内容に対応します（0.4.0 では演算を変えていません）。図 1〜5 は、タグ `v0.3.0` の後に、数を主にした形へ書き出し直しました（演算と版は変えていません）。図 6〜10 は v0.2.0 のときの内容です。図 11・12 は同じ日に足しました。図 13・14 は 2026-12-14 に、Codex のコミット `bf87581` の `cheatsheat/` に合わせて書き出しました。図 15 と図 16 以降は同じ日に、版 0.5.0 の内容で書き出しました。同じ日に、文字の下限を 13 px から 16 px に上げて図 1〜18 をすべて書き出し直し、図 1 は一列・体・輪の順に並べ替えました（演算と版は変えていません）。2026-12-15 に、図 14 の Morton 順の札へ範囲検索（`mortonRanges`）の要点を足して書き出し直しました。
+書き出し: 2026-12-07。図 3・12 は版 0.5.0、ほかは版 0.3.0 の内容に対応します（0.4.0 では演算を変えていません）。図 1〜5 は、タグ `v0.3.0` の後に、数を主にした形へ書き出し直しました（演算と版は変えていません）。図 6〜10 は v0.2.0 のときの内容です。図 11・12 は同じ日に足しました。図 13・14 は 2026-12-14 に、Codex のコミット `bf87581` の `cheatsheat/` に合わせて書き出しました。図 15 と図 16 以降は同じ日に、版 0.5.0 の内容で書き出しました。同じ日に、文字の下限を 13 px から 16 px に上げて図 1〜18 をすべて書き出し直し、図 1 は一列・体・輪の順に並べ替えました（演算と版は変えていません）。2026-12-15 に、図 14 の Morton 順の札へ範囲検索（`mortonRanges`）の要点を足して書き出し直しました。2026-12-17 に、図 17・18 に Python 版（`python/quint_logic.py`）を足して書き出し直しました（図 18 の書き出しには Python 3.10 以上が要り、`python -m unittest` を実行して件数を数えます）。
 
 ## 図の直し方
 

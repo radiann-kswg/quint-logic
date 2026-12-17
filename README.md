@@ -85,7 +85,7 @@ Unity C#・.NET・Claude Code プラグインでの入れ方は、下の「使�
 
 式評価だけで使える記号と日本語名は、次のとおりです。値の決まっていない変数は、3 つまで総当たりにして表で出します。
 
-![式評価の流れ。金 + 土 * a を、語を値に直し（金 = 3、土 = 2、a は変数）、* を先に結ぶ木にして、a を 0〜4 で総当たりにした表。下に、divide(3, a) の a = 0 のマスが「—」になる表と、0 での割り算・範囲外の値で JavaScript・C#・式評価がそれぞれ何を返すか](docs/design/images/eval.png)
+![式評価の流れ。金 + 土 * a を、語を値に直し（金 = 3、土 = 2、a は変数）、* を先に結ぶ木にして、a を 0〜4 で総当たりにした表。下に、divide(3, a) の a = 0 のマスが「—」になる表と、0 での割り算・範囲外の値で JavaScript・Python・C#・式評価がそれぞれ何を返すか](docs/design/images/eval.png)
 
 | 記号（結び付きの強い順） | `a * b` | `a + b`・`a - b` |
 | --- | --- | --- |
@@ -338,7 +338,7 @@ prevail(WOOD, METAL);   // 3 (METAL): 金が木を剋す
 <details>
 <summary><b>使い方</b>　JavaScript／Python／Unity C#／.NET／Claude Code プラグイン</summary>
 
-![1 つの表を 4 つの入口から使う図。正本の docs/OPERATIONS.md から、JavaScript の実装 js/quint.js（npm・Claude Code プラグイン）と C# の実装 unity/Runtime/QuintLogic.cs（Unity・.NET）に分かれ、それぞれを npm test と tests/Test-QuintLogic.ps1 が確かめる](docs/design/images/use.png)
+![1 つの表を 3 つの言語と 5 つの入口から使う図。正本の docs/OPERATIONS.md から、JavaScript の実装 js/quint.js（npm・Claude Code プラグイン）、Python の実装 python/quint_logic.py（import quint_logic、L.divide(1, 3) は 2）、C# の実装 unity/Runtime/QuintLogic.cs（Unity・.NET）に分かれ、それぞれを npm test、python -m unittest、tests/Test-QuintLogic.ps1 が確かめる。下に 5 つの入口の入れ方の表](docs/design/images/use.png)
 
 #### Python
 
