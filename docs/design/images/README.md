@@ -20,7 +20,7 @@
 | 10 | `binary_split.png` | QuintSplit | 二値の NOT・XOR・AND にあたる演算が 2 つずつあること | `README.md`「二値の演算は 2 つに分かれる」 |
 | 11 | `names.png` | QuintNames | 値と名前の早見表。値ごとの定数名（先行する五値論理・五行）と式評価で書ける語、同じ演算の 3 つの書き方（JavaScript・C#・式評価）、式評価だけの記号と日本語名 | `README.md`「値の名前と予約語」、`js/quint.js`、`unity/Runtime/QuintLogic.cs`、`skills/quint-logic/scripts/quint-eval.mjs` |
 | 12 | `prior.png` | QuintPrior | 先行する五値論理との対応。体系（Kleene 流・Ł₅・G₅・RM₅・P₅・Ferreira）ごとの否定・連言と選言・含意にあたる関数、値の読み替え、否定の 3 通り、`andWeak`・`orWeak` の表（`and`・`or` と違うマスに太枠） | `README.md`「先行する五値論理との対応」、`docs/OPERATIONS.md`「先行する五値論理との対応」 |
-| 13 | `cheatsheat_division.png` | QuintCheatDivision | 3 で割る商を、積の上位 2 桁から読む。5 進の筆算 3 行、全 25 入力の上位 2 桁、範囲と桁数を変えたときの反例、体の `divide` との違い | `README.md`「応用例（5 進の桁）」、`cheatsheat/README.md`「1」、`cheatsheat/examples/radix.mjs` の `high` |
+| 13 | `cheatsheat_division.png` | QuintCheatDivision | 3 で割る商を、積の上位 2 桁から読む。5 進の筆算 3 行と、右 3 桁 L を 3 倍した二度目の積の上位 2 桁が余りになる例（n = 4）、全 25 入力の上位 2 桁、範囲と桁数を変えたときの反例、体の `divide` との違い | `README.md`「応用例（5 進の桁）」、`cheatsheat/README.md`「1」、`cheatsheat/examples/radix.mjs` の `high` |
 | 14 | `cheatsheat_families.png` | QuintCheatFamilies | 桁の意味を変えて使う 6 つの応用。系統ごとの計算例（Morton 順の札に範囲検索の要点）、全数照合の件数、根拠の種類（式・報告・案） | `README.md`「応用例（5 進の桁）」、`cheatsheat/README.md`「2〜6」、`cheatsheat/tests/radix.test.mjs` |
 | 15 | `trit_link.png` | QuintTrit | 両端と真ん中の 0・2・4 を trit-logic の `false`・`null`・`true` に重ねた図。`and`・`implies`・`impliesSugihara` の 5×5 の表のうち 0・2・4 の 9 マスと、三値の 3×3 の表 | `docs/OPERATIONS.md`「trit-logic との対応」、`tests/quint.test.js` |
 | 16 | `chain_readings.png` | QuintReadings | 一列の読み方。度合い・Łukasiewicz の値・IEEE 1164 の信号を同じ 0〜4 に重ね、`and`・`or`・`not` が数直線の上で何を選ぶか | `README.md`「一列の読み方」、`js/quint.js` の `and`・`or`・`not`・`impliesLukasiewicz` |
