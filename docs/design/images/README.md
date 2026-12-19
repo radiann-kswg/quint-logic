@@ -26,6 +26,9 @@
 | 16 | `chain_readings.png` | QuintReadings | 一列の読み方。度合い・Łukasiewicz の値・IEEE 1164 の信号を同じ 0〜4 に重ね、`and`・`or`・`not` が数直線の上で何を選ぶか | `README.md`「一列の読み方」、`js/quint.js` の `and`・`or`・`not`・`impliesLukasiewicz` |
 | 17 | `eval.png` | QuintEval | 式評価の流れ。式 → 語を値に → 木 → 総当たりの表。`divide(3, a)` の値の無いマスと、0 での割り算・範囲外の値の扱い（JavaScript・Python・C#・式評価） | `README.md`「値の名前と予約語」「Python」、`skills/quint-logic/scripts/quint-eval.mjs` の `parse`・`valueTable`、`python/quint_logic.py` |
 | 18 | `use.png` | QuintUse | 1 つの表を 3 つの言語と 5 つの入口から使う。正本 → 3 つの実装 → npm・プラグイン・Python・Unity・.NET → 3 つのテスト、下に入れ方の表 | `README.md`「使い方」「テストと図」、`package.json`、`unity/package.json`、`pyproject.toml`、`dotnet/RadianN.QuintLogic.csproj`、`tests/Test-QuintLogic.ps1`、`tests/test_quint.py`・`tests/test_radix.py` |
+| 19 | `fixed_sum.png` | QuintFixedSum | 桁和 4 の 15 語を三角形に並べる。14 回の移動と、折返しの L1 距離 8 | `cheatsheat/README.md`「多重集合と反射 Gray」、`cheatsheat/examples/radix.mjs` |
+
+図 19 は 2026-12-19 にローカルで生成した。キャンバスには未反映。作業場所の `docs/design/work/` で `node build.mjs fixed-sum` を実行し、`out/fixed-sum/fixed_sum.png` を `../images/` に写す。作図スクリプトは Git 管理外。
 
 書き出し: 2026-12-07。図 3・12 は版 0.5.0、ほかは版 0.3.0 の内容に対応します（0.4.0 では演算を変えていません）。図 1〜5 は、タグ `v0.3.0` の後に、数を主にした形へ書き出し直しました（演算と版は変えていません）。図 6〜10 は v0.2.0 のときの内容です。図 11・12 は同じ日に足しました。図 13・14 は 2026-12-14 に、Codex のコミット `bf87581` の `cheatsheat/` に合わせて書き出しました。図 15 と図 16 以降は同じ日に、版 0.5.0 の内容で書き出しました。同じ日に、文字の下限を 13 px から 16 px に上げて図 1〜18 をすべて書き出し直し、図 1 は一列・体・輪の順に並べ替えました（演算と版は変えていません）。2026-12-15 に、図 14 の Morton 順の札へ範囲検索（`mortonRanges`）の要点を足して書き出し直しました。2026-12-17 に、図 17・18 に Python 版（`python/quint_logic.py`）を足して書き出し直しました（図 18 の書き出しには Python 3.10 以上が要り、`python -m unittest` を実行して件数を数えます）。
 
@@ -37,6 +40,7 @@ PNG を画像編集で直さず、次の場所を直して書き出し直しま�
 |---|---|---|
 | 1〜5・11・12 | 生成スクリプト `quint.mjs`（部品は `lib.mjs`・`build.mjs`） | `node build.mjs quint`。1 枚だけなら `node build.mjs quint QuintNames` のようにアートボードの名前を足す |
 | 13・14、15、16〜18 | 生成スクリプト `cheat.mjs`、`ops.mjs`、`guide.mjs` | `node build.mjs cheat`、`node build.mjs ops`、`node build.mjs guide` |
+| 19 | 生成スクリプト `fixed-sum.mjs` | `node build.mjs fixed-sum` |
 | 6〜10 | キャンバスのアートボード（`.dc.html`） | `node art.mjs`（16 px 未満の字を上げてから撮る）。1 枚だけなら `node shoot.mjs <アートボード> <出力.png>` |
 
 スクリプトはこのリポジトリに含めていません。写しはキャンバスの `project/work/` にあります。アートボードは HTML の文字と表、インラインの SVG でできていて、画像の埋め込みはありません。
@@ -65,4 +69,4 @@ PNG を画像編集で直さず、次の場所を直して書き出し直しま�
 - 0.5.0 で `impliesSugihara` を足したときに、図 3 と図 12 を出し直しました。図 3 は含意が 4 通りになり、Ferreira の値の割り当ては図 12 にまとめました（図 3 からは外しています）。図 12 は体系の表に Sugihara（RM₅）の行が入りました。`impliesSugihara` の式と「2 以上になるのは a が b 以下のときだけ」は、作図時に総当たりで確かめています。
 - 図 13（`cheatsheat_division.png`）と図 14（`cheatsheat_families.png`）は、`cheatsheat/`（5 進の位取りの応用例）を README から案内するために足しました。生成スクリプト `cheat.mjs`（`lib.mjs` の部品を使う）が `cheatsheat/examples/radix.mjs` と `js/quint.js` を実行して、筆算の桁、0〜24 の上位 2 桁、反例（n = 125、切る桁を 2 つにしたときの n = 14）、`divide(1, 3)`、6 系統の計算例をその場で確かめてから描きます。値が実装と合わなければ書き出しを止めます。全数照合の件数と根拠の種類（式・報告・案）は `cheatsheat/tests/radix.test.mjs` と [bit-logic-cheatsheat の比較表](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/docs/radix.md) に合わせています。位取りの桁なので、桁の色は値 0〜4 の印として使い、五行の名前は添えていません。
 - 図 15（`trit_link.png`）は、`docs/OPERATIONS.md` に図を入れたとき、図が無かった「trit-logic との対応」に足しました。生成スクリプト `ops.mjs` が `js/quint.js` と、隣に置いた trit-logic の `js/trit.js` を実行して、9 つの演算（`not`・`and`・`or`・`xor`・`implies`・`impliesLukasiewicz`・`impliesGodel`・`impliesSugihara` と `impliesRM3`・`andWeak`）が 0・2・4 の上で三値の表と同じになることを確かめてから描きます。合わなければ書き出しを止めます。
-- 図 16 からは、README の「詳しく」のうち文字が中心だった章に足した図です。生成スクリプト `guide.mjs`（`node build.mjs guide`）が `js/quint.js` と `skills/quint-logic/scripts/quint-eval.mjs` を実行し、置き場所と版は `package.json` などの実ファイルを読んで、図に書く内容を確かめてから描きます。合わなければ書き出しを止めます。
+- 図 16〜18 は、README の「詳しく」のうち文字が中心だった章に足した図です。生成スクリプト `guide.mjs`（`node build.mjs guide`）が `js/quint.js` と `skills/quint-logic/scripts/quint-eval.mjs` を実行し、置き場所と版は `package.json` などの実ファイルを読んで、図に書く内容を確かめてから描きます。合わなければ書き出しを止めます。

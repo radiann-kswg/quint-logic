@@ -109,6 +109,26 @@ JavaScript のテストは `npm test` に、C# のテストは `tests/Test-Quint
 
 3〜7 進の同じ検査と採用例は、[2〜7 進の比較表と調査資料](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/docs/radix.md) にまとめてあります。
 
+<a id="fixed-sum"></a>
+
+### 多重集合と反射 Gray　桁和 4 を保って 1 単位ずつ移す
+
+3 種類の個数を左・中央・右の桁に書き、合計 4 を配り直す。各桁は 0〜4。固定するのは整数の桁和で、位取りで読んだ値や非ゼロ桁数は変わってよい。
+
+![桁和 4 の 15 語を三角形に並べ、004 から 400 までの 14 回の移動を矢印で示す。先頭へ戻すと L1 は 8](../docs/design/images/fixed_sum.png)
+
+先頭桁を 0 から昇順に取り、残りの桁を再帰的に並べる。先頭桁が奇数のときだけ、残りの並びを逆にする。こうして得た反射 Gray 順の全 125 語から、桁和 4 の **15 語**を残す。最初の 6 語は `004 → 013 → 022 → 031 → 040 → 130`。
+
+- 連続する 14 対はすべて、ある桁が 1 増え、別の桁が 1 減る。1 桁だけ変えると合計も変わるため、変更桁数と L1 距離（各桁の差の絶対値の和）はともに最小の 2 になる。
+- **400 で停止する。** `400 → 004` の L1 は 8。この順の両端についての反例であり、別の順で周回できるかは扱わない。
+- 桁和 0 なら `000`、最大の 12 なら `444` だけで、移動は 0 回。負の桁和や 12 を超える桁和には該当する語がない。
+
+`040 → 130` で非ゼロ桁数は 1 から 2 に増える。`004` と `144` の桁和は 5 で割るとともに余り 4 だが、整数では 4 と 9 なので `144` は除く。五値論理や体の演算は使わない。
+
+リポジトリ直下で `node cheatsheat/examples/demo.mjs` を実行すると全順序と折返しの差を表示する。[JavaScript](examples/radix.mjs) の `fixedSum(4n)`、[Python](examples/radix.py) の `fixed_sum(4)`、[C#](csharp/QuintRadix.cs) の `FixedSum(4)` は、数値順の各順位を既存の Gray 符号に変換してから絞り込む。二値 CPU 上で 3 桁を確かめる教材用の全走査で、物理回路や処理速度は未検証。
+
+[Vajnovszki・Vernay の命題 1(ii) と定理 1](https://v.vincent.u-bourgogne.fr/0ABS/0ART/bound_comp_rev2.pdf#page=5) を固定和に適用した。上の件数と順序は[全数テスト](tests/radix.test.mjs)で再帰生成と照合する。[二進の 3 灯固定との比較](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/docs/radix.md#fixed-sum)
+
 <a id="morton-range"></a>
 
 ### Morton 順で地図の 4 マスを探す
