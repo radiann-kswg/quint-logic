@@ -28,7 +28,7 @@
 | 18 | `use.png` | QuintUse | 1 つの表を 3 つの言語と 5 つの入口から使う。正本 → 3 つの実装 → npm・プラグイン・Python・Unity・.NET → 3 つのテスト、下に入れ方の表 | `README.md`「使い方」「テストと図」、`package.json`、`unity/package.json`、`pyproject.toml`、`dotnet/RadianN.QuintLogic.csproj`、`tests/Test-QuintLogic.ps1`、`tests/test_quint.py`・`tests/test_radix.py` |
 | 19 | `fixed_sum.png` | QuintFixedSum | 桁和 4 の 15 語を三角形に並べる。14 回の移動と、折返しの L1 距離 8 | `cheatsheat/README.md`「多重集合と反射 Gray」、`cheatsheat/examples/radix.mjs` |
 
-図 19 は 2026-12-19 にローカルで生成した。キャンバスには未反映。作業場所の `docs/design/work/` で `node build.mjs fixed-sum` を実行し、`out/fixed-sum/fixed_sum.png` を `../images/` に写す。作図スクリプトは Git 管理外。
+図 19 は 2026-12-19 に書き出し、キャンバスの応用例の頁にも置いた。作業場所の `docs/design/work/` で `node build.mjs fixed-sum` を実行し、`out/fixed-sum/fixed_sum.png` を `../images/` に写す。作図スクリプトは Git 管理外。
 
 書き出し: 2026-12-07。図 3・12 は版 0.5.0、ほかは版 0.3.0 の内容に対応します（0.4.0 では演算を変えていません）。図 1〜5 は、タグ `v0.3.0` の後に、数を主にした形へ書き出し直しました（演算と版は変えていません）。図 6〜10 は v0.2.0 のときの内容です。図 11・12 は同じ日に足しました。図 13・14 は 2026-12-14 に、Codex のコミット `bf87581` の `cheatsheat/` に合わせて書き出しました。図 15 と図 16 以降は同じ日に、版 0.5.0 の内容で書き出しました。同じ日に、文字の下限を 13 px から 16 px に上げて図 1〜18 をすべて書き出し直し、図 1 は一列・体・輪の順に並べ替えました（演算と版は変えていません）。2026-12-15 に、図 14 の Morton 順の札へ範囲検索（`mortonRanges`）の要点を足して書き出し直しました。2026-12-17 に、図 17・18 に Python 版（`python/quint_logic.py`）を足して書き出し直しました（図 18 の書き出しには Python 3.10 以上が要り、`python -m unittest` を実行して件数を数えます）。
 
